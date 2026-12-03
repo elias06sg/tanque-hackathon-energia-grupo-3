@@ -2,7 +2,7 @@
 
 Si el código está en la carpeta `prototipo/`, dígalo aquí. Si está en otro lugar, pongan el enlace.
 
-**Factor Uno:** diagnóstico gratis con 12 facturas, propuesta del plan, tablero en vivo con alertas y estado de cuenta mes a mes.
+**Factor Uno:** diagnóstico gratis con 5 facturas, propuesta del plan, tablero en vivo con alertas y estado de cuenta mes a mes.
 
 - **Dónde está el código o el enlace:** en [prototipo/](prototipo/). La documentación técnica está en [prototipo/docs/](prototipo/docs/README.md). Enlace público: (por confirmar, si se publica en Vercel).
 - **Cómo se abre o se ejecuta, paso a paso:** detalle en [prototipo/README.md](prototipo/README.md).

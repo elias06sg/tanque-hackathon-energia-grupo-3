@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-const banner = '/img/banner.jpg';
+import { FOTOS } from '../lib/fotos.js';
 import Etiqueta from '../components/Etiqueta.jsx';
 import Icono from '../components/Icono.jsx';
 import Revelar from '../components/Revelar.jsx';
@@ -9,7 +9,8 @@ import Revelar from '../components/Revelar.jsx';
 const DIAPOSITIVAS = [
   {
     titulo: 'Una planta típica en Cali',
-    posicion: '8% center',
+    imagen: FOTOS.plantaTextil,
+    posicion: 'center',
     datos: [
       ['kWh / mes', '200.000'],
       ['Factor de potencia', '0,80'],
@@ -18,7 +19,8 @@ const DIAPOSITIVAS = [
   },
   {
     titulo: 'La regla CREG 015 de 2018',
-    posicion: '78% center',
+    imagen: FOTOS.motor,
+    posicion: 'center',
     datos: [
       ['Umbral', '50 %'],
       ['Medición', 'Hora a hora'],
@@ -27,7 +29,8 @@ const DIAPOSITIVAS = [
   },
   {
     titulo: 'Empresas expuestas en el Valle',
-    posicion: '40% center',
+    imagen: FOTOS.lineaFabrica,
+    posicion: 'center',
     datos: [
       ['No regulados', '1.010'],
       ['Sabe qué es', 'Casi nadie'],
@@ -75,7 +78,7 @@ export default function Problema() {
       </div>
       <Revelar className="contenedor contenedor--ancho">
         <article className="destacado">
-          <img key={d.titulo} src={banner} alt="" style={{ objectPosition: d.posicion }} />
+          <img key={d.titulo} src={d.imagen} alt="" style={{ objectPosition: d.posicion }} />
           <p className="destacado__titulo">{d.titulo}</p>
           <div className="destacado__panel">
             {d.datos.map(([etq, valor]) => (

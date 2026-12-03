@@ -8,7 +8,7 @@ Versión 0.5 · 3 de diciembre de 2026 · Equipo 3, producto para empresas.
 
 Un solo producto con un solo plan.
 
-- **Diagnóstico.** El cliente sube sus últimas 12 facturas y recibe gratis una **estimación**: cuánto paga hoy por reactiva y cuánto ahorraría. Si el ahorro alcanza el mínimo, se le ofrece la **visita del ingeniero**, que cuesta $1,5 M si no firma; si firma, se suma a lo que financia el aliado y se paga con el 80 % del ahorro. El ingeniero mide en planta (incluidos los armónicos) y dimensiona el banco. Con eso el sistema arma la **propuesta del plan**: cuánto paga en cada etapa y en qué mes termina de pagar el banco.
+- **Diagnóstico.** El cliente sube sus últimas 5 facturas y recibe gratis una **estimación**: cuánto paga hoy por reactiva y cuánto ahorraría. Si el ahorro alcanza el mínimo, se le ofrece la **visita del ingeniero**, que cuesta $1,5 M si no firma; si firma, se suma a lo que financia el aliado y se paga con el 80 % del ahorro. El ingeniero mide en planta (incluidos los armónicos) y dimensiona el banco. Con eso el sistema arma la **propuesta del plan**: cuánto paga en cada etapa y en qué mes termina de pagar el banco.
 - **Plan único.** El cliente compra el banco a plazos con el aliado y lo paga con su ahorro:
   - Primero paga el 80 % del ahorro (72 puntos van al aliado y 8 a nosotros) hasta que la deuda llega a cero.
   - Después paga el 25 % hasta el mes 36.
@@ -23,7 +23,7 @@ Un solo producto con un solo plan.
 
 ## 2. Flujo
 
-1. El cliente crea su cuenta y sube las 12 facturas. Revisa los datos extraídos.
+1. El cliente crea su cuenta y sube las 5 facturas. Revisa los datos extraídos.
 2. El sistema calcula la estimación: veredicto, pérdida anual, ahorro mensual esperado y el factor M que traen sus facturas.
 3. Si el veredicto es `sí`, el cliente pide la visita y el ingeniero la confirma.
 4. El ingeniero registra la evaluación, ajusta el banco y define el costo de la solución.
@@ -39,7 +39,7 @@ Un solo producto con un solo plan.
 | ID | Requerimiento |
 | --- | --- |
 | RF-01 | El cliente **crea su cuenta** y registra su empresa y su planta, con el **nivel de tensión** y las **horas de operación**. |
-| RF-02 | El cliente **sube las 12 facturas** (PDF o imagen). El sistema extrae los datos con IA, incluidos el **factor M** y el **cargo D** cuando aparecen. Si una factura no se puede leer, el cliente **ingresa los datos a mano**. |
+| RF-02 | El cliente **sube las 5 facturas** (PDF o imagen). El sistema extrae los datos con IA, incluidos el **factor M** y el **cargo D** cuando aparecen. Si una factura no se puede leer, el cliente **ingresa los datos a mano**. |
 | RF-03 | El cliente **revisa y corrige** los datos extraídos antes de calcular. |
 | RF-04 | El sistema **valida** que estén los 12 meses, sin repetidos, y que los valores sean coherentes: no negativos y con 25 a 35 días por periodo. |
 | RF-05 | Para cada mes, el sistema calcula el **factor de potencia**, los **kVArh penalizados** y el **cobro** (kVArh × M × D). Si la factura trae los kVArh penalizados, usa ese valor. |
@@ -52,7 +52,7 @@ Un solo producto con un solo plan.
 | RF-12 | El sistema **recalcula el banco** con los datos de campo y recomienda filtro si el THD supera el umbral. El ingeniero puede ajustar el banco dejando la razón. |
 | RF-13 | El ingeniero registra el **costo de la solución**: banco e instalación. El sistema le suma el **medidor** ($2,5 M) y el **ingeniero** (la visita, $1,5 M). Ese total es la **deuda inicial con el aliado**, que la paga al instalar y la cobra con 72 de los 80 puntos; genera intereses desde la firma. Así **el 80 % del ahorro paga toda la instalación**. |
 | RF-14 | El sistema **simula el plan** mes a mes con el 80 % del ahorro esperado, para no prometer de más. Muestra:<br>- cuánto paga el cliente en cada etapa;<br>- en qué mes termina de pagar el banco;<br>- cuánto se queda el cliente en 36 meses.<br>Además **valida** dos reglas: la deuda con el aliado no es más de 6 veces el ahorro mensual y se paga antes del mes 36. |
-| RF-15 | El ingeniero **aprueba** y el sistema:<br>- congela la **línea base** (exceso de reactiva por kWh de las 12 facturas);<br>- crea el **contrato** con la deuda inicial y las condiciones del plan;<br>- registra el **dispositivo** de monitoreo con su token. |
+| RF-15 | El ingeniero **aprueba** y el sistema:<br>- congela la **línea base** (exceso de reactiva por kWh de las facturas del diagnóstico);<br>- crea el **contrato** con la deuda inicial y las condiciones del plan;<br>- registra el **dispositivo** de monitoreo con su token. |
 
 ### Monitoreo
 

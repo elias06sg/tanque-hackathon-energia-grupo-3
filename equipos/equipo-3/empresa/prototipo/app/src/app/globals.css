@@ -477,3 +477,11 @@ body > main:not(.diseno) td { padding: 12px; border-bottom: 1px solid var(--gris
 body > main:not(.diseno) dl { display: grid; grid-template-columns: minmax(0, max-content) 1fr; gap: 10px 24px; margin: 16px 0; max-width: 860px; }
 body > main:not(.diseno) dt { color: var(--gris-texto); }
 body > main:not(.diseno) dd { margin: 0; font-weight: 500; }
+
+/* Tabla del diagnóstico para escribir las facturas a mano */
+.tabla--entrada td { padding: 6px; }
+.tabla--entrada th { white-space: normal; min-width: 130px; vertical-align: bottom; }
+.tabla--entrada th:first-child { min-width: 0; }
+.tabla--entrada input { width: 100%; min-width: 130px; padding: 10px; font-variant-numeric: tabular-nums; }
+.enlace-boton { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--gris-texto); }
+.enlace-boton:hover { color: var(--carbon); }

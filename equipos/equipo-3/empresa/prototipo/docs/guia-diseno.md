@@ -14,7 +14,7 @@ Una empresa paga una multa en su factura de energía por **energía reactiva**. 
 flowchart TD
     A["1. Crea su cuenta<br/>/registro"] --> B["2. Registra su empresa y su planta<br/>/cliente"]
     B --> C["3. Entra a su planta<br/>/sitios/[id]"]
-    C --> D["4. Carga sus 12 facturas"]
+    C --> D["4. Carga sus 5 facturas"]
     D --> E["5. Ve la estimación gratis"]
     E -->|"Sí le conviene"| F["6. Pide la visita del ingeniero"]
     E -->|"Cobro leve o sin cobro"| X["Fin: no necesita el plan"]

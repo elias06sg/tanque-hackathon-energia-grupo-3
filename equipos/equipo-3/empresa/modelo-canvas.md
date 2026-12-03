@@ -22,7 +22,7 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 ## 3. Canales
 
-> Visitamos plantas de las zonas industriales de Yumbo y Acopi y pedimos sus últimas 12 facturas. En 48 horas le enviamos por correo o WhatsApp cuánto paga y cuánto ahorraría. Luego va el ingeniero, firmamos y el aliado instala. Segundo canal: el aliado nos refiere clientes. El cliente paga cada mes por transferencia a una cuenta de recaudo cuando llega la factura.
+> Visitamos plantas de las zonas industriales de Yumbo y Acopi y pedimos sus últimas 5 facturas. En 48 horas le enviamos por correo o WhatsApp cuánto paga y cuánto ahorraría. Luego va el ingeniero, firmamos y el aliado instala. Segundo canal: el aliado nos refiere clientes. El cliente paga cada mes por transferencia a una cuenta de recaudo cuando llega la factura.
 
 - **Ningún canal está probado todavía.**
 - Después vendrían los referidos de comercializadores de energía y contadores.

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Link } from '@/diseno/enrutador';
-const banner = '/img/banner.jpg';
+import { FOTOS } from '../lib/fotos.js';
 import Boton from '../components/Boton.jsx';
 import Etiqueta from '../components/Etiqueta.jsx';
 import { useDiagnostico } from '../context/DiagnosticoContext.jsx';
@@ -58,7 +58,7 @@ export default function Registro() {
   return (
     <section className="ingreso">
       <div className="ingreso__foto">
-        <img src={banner} alt="" />
+        <img src={FOTOS.inspeccion} alt="" />
         <div className="ingreso__foto-texto">
           <p>
             Un ingeniero mide su planta <span className="resalte">y le presenta la propuesta.</span>

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Link } from '@/diseno/enrutador';
-const banner = '/img/banner.jpg';
+import { FOTOS } from '../lib/fotos.js';
 import Boton from '../components/Boton.jsx';
 import Etiqueta from '../components/Etiqueta.jsx';
 import { entrarPortal } from '@/lib/acciones/portal';
@@ -34,7 +34,7 @@ export default function Ingresar() {
   return (
     <section className="ingreso">
       <div className="ingreso__foto">
-        <img src={banner} alt="" />
+        <img src={FOTOS.tecnicoEquipo} alt="" />
         <p>
           Vea el factor de potencia de su planta <span className="resalte">en vivo.</span>
         </p>

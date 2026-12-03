@@ -1,91 +1,105 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from '@/diseno/enrutador';
 import { useDiagnostico } from '../context/DiagnosticoContext.jsx';
-import { leerFacturas } from '../lib/leerFacturas.js';
 import { calcularDiagnostico } from '../lib/diagnostico.js';
+import { facturasEjemplo } from '../lib/facturasEjemplo.js';
 import Boton from '../components/Boton.jsx';
 import Etiqueta from '../components/Etiqueta.jsx';
-import Icono from '../components/Icono.jsx';
-import PantallaCarga from '../components/PantallaCarga.jsx';
 
 const NUM_FACTURAS = 5;
-const DURACION_CARGA = 6500;
+const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
-// El cliente sube fotos o PDF de sus últimas 5 facturas; nosotros leemos los datos.
+// Columnas de la tabla. Las opcionales se usan si aparecen en la factura; si no, el motor las calcula.
+const COLUMNAS = [
+  { campo: 'periodoInicio', titulo: 'Inicio del periodo', tipo: 'date', obligatorio: true },
+  { campo: 'periodoFin', titulo: 'Fin del periodo', tipo: 'date', obligatorio: true },
+  { campo: 'kwh', titulo: 'Energía activa (kWh)', obligatorio: true },
+  { campo: 'kvarhInd', titulo: 'Reactiva inductiva (kVArh)', obligatorio: true },
+  { campo: 'valorReactiva', titulo: 'Cobro por reactiva ($)', obligatorio: true },
+  { campo: 'kvarhPenalizada', titulo: 'kVArh penalizada (si aparece)' },
+  { campo: 'factorM', titulo: 'Factor M (si aparece)' },
+  { campo: 'cargoD', titulo: 'Cargo D $/kWh (si aparece)' },
+];
+
+const filaVacia = () => Object.fromEntries(COLUMNAS.map((c) => [c.campo, '']));
+const aTexto = (f) => Object.fromEntries(COLUMNAS.map((c) => [c.campo, f[c.campo] == null ? '' : String(f[c.campo])]));
+
+/** Revisa una fila escrita a mano. Devuelve el mensaje de error o null. */
+function revisarFila(f, i) {
+  const n = `Factura ${i + 1}`;
+  if (!FECHA.test(f.periodoInicio) || !FECHA.test(f.periodoFin)) return `${n}: escriba las fechas del periodo.`;
+  if (Date.parse(f.periodoFin) < Date.parse(f.periodoInicio)) return `${n}: la fecha final va después de la inicial.`;
+  for (const c of COLUMNAS.filter((x) => x.tipo !== 'date')) {
+    const v = f[c.campo];
+    if (v === '') {
+      if (c.obligatorio) return `${n}: falta «${c.titulo}».`;
+      continue;
+    }
+    if (!Number.isFinite(Number(v)) || Number(v) < 0) return `${n}: «${c.titulo}» debe ser un número positivo.`;
+  }
+  if (f.factorM !== '' && (Number(f.factorM) < 1 || Number(f.factorM) > 12)) return `${n}: el factor M va de 1 a 12.`;
+  return null;
+}
+
+// El cliente escribe los datos de sus últimas 5 facturas y el motor de cálculo (lib/energia)
+// aplica la regla CREG 015 con esos datos. «Cargar datos de prueba» solo llena la tabla.
 export default function Diagnostico() {
   const navigate = useNavigate();
-  const { setEmpresa, setFacturas, setResultado } = useDiagnostico();
-  const [datos, setDatos] = useState({ razonSocial: '', ciudad: '' });
-  const [archivos, setArchivos] = useState([]); // [{ archivo, url }]
-  const [arrastrando, setArrastrando] = useState(false);
+  const { empresa, facturas, setEmpresa, setFacturas, setResultado } = useDiagnostico();
+  const [datos, setDatos] = useState({ razonSocial: empresa?.razonSocial ?? '', ciudad: empresa?.ciudad ?? '' });
+  const [filas, setFilas] = useState(() =>
+    facturas.length === NUM_FACTURAS ? facturas.map(aTexto) : Array.from({ length: NUM_FACTURAS }, filaVacia),
+  );
   const [error, setError] = useState(null);
-  const [analizando, setAnalizando] = useState(false);
-  const entrada = useRef(null);
 
-  // Libera las vistas previas al salir.
-  const urls = useRef([]);
-  useEffect(() => {
-    urls.current = archivos.map((a) => a.url);
-  }, [archivos]);
-  useEffect(() => () => urls.current.forEach((u) => u && URL.revokeObjectURL(u)), []);
-
-  const agregar = (lista) => {
-    setError(null);
-    const validos = [...lista].filter((f) => f.type.startsWith('image/') || f.type === 'application/pdf');
-    if (validos.length < lista.length) setError('Solo se aceptan imágenes o PDF.');
-    setArchivos((prev) => {
-      const libres = NUM_FACTURAS - prev.length;
-      if (validos.length > libres) setError(`Solo caben ${NUM_FACTURAS} facturas; tomamos las primeras.`);
-      const nuevos = validos.slice(0, libres).map((archivo) => ({
-        archivo,
-        url: archivo.type.startsWith('image/') ? URL.createObjectURL(archivo) : null,
-      }));
-      return [...prev, ...nuevos];
-    });
+  const cambiar = (i, campo) => (e) => {
+    const valor = e.target.value;
+    setFilas((prev) => prev.map((f, j) => (j === i ? { ...f, [campo]: valor } : f)));
   };
 
-  const quitar = (i) =>
-    setArchivos((prev) => {
-      if (prev[i].url) URL.revokeObjectURL(prev[i].url);
-      return prev.filter((_, j) => j !== i);
-    });
-
-  const ejecutar = async (lista, empresa) => {
+  const cargarPrueba = () => {
     setError(null);
-    setAnalizando(true);
-    window.scrollTo(0, 0);
-    const facturas = await leerFacturas(lista, { duracionMs: DURACION_CARGA });
-    const r = calcularDiagnostico(facturas, null);
-    if (!r.ok) {
-      setAnalizando(false);
-      setError(r.error);
-      return;
-    }
-    setEmpresa(empresa);
-    setFacturas(facturas);
-    setResultado(r.valor);
-    navigate('/resultado');
+    setFilas(facturasEjemplo().map(aTexto));
+    setDatos((d) => ({
+      razonSocial: d.razonSocial || 'Metalmecánica de ejemplo S.A.S.',
+      ciudad: d.ciudad || 'Cali',
+    }));
+  };
+
+  const limpiar = () => {
+    setError(null);
+    setFilas(Array.from({ length: NUM_FACTURAS }, filaVacia));
   };
 
   const enviar = (e) => {
     e.preventDefault();
-    if (archivos.length < NUM_FACTURAS) {
-      setError(`Suba sus ${NUM_FACTURAS} facturas para continuar (lleva ${archivos.length}).`);
+    setError(null);
+    const problema = filas.map(revisarFila).find(Boolean);
+    if (problema) {
+      setError(problema);
       return;
     }
-    ejecutar(
-      archivos.map((a) => a.archivo),
-      datos,
-    );
+    const lista = filas.map((f) => ({
+      periodoInicio: f.periodoInicio,
+      periodoFin: f.periodoFin,
+      kwh: Number(f.kwh),
+      kvarhInd: Number(f.kvarhInd),
+      valorReactiva: Number(f.valorReactiva),
+      kvarhPenalizada: f.kvarhPenalizada === '' ? null : Number(f.kvarhPenalizada),
+      factorM: f.factorM === '' ? null : Number(f.factorM),
+      cargoD: f.cargoD === '' ? null : Number(f.cargoD),
+    }));
+    const r = calcularDiagnostico(lista, null);
+    if (!r.ok) {
+      setError(r.error);
+      return;
+    }
+    setEmpresa(datos);
+    setFacturas(lista);
+    setResultado(r.valor);
+    navigate('/resultado');
   };
-
-  const probarEjemplo = () =>
-    ejecutar(Array(NUM_FACTURAS).fill(null), { razonSocial: 'Metalmecánica de ejemplo S.A.S.', ciudad: 'Cali' });
-
-  if (analizando) return <PantallaCarga duracionMs={DURACION_CARGA} />;
-
-  const faltan = NUM_FACTURAS - archivos.length;
 
   return (
     <section className="pagina">
@@ -98,12 +112,12 @@ export default function Diagnostico() {
             </h1>
           </div>
           <p className="texto-suave">
-            Suba una foto o PDF de sus últimas {NUM_FACTURAS} facturas de energía. Nosotros leemos los
-            datos y en minutos le decimos cuánto paga por energía reactiva y cuánto ahorraría.
+            Escriba los datos de sus últimas {NUM_FACTURAS} facturas de energía. Con la regla de cobro de la CREG le
+            decimos cuánto paga por energía reactiva y cuánto ahorraría.
           </p>
         </div>
 
-        <form onSubmit={enviar} className="formulario">
+        <form onSubmit={enviar} className="formulario" noValidate>
           <fieldset className="tarjeta">
             <legend>Su empresa</legend>
             <div className="campos">
@@ -124,66 +138,44 @@ export default function Diagnostico() {
 
           <fieldset className="tarjeta">
             <legend>
-              Sus facturas <span className="mono subida__contador">{archivos.length} / {NUM_FACTURAS}</span>
+              Sus facturas <span className="mono subida__contador">{NUM_FACTURAS} meses</span>
             </legend>
-
-            {faltan > 0 && (
-              <button
-                type="button"
-                className={`subida ${arrastrando ? 'subida--activa' : ''}`}
-                onClick={() => entrada.current?.click()}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setArrastrando(true);
-                }}
-                onDragLeave={() => setArrastrando(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setArrastrando(false);
-                  agregar(e.dataTransfer.files);
-                }}
-              >
-                <span className="chip-icono">
-                  <Icono nombre="factura" />
-                </span>
-                <strong>Arrastre aquí sus facturas o haga clic para elegirlas</strong>
-                <span className="texto-suave">
-                  Fotos (JPG, PNG) o PDF · {faltan === NUM_FACTURAS ? `${NUM_FACTURAS} facturas` : `faltan ${faltan}`}
-                </span>
-              </button>
-            )}
-            <input
-              ref={entrada}
-              type="file"
-              accept="image/*,application/pdf"
-              multiple
-              hidden
-              onChange={(e) => {
-                agregar(e.target.files);
-                e.target.value = '';
-              }}
-            />
-
-            <ul className="miniaturas">
-              {Array.from({ length: NUM_FACTURAS }, (_, i) => {
-                const a = archivos[i];
-                return (
-                  <li key={i} className={a ? 'miniatura miniatura--llena' : 'miniatura'}>
-                    {a ? (
-                      <>
-                        {a.url ? <img src={a.url} alt={`Factura ${i + 1}`} /> : <span className="miniatura__pdf">PDF</span>}
-                        <span className="miniatura__nombre">{a.archivo.name}</span>
-                        <button type="button" className="miniatura__quitar" onClick={() => quitar(i)} aria-label={`Quitar factura ${i + 1}`}>
-                          ×
-                        </button>
-                      </>
-                    ) : (
-                      <span className="mono">Factura {String(i + 1).padStart(2, '0')}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+            <p className="texto-suave">
+              Los datos están en el detalle de consumo de la factura. Los tres últimos campos son opcionales: si
+              no aparecen, los calculamos.
+            </p>
+            <div className="tabla-envoltura">
+              <table className="tabla tabla--entrada">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    {COLUMNAS.map((c) => (
+                      <th key={c.campo}>{c.titulo}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {filas.map((f, i) => (
+                    <tr key={i}>
+                      <td className="mono">{String(i + 1).padStart(2, '0')}</td>
+                      {COLUMNAS.map((c) => (
+                        <td key={c.campo}>
+                          <input
+                            type={c.tipo ?? 'number'}
+                            inputMode={c.tipo ? undefined : 'decimal'}
+                            min={c.tipo ? undefined : 0}
+                            step="any"
+                            value={f[c.campo]}
+                            onChange={cambiar(i, c.campo)}
+                            aria-label={`Factura ${i + 1}: ${c.titulo}`}
+                          />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </fieldset>
 
           {error && (
@@ -192,14 +184,17 @@ export default function Diagnostico() {
             </p>
           )}
           <div className="formulario__acciones">
-            <Boton type="submit">Ejecutar diagnóstico</Boton>
-            <Boton onClick={probarEjemplo} variante="gris">
-              Probar con facturas de ejemplo
+            <Boton type="submit">Calcular diagnóstico</Boton>
+            <Boton onClick={cargarPrueba} variante="gris">
+              Cargar datos de prueba
             </Boton>
+            <button type="button" className="enlace-boton" onClick={limpiar}>
+              Borrar la tabla
+            </button>
           </div>
           <p className="nota-demo">
-            Versión de demostración: el resultado se calcula con facturas de ejemplo mientras conectamos la
-            lectura automática de sus imágenes.
+            Los datos de prueba son de una planta de ejemplo: llenan la tabla y usted puede cambiarlos antes de
+            calcular. El cálculo es el mismo para sus datos reales.
           </p>
         </form>
       </div>
