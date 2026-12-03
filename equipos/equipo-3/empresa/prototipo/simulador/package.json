@@ -1,0 +1,11 @@
+{
+  "name": "simulador-medidor",
+  "private": true,
+  "type": "module",
+  "description": "Simulador del medidor de un sitio para la demo. Sin dependencias.",
+  "scripts": {
+    "precargar": "node --env-file=.env simulador.mjs --precargar",
+    "vivo": "node --env-file=.env simulador.mjs",
+    "prueba": "node simulador.mjs --sin-envio --intervalo 1"
+  }
+}
