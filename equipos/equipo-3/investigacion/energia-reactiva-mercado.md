@@ -8,7 +8,10 @@ Investigación del 2 de diciembre de 2026 para el producto de empresa (B2B). Lo 
 - La mayor parte de esa demanda es industria manufacturera (888 GWh) y minería (713 GWh). Fuente: [XM, julio de 2026](https://www.xm.com.co/noticias/9466-en-julio-la-demanda-de-energia-en-colombia-aumento-649-en-comparacion-con-el-mismo). Marca: abierta.
 - En 2020 había **5.906 fronteras comerciales** de usuarios no regulados en el país. Una frontera es un punto de medición, no una empresa. Fuente: [XM, informe CREG 051 de 2020](https://www.xm.com.co/sites/default/files/documents/InformeResCREG051-2020_30.09.2020_1.pdf). Marca: abierta.
 - Usuario no regulado: demanda promedio de más de 0,1 MW o más de 55 MWh al mes durante seis meses (Resolución CREG 131 de 1998).
-- Cuántos usuarios no regulados hay en Cali y el Valle: **no lo encontré**. Se puede consultar en Sinergox (XM) o en el [listado de XM por nivel de tensión](https://www.xm.com.co/transacciones/registros/registro-contratos/informe-especial/usuarios-no-regulados-por-niveles-de-tension-informe-trimestral).
+- **Usuarios no regulados en el Valle: 1.010 en septiembre de 2022**, el 17 % de los 6.062 del país. Por nivel de tensión: 61 en nivel 1, 694 en nivel 2, 246 en nivel 3 y 9 en nivel 4. Fuente: XM, archivo «UNR_3er_Trimestre2022.xlsx» en [Sinergox, Res. CREG 135 de 1997](https://sinergox.xm.com.co/reports/creg-res-135/Usuarios%20No%20Regulados%20por%20Nivel%20de%20Tensi%C3%B3n), el más reciente publicado. Conteo propio. Marca: abierta.
+  - Por ciudad: Cali 407, Yumbo 160, Palmira 132, Candelaria 69, Buga 40, Cartago 38, Buenaventura 33, Tuluá 29.
+  - Actividades con más usuarios: comercio al por menor (96), cultivo de caña de azúcar (79), plásticos (38), estaciones de combustible (36), avicultura (31), hospitales y clínicas (26), hoteles (20).
+- **Demanda no regulada del Valle: 2.731 GWh** entre el 4 de diciembre de 2025 y el 26 de noviembre de 2026, el **10,6 %** de la del país (25.752 GWh). Cali 898 GWh, Yumbo 801 GWh, Palmira 422 GWh. Fuentes: tablero «Demanda Real por Departamento de los UNR» de [Sinergox](https://sinergox.xm.com.co/demand/real-demand/real-demand-department) y la API de XM (métrica DemaRealNoReg). Marca: abierta.
 - Qué porcentaje de ellos paga reactiva: **no lo encontré**.
 
 ## 2. Cuánto cuesta la reactiva
@@ -41,6 +44,9 @@ Regla y factor M: ver [energia-reactiva-validacion.md](energia-reactiva-validaci
 | Visita del ingeniero | no lo encontré | cotizar | — |
 | Monitoreo y mantenimiento anual | no lo encontré | cotizar | — |
 | Retorno típico de la inversión | 6 a 18 meses, ahorros de $0,8 a $5 millones al mes en industrias medianas | [Nova Grid](https://novagrid.co/blog/banco-condensadores-factor-potencia-colombia/) | de proveedor, no verificado |
+| Suministro e instalación a todo costo de un banco (contrato público, sin kVAr) | $29,2 M (2020) | [SECOP II](https://www.datos.gov.co/resource/p6dx-8zbt.json?$q=banco%20de%20condensadores&$limit=50) | abierta |
+| Arrendamiento y mantenimiento de un banco, 84 días (contrato público) | $4,7 M, unos $1,7 M al mes (2025) | [SECOP II](https://www.datos.gov.co/resource/p6dx-8zbt.json?$q=banco%20de%20condensadores&$limit=50) | abierta |
+| Certificado UPME para incentivos (inversión de 275 a 826 UVT) | 3,4 UVT, unos $178.000 | [Resolución UPME 563 de 2026, art. 10](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_upme_0563_2026.htm) | abierta |
 | Ahorro por controlar la reactiva | entre 3 % y 7 % | [UPME, guía de eficiencia no residencial](https://docs.upme.gov.co/DemandayEficiencia/Doc_Hemeroteca/Cartilla_Eficiencia_Energetica_no_residencial.pdf) | abierta |
 
 ## 4. Competencia

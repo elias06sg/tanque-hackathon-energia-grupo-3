@@ -19,7 +19,8 @@ Un dato, su fuente y su marca.
 - **A quién:** empresas grandes, preferiblemente usuarios no regulados (más de 0,1 MW o 55 MWh al mes, CREG 131 de 1998), que buscan reducir cada costo para mantener sus márgenes. Le duele al gerente financiero y al jefe de mantenimiento.
 - **Cuánto (ejemplo):** una empresa de nivel 2 en Cali que consume 200.000 kWh al mes con factor de potencia 0,80 paga **unos $8,25 millones al mes** por reactiva. Cálculo propio con el cargo de distribución de EMCALI de 2026 (unos $165 por kWh en nivel 2). Fuente: [tarifas EMCALI 2026](https://www.emcali.com.co/documents/d/guest/tarifas-enero-junio). Marca: abierta. El consumo y el factor de potencia son supuestos.
 - **Tamaño del mercado:** el mercado no regulado consumió 2.194,9 GWh en septiembre de 2026, cerca del 29 % de la demanda del país (XM, vía [Infobae](https://www.infobae.com/colombia/2026/10/28/demanda-de-energia-en-colombia-subio-616-en-septiembre-y-hogares-impulsaron-el-consumo/)). Marca: de prensa.
-- Cuántos usuarios no regulados hay en el Valle y cuántos pagan reactiva: **no lo encontré**.
+- **En el Valle:** 1.010 usuarios no regulados en septiembre de 2022 (694 en nivel 2 y 246 en nivel 3; 407 en Cali, 160 en Yumbo y 132 en Palmira). Conteo propio sobre el archivo «UNR_3er_Trimestre2022.xlsx» de XM en [Sinergox](https://sinergox.xm.com.co/reports/creg-res-135/Usuarios%20No%20Regulados%20por%20Nivel%20de%20Tensi%C3%B3n). Marca: abierta. Consumieron 2.731 GWh en el último año, el 10,6 % de la demanda no regulada del país (XM).
+- Cuántos de ellos pagan reactiva: **no lo encontré**.
 
 ## 3. ¿Cuál es la solución y cómo funciona?
 
@@ -63,11 +64,13 @@ Ver [costeo.md](costeo.md).
 
 ## 8. ¿Qué es lo que todavía no saben?
 
-- Si la [CREG 101 035 de 2024](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-35_2024.htm) dejó de cobrar la reactiva capacitiva a quien está dentro del límite.
-- Si un banco de condensadores por sí solo obtiene la certificación de la UPME, y cuánto cuesta y tarda.
-- Si un mes con 10 días o menos de exceso corta la cuenta del factor M.
-- Cuántos usuarios no regulados hay en el Valle y cuántos pagan reactiva.
-- El precio del banco con el aliado, el costo de la visita del ingeniero y cuánto pagarían las empresas.
+Ya resuelto (ver [energia-reactiva-validacion.md](../investigacion/energia-reactiva-validacion.md)): los compensadores de energía reactiva están en la lista de incentivos de la UPME (certificado de unos $178.000, hasta 30 días hábiles), los meses del factor M se cuentan acumulados desde enero de 2021, y en el Valle hay 1.010 usuarios no regulados (XM, 2022).
+
+Lo que todavía no sabemos:
+- Confirmar en una factura real que la reactiva capacitiva se sigue cobrando completa y en qué valor de M está un cliente.
+- Cuántos de los usuarios no regulados del Valle pagan reactiva.
+- El precio del banco con el aliado y el costo de la visita del ingeniero.
+- Cuánto pagarían las empresas (pendiente de entrevistas).
 
 ## 9. ¿Qué hizo la IA y qué traían de antes?
 

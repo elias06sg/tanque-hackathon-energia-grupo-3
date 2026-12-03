@@ -32,6 +32,8 @@ Paga la empresa, con parte del ahorro que genera la solución.
 | Nuestro ingreso mensual | $1,24 M durante 24 meses | $5,4 M durante unos 6 meses (cubre el banco), luego $2,06 M |
 | Ahorro neto del cliente en 36 meses | unos $237 M (sin renovar soporte) | unos $203 M |
 
+Este ejemplo supone que el ahorro empieza el mes 1. Con tiempos reales (ahorro desde el mes 3) y con clientes más pequeños, los números cambian: ver [../investigacion/energia-reactiva-escenarios.md](../investigacion/energia-reactiva-escenarios.md). Allí también hay una propuesta para ajustar los porcentajes.
+
 ## Cómo escala
 
 - Los bancos los pone el aliado, así que crecer no exige comprar inventario propio en el Plan A.
