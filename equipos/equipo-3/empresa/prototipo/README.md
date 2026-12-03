@@ -45,6 +45,8 @@ update perfiles set rol = 'ingeniero' where id = (select id from auth.users wher
 ```
 
 ## Pantallas (para diseño)
+La guía completa para diseño está en [docs/guia-diseno.md](docs/guia-diseno.md).
+
 Son funcionales y sin estilos: HTML semántico listo para diseñar. La lógica está en `src/lib/acciones` y `src/lib/servidor`; el diseño solo toca `src/app` y `src/componentes`.
 
 | Ruta | Quién | Qué tiene |

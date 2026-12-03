@@ -18,6 +18,7 @@ Es un solo producto con un solo plan:
 | 2 | [especificacion-requerimientos.md](especificacion-requerimientos.md) | El flujo, los 22 requerimientos del prototipo, los parámetros y lo que queda por fuera |
 | 3 | [modelo-entidad-relacion.md](modelo-entidad-relacion.md) | El diagrama, las tablas y sus campos, y la seguridad |
 | 4 | [motor-de-calculo.md](motor-de-calculo.md) | Las fórmulas, la simulación del plan y 29 casos de prueba calculados a mano |
+| 5 | [guia-diseno.md](guia-diseno.md) | Para diseño: el recorrido del cliente, el mapa de páginas en el código y qué se puede cambiar |
 
 ## Pendientes
 
