@@ -147,9 +147,12 @@ Detalle del plan y del consejo que lo definió en [../investigacion/plan-consens
 
 ## 5. ¿Con quién se probó y qué cambió por eso?
 
-(Por responder)
+Detalle en [evidencia.md](evidencia.md).
 
-Pendiente: entrevistas a 3–5 empresas con el guion de [energia-reactiva-mercado.md](../investigacion/energia-reactiva-mercado.md#5-disposición-a-pagar).
+- **Entrevista a una empresa (3 de diciembre de 2026, por audio):** la dueña de una confección de Cali. Su factura completa es de $2,4–3,5 M al mes y no trae cobro de reactiva; nadie le ha hablado del factor M. **Qué cambió:** confirmamos que el cliente es la planta grande y no regulada con un cobro de $5 M al mes o más, no cualquier empresa con motores. Y que hay que explicar qué es la reactiva, porque ni quien revisa la factura cada mes lo tiene claro.
+- **Cotizaciones de tres proveedores (Tablesa, Nova Grid y CELCO):** el banco de 150 kVAr cuesta $13,9–16,2 M instalado. **Qué cambió:** el banco del cliente de $5 M pasó de $25 M (supuesto) a $15 M, y la instalación se paga en el mes 8 en vez del 11.
+
+Pendiente: entrevistas a 3–5 empresas que sí paguen reactiva con el guion de [energia-reactiva-mercado.md](../investigacion/energia-reactiva-mercado.md#5-disposición-a-pagar).
 
 ## 6. ¿Quién paga, cuánto y por qué?
 
