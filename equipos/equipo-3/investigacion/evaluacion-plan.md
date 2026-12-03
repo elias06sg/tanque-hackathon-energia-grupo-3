@@ -76,7 +76,7 @@ La renovación casi no cambia el resultado: el valor está en los primeros 36 me
 - Ahorro = kVArh en exceso × D. Con D ≈ $165 por kWh (EMCALI, nivel 2), $5 M de ahorro son ~30.000 kVArh de exceso al mes.
   - Con factor de potencia 0,80, el exceso es el 25 % de la energía activa. Eso corresponde a una planta de ~120 MWh al mes.
   - Con factor de potencia 0,85 corresponde a ~250 MWh al mes.
-- El usuario no regulado promedio del Valle consume **~225 MWh al mes** (2.731 GWh al año entre 1.010 usuarios; XM). **El tamaño de cliente existe**, siempre que tenga el factor de potencia sin corregir. Ese porcentaje sigue sin dato ([viabilidad de mercado](energia-reactiva-viabilidad-mercado.md)).
+- El usuario no regulado promedio del Valle consume **~226 MWh al mes** (2.740 GWh al año entre 1.010 usuarios; XM). **El tamaño de cliente existe**, siempre que tenga el factor de potencia sin corregir. Ese porcentaje sigue sin dato ([viabilidad de mercado](energia-reactiva-viabilidad-mercado.md)).
 - El plan necesita **unos 41 clientes en 5 años**. Si paga reactiva entre el 10 % y el 50 % de los ~850 no regulados con motores, hay entre 85 y 425 candidatos. **Hay que ganar entre el 10 % y el 48 % de ellos.** En el caso pesimista no alcanza con el Valle: hay que salir a otras regiones (el Valle es el 17 % de los no regulados del país).
 
 ## 6. Conclusión

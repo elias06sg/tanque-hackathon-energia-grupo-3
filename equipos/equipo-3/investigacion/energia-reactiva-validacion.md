@@ -84,11 +84,11 @@ Fuente: [Ley 1715 de 2014, texto vigente, Secretaría del Senado](http://www.sec
 
 ### Duda 4. ¿Cuántos usuarios no regulados hay en el Valle? Resuelta
 
-- **1.010 usuarios no regulados en el Valle en septiembre de 2022**, el 17 % de los 6.062 del país. Conteo propio sobre el archivo «UNR_3er_Trimestre2022.xlsx» de XM ([Sinergox](https://sinergox.xm.com.co/reports/creg-res-135/Usuarios%20No%20Regulados%20por%20Nivel%20de%20Tensi%C3%B3n)), el más reciente publicado. Marca: abierta.
+- **1.010 usuarios no regulados en el Valle en septiembre de 2022**, el 17 % de los 6.066 del país. Conteo propio sobre el archivo «UNR_3er_Trimestre2022.xlsx» de XM ([Sinergox](https://sinergox.xm.com.co/reports/creg-res-135/Usuarios%20No%20Regulados%20por%20Nivel%20de%20Tensi%C3%B3n)), el más reciente publicado. Marca: abierta.
 - Por nivel de tensión: 61 en nivel 1, **694 en nivel 2**, **246 en nivel 3** y 9 en nivel 4. El nivel 2 tiene el cargo D más alto, así que es donde la reactiva sale más cara.
 - Por ciudad: Cali 407, Yumbo 160, Palmira 132, Candelaria 69, Buga 40, Cartago 38, Buenaventura 33, Tuluá 29.
 - Las actividades con más usuarios son comercio al por menor (96), cultivo de caña de azúcar (79), plásticos (38), estaciones de combustible (36), avicultura (31), hospitales y clínicas (26) y hoteles (20). Sirve para escoger a quién entrevistar primero.
-- **Demanda:** el Valle consumió 2.731 GWh no regulados entre el 4 de diciembre de 2025 y el 26 de noviembre de 2026, el 10,6 % del país (25.752 GWh). Fuentes: tablero «Demanda Real por Departamento de los UNR» de [Sinergox](https://sinergox.xm.com.co/demand/real-demand/real-demand-department) y API de XM (DemaRealNoReg). Marca: abierta.
+- **Demanda:** el Valle consumió 2.740 GWh no regulados entre el 4 de diciembre de 2025 y el 27 de noviembre de 2026, el 10,6 % del país (25.828 GWh). Fuentes: tablero «Demanda Real por Departamento de los UNR» de [Sinergox](https://sinergox.xm.com.co/demand/real-demand/real-demand-department) y API de XM (DemaRealNoReg). Marca: abierta.
 - **Límite:** el conteo es de 2022. Un nombre puede repetirse si la empresa tiene varias sedes (881 nombres distintos). Cuántos de ellos pagan reactiva sigue sin dato público.
 
 ### Duda 5. Precios y disposición a pagar. Resuelta en parte

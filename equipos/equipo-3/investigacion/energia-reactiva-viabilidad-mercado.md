@@ -19,7 +19,7 @@ Investigación del 3 de diciembre de 2026. Pregunta: ¿cuánto mercado existe ho
 | Dato | Valor | Fuente | Marca |
 | --- | --- | --- | --- |
 | Usuarios no regulados en el Valle | 1.010 (Cali 407, Yumbo 160, Palmira 132), 17 % del país | XM, Sinergox, 2022 (ver [energia-reactiva-mercado.md](energia-reactiva-mercado.md)) | abierta |
-| Demanda no regulada del Valle | 2.731 GWh al año, 10,6 % del país | XM, Sinergox | abierta |
+| Demanda no regulada del Valle | 2.740 GWh al año, 10,6 % del país | XM, Sinergox | abierta |
 | Empresas medianas y grandes que renovaron matrícula en la Cámara de Comercio de Cali (2026) | 1.800 medianas y 554 grandes | [Valora Analitik](https://www.valoraanalitik.com/?p=572682) | de prensa |
 | Empresas del Valle por tamaño | 155.000 activas: 1,5 % medianas, 0,4 % grandes | Cámara de Comercio, vía prensa | de prensa |
 | Clúster de Energía Inteligente de la Cámara de Comercio de Cali | 535 empresas, ventas de $11,7 billones (2021) | [Portafolio](https://www.portafolio.co/economia/cali-epicentro-de-la-innovacion-y-la-energia-inteligente-570108) | de prensa |

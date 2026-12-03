@@ -6,7 +6,7 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 > Jefe de mantenimiento y gerente financiero de plantas industriales de Cali y Yumbo (alimentos, plásticos, papel, metalmecánica) que compran la energía como usuarios no regulados y ven en la factura de EMCALI o Celsia un cobro por energía reactiva de $5 M al mes o más. Hoy lo pagan sin tiempo para resolverlo, o tienen un banco viejo que nadie revisa. Quien usa la solución (mantenimiento) no es quien paga (finanzas): hay que convencer a los dos.
 
-- En el Valle hay 1.010 usuarios no regulados, que consumen en promedio ~225 MWh al mes ([XM, 2022](../investigacion/energia-reactiva-viabilidad-mercado.md)).
+- En el Valle hay 1.010 usuarios no regulados, que consumen en promedio ~226 MWh al mes ([XM, 2022](../investigacion/energia-reactiva-viabilidad-mercado.md)).
 - Qué hicieron la última vez que tuvieron el cobro: **supuesto**, por confirmar en entrevistas.
 - Primer cliente: por conseguir.
 
