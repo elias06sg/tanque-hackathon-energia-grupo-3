@@ -1,18 +1,9 @@
-import Link from 'next/link';
-import { Campo, Formulario } from '@/componentes/Formulario';
-import { ingresar } from '@/lib/acciones/cuenta';
+import Ingresar from '@/diseno/pages/Ingresar.jsx';
 
-export default function Ingresar() {
+export default function Pagina() {
   return (
-    <main>
-      <h1>Ingresar</h1>
-      <Formulario accion={ingresar} boton="Ingresar">
-        <Campo etiqueta="Correo" name="correo" type="email" required autoComplete="email" />
-        <Campo etiqueta="Contraseña" name="clave" type="password" required autoComplete="current-password" />
-      </Formulario>
-      <p>
-        ¿No tiene cuenta? <Link href="/registro">Regístrese</Link>
-      </p>
+    <main className="diseno">
+      <Ingresar />
     </main>
   );
 }

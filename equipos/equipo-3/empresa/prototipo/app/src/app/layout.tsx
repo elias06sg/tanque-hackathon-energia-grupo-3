@@ -1,33 +1,27 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { salir } from '@/lib/acciones/cuenta';
-import { usuarioActual } from '@/lib/servidor/supabase';
+import Encabezado from '@/diseno/components/Encabezado.jsx';
+import PieDePagina from '@/diseno/components/PieDePagina.jsx';
+import Proveedores from '@/diseno/Proveedores.jsx';
+import { perfilPortal } from '@/lib/servidor/portal';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Energía reactiva · Equipo 3',
-  description: 'Diagnóstico y monitoreo del factor de potencia',
+  title: 'FactorUno · energía reactiva',
+  description: 'Diagnóstico y monitoreo del factor de potencia: el banco se paga con su propio ahorro',
+  icons: { icon: '/favicon.svg' },
 };
 
+// Diseño de Laura (rama landing-diagnostico): encabezado y pie en todas las pantallas.
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  const usuario = await usuarioActual().catch(() => null);
+  const usuario = await perfilPortal();
   return (
-    <html lang="es">
+    <html lang="es" data-scroll-behavior="smooth">
       <body>
-        <header>
-          <Link href="/">Energía reactiva</Link>
-          {usuario && (
-            <nav>
-              <span>
-                {usuario.nombre || 'Usuario'} ({usuario.rol})
-              </span>
-              <form action={salir}>
-                <button type="submit">Salir</button>
-              </form>
-            </nav>
-          )}
-        </header>
-        {children}
+        <Proveedores usuario={usuario}>
+          <Encabezado />
+          {children}
+          <PieDePagina />
+        </Proveedores>
       </body>
     </html>
   );

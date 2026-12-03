@@ -51,7 +51,11 @@ Son funcionales y sin estilos: HTML semántico listo para diseñar. La lógica e
 
 | Ruta | Quién | Qué tiene |
 | --- | --- | --- |
-| `/ingresar`, `/registro` | Todos | Login y registro con correo |
+| `/` | Todos | Landing de FactorUno (diseño de Laura, repo `landing_page_energy`, rama `landing-diagnostico`) |
+| `/diagnostico`, `/resultado` | Todos | Diagnóstico con 5 facturas y su resultado, calculado en el navegador con el mismo motor |
+| `/ingresar` | Todos | Ingreso con Supabase: el cliente va a `/tablero`, el equipo a `/equipo` |
+| `/registro` | Todos | Crea la cuenta, la empresa y la planta, guarda las facturas del diagnóstico, calcula la estimación y pide la visita (`acciones/portal.ts`) |
+| `/tablero` | Cliente | Tablero del diseño de Laura con los datos reales del cliente; las lecturas son de ejemplo hasta tener contrato |
 | `/cliente` | Cliente | Registro de la empresa y su primer sitio; lista de sitios |
 | `/equipo` | Ingeniero | Bandeja de sitios, primero los que esperan una acción |
 | `/sitios/[id]` | Ambos | Facturas → estimación → visita → propuesta del plan → aprobación. Cada rol ve sus acciones. El banco estimado solo lo ve el ingeniero |

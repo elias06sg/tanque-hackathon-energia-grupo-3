@@ -2,7 +2,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PUBLICAS = ['/ingresar', '/registro'];
+const PUBLICAS = ['/ingresar', '/registro', '/diagnostico', '/resultado'];
 
 export async function proxy(request: NextRequest) {
   let respuesta = NextResponse.next({ request });
@@ -19,7 +19,8 @@ export async function proxy(request: NextRequest) {
   });
   const { data } = await supabase.auth.getUser();
   const ruta = request.nextUrl.pathname;
-  if (!data.user && !PUBLICAS.some((p) => ruta.startsWith(p))) {
+  const esPublica = ruta === '/' || PUBLICAS.some((p) => ruta.startsWith(p)); // '/' es la landing
+  if (!data.user && !esPublica) {
     const url = request.nextUrl.clone();
     url.pathname = '/ingresar';
     url.search = '';
@@ -30,5 +31,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // La API de ingesta usa su propio token; los archivos estáticos no necesitan sesión.
-  matcher: ['/((?!api/|_next/static|_next/image|favicon.ico).*)'],
+  matcher: ['/((?!api/|_next/static|_next/image|img/|fonts/|favicon).*)'],
 };

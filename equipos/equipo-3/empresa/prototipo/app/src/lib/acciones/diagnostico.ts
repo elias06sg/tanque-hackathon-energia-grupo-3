@@ -1,13 +1,13 @@
 'use server';
 // Acciones del diagnóstico: empresa, sitios, facturas, estimación y visita.
 import { revalidatePath } from 'next/cache';
-import { diagnosticar, type Parametros } from '@/lib/energia';
 import { exigirUsuario, sitioVisible } from '@/lib/servidor/acceso';
-import { aFactura, catalogo, diagnosticoDelSitio, diagnosticoPorId, facturasDelSitio } from '@/lib/servidor/datos';
+import { diagnosticoDelSitio, diagnosticoPorId, facturasDelSitio } from '@/lib/servidor/datos';
 import { esEquipo, parametrosActivos, supabaseAdmin } from '@/lib/servidor/supabase';
 import { error, num, texto, type Estado } from './estado';
 import { leerFactura } from './factura-form';
 import { facturasEjemplo } from '@/lib/servidor/facturas-ejemplo';
+import { calcular, estimarSitio, guardarPreliminar } from '@/lib/servidor/estimar';
 
 const EDITABLE = ['borrador', 'estimado'];
 
@@ -97,60 +97,14 @@ export async function eliminarFactura(sitioId: string, facturaId: string, _: Est
   return { mensaje: 'Factura eliminada' };
 }
 
-/** Corre el motor con las facturas (y los datos de campo, si hay) y guarda la recomendación preliminar. */
-async function calcular(sitioId: string, horas: number | null, params: Parametros, campo?: { pMedidaKw?: number | null; thdCorriente?: number | null }) {
-  const facturas = (await facturasDelSitio(sitioId)).filter((f) => !f.liquidada).map(aFactura);
-  if (facturas.length === 0) return { error: 'Cargue al menos una factura' } as const;
-  const r = diagnosticar(facturas, horas, params, await catalogo(), campo);
-  if (!r.ok) return { error: r.error } as const;
-  return { r } as const;
-}
-
-async function guardarPreliminar(diagnosticoId: string, banco: NonNullable<Extract<ReturnType<typeof diagnosticar>, { ok: true }>['valor']['banco']>) {
-  const db = supabaseAdmin();
-  await db.from('recomendaciones').update({ vigente: false }).eq('diagnostico_id', diagnosticoId).eq('vigente', true);
-  const b = banco.banco;
-  const { error: e } = await db.from('recomendaciones').insert({
-    diagnostico_id: diagnosticoId,
-    etapa: 'preliminar',
-    origen: 'sistema',
-    kvar_calculado: banco.qcConMargen,
-    kvar_recomendado: b?.kvarTotal ?? banco.qcConMargen,
-    tipo_banco: banco.tipo,
-    num_pasos: b?.numPasos ?? null,
-    kvar_por_paso: b ? b.kvarTotal / b.numPasos : null,
-    catalogo_banco_id: b?.id ?? null,
-    costo_banco: b?.precioReferencia ?? null,
-  });
-  if (e) throw new Error(e.message);
-}
-
 export async function calcularEstimacion(sitioId: string, _: Estado): Promise<Estado> {
   const u = await exigirUsuario();
   const sitio = await sitioVisible(u, sitioId);
   if (!sitio) return error('Sitio no encontrado');
   const previo = await diagnosticoDelSitio(sitioId);
   if (previo && !EDITABLE.includes(previo.estado)) return error('El diagnóstico ya avanzó a la visita');
-  const params = await parametrosActivos();
-  const c = await calcular(sitioId, sitio.horas_operacion_mes, params.datos);
-  if ('error' in c) return error(c.error!);
-  const v = c.r.valor;
-  const fila = {
-    sitio_id: sitioId,
-    parametros_id: params.id,
-    estado: 'estimado',
-    veredicto: v.veredicto,
-    perdida_anual: v.perdidaAnual,
-    ahorro_mensual_esperado: v.ahorroMensual,
-    m_maximo: v.mMaximo,
-    resultado: { ...v, avisos: c.r.avisos },
-  };
-  const db = supabaseAdmin();
-  const { data, error: e } = previo
-    ? await db.from('diagnosticos').update(fila).eq('id', previo.id).select('id').single()
-    : await db.from('diagnosticos').insert(fila).select('id').single();
-  if (e) return error(e.message);
-  await guardarPreliminar(data.id, v.banco);
+  const r = await estimarSitio(sitioId, sitio.horas_operacion_mes, previo?.id ?? null);
+  if ('error' in r) return error(r.error);
   revalidatePath(`/sitios/${sitioId}`);
   return { mensaje: 'Estimación calculada' };
 }

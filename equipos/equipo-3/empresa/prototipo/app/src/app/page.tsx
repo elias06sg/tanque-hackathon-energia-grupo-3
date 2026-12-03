@@ -1,9 +1,10 @@
-import { redirect } from 'next/navigation';
-import { esEquipo } from '@/lib/servidor/supabase';
-import { exigirUsuario } from '@/lib/servidor/acceso';
+import Landing from '@/diseno/pages/Landing.jsx';
 
-// Inicio: cada rol va a su pantalla.
-export default async function Inicio() {
-  const u = await exigirUsuario();
-  redirect(esEquipo(u) ? '/equipo' : '/cliente');
+// Inicio: la landing de Laura, para todos (con sesión, el encabezado lleva a "Mi tablero").
+export default function Inicio() {
+  return (
+    <main className="diseno">
+      <Landing />
+    </main>
+  );
 }

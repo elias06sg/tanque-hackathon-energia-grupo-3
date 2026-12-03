@@ -1,0 +1,105 @@
+// Generado desde el prototipo del Equipo 3 (TypeScript → JavaScript). No editar la lógica sin revisar con el líder técnico.
+// Grupo E: plan único y conciliación mensual. Condiciones en idea.md.
+import { falla, ok } from './tipos';
+/**
+ * Deuda inicial con el aliado: banco, instalación, medidor e ingeniero (la visita).
+ * El aliado los paga al instalar y los cobra con 72 de los 80 puntos: el 80 % paga toda la instalación.
+ */
+export function deudaConAliado(costoBanco, costoInstalacion, c) {
+    return costoBanco + costoInstalacion + c.costoMedidor + c.costoVisita;
+}
+/** Un mes del plan: interés desde la firma, pago al aliado y nuestra parte. */
+export function mesDelPlan(mes, ahorro, estado, c) {
+    let deuda = estado.deuda;
+    const interes = deuda > 0 ? deuda * c.tasaMensual : 0;
+    deuda += interes;
+    if (mes < c.mesInicioAhorro) {
+        return {
+            fila: { mes, etapa: 'montaje', ahorro: 0, interes, pagoAliado: 0, pagoNuestro: 0, clienteSeQueda: 0, deudaDespues: deuda },
+            estado: { deuda },
+        };
+    }
+    const etapa = deuda > 0 ? 'pago_banco' : 'servicio';
+    const base = Math.max(0, ahorro); // con ahorro negativo el cliente no paga ese mes
+    let pagoAliado = 0;
+    let pagoNuestro;
+    if (etapa === 'pago_banco') {
+        pagoAliado = Math.min(c.pctAliado * base, deuda);
+        deuda -= pagoAliado;
+        pagoNuestro = (c.pctPagoBanco - c.pctAliado) * base;
+    }
+    else {
+        pagoNuestro = c.pctServicio * base;
+    }
+    return {
+        fila: {
+            mes,
+            etapa,
+            ahorro,
+            interes,
+            pagoAliado,
+            pagoNuestro,
+            clienteSeQueda: ahorro - pagoAliado - pagoNuestro,
+            deudaDespues: deuda,
+        },
+        estado: { deuda },
+    };
+}
+/** E-01. Simulación del plan mes a mes con un ahorro constante. */
+export function simularPlan(deudaInicial, ahorroMensual, c) {
+    let estado = { deuda: deudaInicial };
+    const filas = [];
+    let mesBancoPagado = null;
+    for (let mes = 1; mes <= c.plazoMeses; mes++) {
+        const r = mesDelPlan(mes, ahorroMensual, estado, c);
+        filas.push(r.fila);
+        if (mesBancoPagado == null && r.fila.etapa === 'pago_banco' && r.estado.deuda <= 1e-6)
+            mesBancoPagado = mes;
+        estado = r.estado;
+    }
+    const suma = (k) => filas.reduce((s, f) => s + f[k], 0);
+    return {
+        filas,
+        mesBancoPagado,
+        deudaFinal: estado.deuda,
+        totales: {
+            cliente: suma('clienteSeQueda'),
+            aliado: suma('pagoAliado'),
+            nosotros: suma('pagoNuestro'),
+            intereses: suma('interes'),
+        },
+    };
+}
+/** E-02. Viabilidad: ahorro mínimo, tamaño de la deuda y pago antes del plazo. */
+export function evaluarViabilidad(deudaInicial, ahorroEsperado, c) {
+    if (ahorroEsperado < c.ahorroMensualMinimo)
+        return falla(`El ahorro esperado ($${Math.round(ahorroEsperado).toLocaleString('es-CO')} al mes) es menor que el mínimo ($${c.ahorroMensualMinimo.toLocaleString('es-CO')})`);
+    const veces = deudaInicial / ahorroEsperado;
+    if (veces > c.maxBancoSobreAhorro)
+        return falla(`La deuda con el aliado (banco, medidor e ingeniero) es ${veces.toFixed(1)} veces el ahorro mensual (máximo ${c.maxBancoSobreAhorro})`);
+    const sim = simularPlan(deudaInicial, ahorroEsperado * c.factorPrudencia, c);
+    if (sim.mesBancoPagado == null)
+        return falla(`La deuda no se termina de pagar antes del mes ${c.plazoMeses}`);
+    return ok(sim);
+}
+/** E-03. Ahorro oficial de un mes con la factura: base ajustada por producción − cobro facturado. */
+export function ahorroOficial(excesoPorKwh, kwhMes, m, d, cobroFacturado) {
+    return excesoPorKwh * kwhMes * m * d - cobroFacturado;
+}
+/** E-03. Liquidación de un mes del contrato. `mesesDeInteres` cubre meses sin factura. */
+export function liquidarMes(input) {
+    const { factura: f, condiciones: c } = input;
+    if (f.kwh < 0 || f.cobroFacturado < 0 || f.m < 1 || f.d < 0)
+        return falla('Datos de la factura no válidos');
+    let estado = input.estado;
+    let interesPrevio = 0;
+    for (let i = 1; i < (input.mesesDeInteres ?? 1); i++) {
+        const extra = estado.deuda > 0 ? estado.deuda * c.tasaMensual : 0;
+        interesPrevio += extra;
+        estado = { ...estado, deuda: estado.deuda + extra };
+    }
+    const ahorro = ahorroOficial(input.excesoPorKwh, f.kwh, f.m, f.d, f.cobroFacturado);
+    const r = mesDelPlan(input.mesContrato, ahorro, estado, c);
+    const avisos = ahorro < 0 ? ['El ahorro del mes salió negativo: el cliente no paga este mes'] : [];
+    return ok({ fila: { ...r.fila, interes: r.fila.interes + interesPrevio }, estado: r.estado }, avisos);
+}

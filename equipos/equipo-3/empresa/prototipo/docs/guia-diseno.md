@@ -62,16 +62,18 @@ Todo está en `app/src/`. En Next.js cada carpeta de `app/` es una URL y su `pag
 
 | URL | Archivo | Quién | Nota |
 | --- | --- | --- | --- |
-| `/` | `app/page.tsx` | Todos | No se ve: manda a `/cliente` o a `/equipo` según el rol |
-| `/ingresar` | `app/(acceso)/ingresar/page.tsx` | Todos | Los paréntesis no cambian la URL: solo agrupan |
-| `/registro` | `app/(acceso)/registro/page.tsx` | Todos | |
+| `/` | `app/page.tsx` → `diseno/pages/Landing.jsx` | Todos | Landing de Laura (rama `landing-diagnostico`) |
+| `/diagnostico`, `/resultado` | `diseno/pages/Diagnostico.jsx`, `Resultado.jsx` | Todos | El cálculo corre en el navegador |
+| `/ingresar` | `app/(acceso)/ingresar/page.tsx` → `diseno/pages/Ingresar.jsx` | Todos | Los paréntesis no cambian la URL: solo agrupan |
+| `/registro` | `app/(acceso)/registro/page.tsx` → `diseno/pages/Registro.jsx` | Todos | Guarda todo con `lib/acciones/portal.ts` |
+| `/tablero` | `app/tablero/page.tsx` → `diseno/pages/Tablero.jsx` | Cliente | Perfil real (`lib/servidor/portal.ts`), lecturas de ejemplo hasta el contrato |
 | `/cliente` | `app/cliente/page.tsx` | Cliente | Dos vistas: sin empresa (formulario) y con empresa (lista) |
 | `/equipo` | `app/equipo/page.tsx` | Ingeniero | Tabla de plantas |
 | `/sitios/[id]` | `app/sitios/[id]/page.tsx` | Ambos | La página principal. `[id]` es el código de la planta |
 | `/sitios/[id]/tablero` | `app/sitios/[id]/tablero/page.tsx` y `EnVivo.tsx` | Ambos | `EnVivo.tsx` es la parte que se actualiza sola |
 | `/sitios/[id]/cuenta` | `app/sitios/[id]/cuenta/page.tsx` | Ambos | |
-| Encabezado de todas las páginas | `app/layout.tsx` | Todos | Nombre, rol y botón Salir |
-| Estilos globales | `app/globals.css` | | Tailwind 4 ya está instalado |
+| Encabezado y pie | `diseno/components/Encabezado.jsx`, `PieDePagina.jsx` | Todos | Con sesión: Mi tablero (cliente) o Panel del equipo y Salir |
+| Estilos globales | `app/globals.css` | | El `index.css` de Laura tal cual, más un bloque al final que viste las pantallas internas (sitios, equipo, contrato) con su paleta. Los archivos de `diseno/` usan `diseno/enrutador.jsx` en vez de react-router |
 
 **Componentes compartidos** (`componentes/`):
 
