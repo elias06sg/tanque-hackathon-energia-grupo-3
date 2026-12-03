@@ -24,7 +24,7 @@ FIJOS_ETAPA = [(0, 1.5), (8, 6.2), (10, 8.31), (15, 12.56)]  # (clientes de $5 M
 @dataclass(frozen=True)
 class Cliente:
     ahorro: float = 5.0
-    banco: float = 25.0
+    banco: float = 15.0               # 150 kVAr: Tablesa $15,0 M a 220 V (cotizaciones.md)
     tasa: float = 0.013
     meses_falla: tuple = (24,)        # supuesto: 1 falla en la etapa del 25 %
     sale_en: int | None = None        # mes en que se retira
@@ -134,16 +134,16 @@ HOY = Cliente()                      # pagamos medidor e ingeniero; el aliado pa
 PLAN = Cliente(medidor_en_banco=True, ingenieria_en_banco=True)  # el 80 % paga banco, medidor e ingeniero
 
 ESCENARIOS_CLIENTE = {
-    "Plan: $5 M de ahorro, banco de $25 M, 1 falla": PLAN,
+    "Plan: $5 M de ahorro, banco de $15 M, 1 falla": PLAN,
     "Plan, cliente grande: $8,25 M, banco de $30 M": replace(PLAN, ahorro=8.25, banco=30.0),
     "3 fallas en vez de 1": replace(PLAN, meses_falla=(15, 24, 33)),
-    "Banco de $35 M en vez de $25 M": replace(PLAN, banco=35.0),
+    "Banco 40 % más caro ($21 M en vez de $15 M)": replace(PLAN, banco=21.0),
     "Cuenta de recaudo a $100.000 al mes": replace(PLAN, recaudo=0.1),
     "El 25 % ya incluye el IVA": replace(PLAN, iva_incluido=True),
     "Ahorro real 30 % menor ($3,5 M)": replace(PLAN, ahorro=3.5),
     "Se va en el mes 18 y paga la multa": replace(PLAN, sale_en=18),
     "Se va en el mes 18 y no paga la multa": replace(PLAN, sale_en=18, paga_multa=False),
-    "Todo lo malo junto (banco $35 M, ahorro $3,5 M, 3 fallas)": replace(PLAN, banco=35.0, ahorro=3.5,
+    "Todo lo malo junto (banco $21 M, ahorro $3,5 M, 3 fallas)": replace(PLAN, banco=21.0, ahorro=3.5,
                                                                         meses_falla=(15, 24, 33)),
     "Si el aliado no acepta: pagamos medidor e ingeniero": HOY,
     "Si el aliado no acepta, cliente grande": replace(HOY, ahorro=8.25, banco=30.0),
@@ -185,7 +185,7 @@ def main() -> None:
                   f"| gana cada mes desde {e['positivo_desde']} | mes 36 {e['mes_final']:5.1f}")
 
     print("\n== Piloto de 5 clientes (1 al mes) ==")
-    for ahorro, banco in ((8.25, 30.0), (5.0, 25.0), (8.25 * 0.7, 30.0)):
+    for ahorro, banco in ((8.25, 30.0), (5.0, 15.0), (8.25 * 0.7, 30.0)):
         for nombre_c, c in (("hoy", HOY), ("plan", PLAN), ("plan + 10 %", replace(PLAN, comision_10_al_instalar=True))):
             e = empresa(RITMOS["Piloto: 5 clientes (1 al mes) y nada más"], replace(c, ahorro=ahorro, banco=banco))
             print(f"ahorro {ahorro:.2f} | {nombre_c:12s}: caja mínima {e['caja_minima']:6.1f} (mes {e['mes_caja_minima']}), "

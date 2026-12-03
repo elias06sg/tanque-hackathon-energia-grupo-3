@@ -162,15 +162,15 @@ Convenciones:
 | **facturas** | `id`, `sitio_id`, `periodo_inicio` (única junto con `sitio_id`), `periodo_fin`, `dias`, `kwh_activa`, `kvarh_inductiva`, `kvarh_capacitiva` (opcional), `kvarh_penalizada` (opcional; si viene, es el dato preferido), `factor_m` (opcional; si falta se usa 1), `cargo_d` (opcional; si falta se deduce), `valor_reactiva`, `archivo_path` (opcional), `origen` (`ia` o `manual`), `revisada` |
 | **diagnosticos** | `id`, `sitio_id`, `parametros_id`, `estado` (`borrador`, `estimado`, `visita_solicitada`, `en_evaluacion` o `aprobado`), `veredicto`, `perdida_anual`, `ahorro_mensual_esperado`, `m_maximo`, `resultado` (jsonb con la salida completa del motor, incluida la simulación del plan), `aprobado_por`, `aprobado_en` |
 | **visitas** | `id`, `diagnostico_id` (única), `estado` (`solicitada`, `agendada` o `realizada`), `horarios_preferidos`, `contacto`, `ingeniero_id` y `fecha_programada` (se llenan al confirmar), `p_medida_kw`, `thd_corriente`, `banco_existente`, `cargas` (jsonb), `observaciones` |
-| **recomendaciones** | `id`, `diagnostico_id`, `etapa` (`preliminar`, que es el banco estimado, o `final`), `origen` (`sistema` o `ingeniero`), `kvar_calculado`, `kvar_recomendado`, `tipo_banco`, `num_pasos`, `kvar_por_paso`, `catalogo_banco_id`, `justificacion` (obligatoria si el origen es `ingeniero`), `costo_banco` y `costo_instalacion` (obligatorios en la etapa `final`), `costo_total`, `vigente` |
+| **recomendaciones** | `id`, `diagnostico_id`, `etapa` (`preliminar`, que es el banco estimado, o `final`), `origen` (`sistema` o `ingeniero`), `kvar_calculado`, `kvar_recomendado`, `tipo_banco`, `num_pasos`, `kvar_por_paso`, `catalogo_banco_id`, `justificacion` (obligatoria si el origen es `ingeniero`), `costo_banco` y `costo_instalacion` (obligatorios en la etapa `final`), `costo_total` (deuda con el aliado: banco + instalación + medidor + ingeniero), `vigente` |
 | **lineas_base** | `id`, `sitio_id`, `diagnostico_id` (única), `exceso_por_kwh` (**con esto se mide el ahorro**), `kwh_prom`, `kvarh_penalizada_prom`, `valor_reactiva_prom`, `cargo_d_prom`, `meses_usados` |
 
 ### Contrato y conciliación
 
 | Tabla | Campos |
 | --- | --- |
-| **contratos** | `id`, `sitio_id`, `linea_base_id` (única), `recomendacion_id`, `parametros_id` (de ahí salen las condiciones del plan), `deuda_inicial` (banco e instalación; genera intereses desde la firma), `deuda_actual`, `credito_visita` (lo que pagó por la visita, que se le descuenta de nuestra parte) y `credito_visita_pendiente`, `mes_pago_estimado` (de E-01), `fecha_firma`, `estado` (`activo`, `banco_pagado` o `terminado`) |
-| **liquidaciones** | `id`, `contrato_id`, `factura_id` (única), `mes_contrato` (1 a 36), `ahorro` (E-03), `etapa` (`montaje`, `pago_banco` o `servicio`), `interes`, `pago_aliado`, `pago_nuestro`, `credito_aplicado`, `cliente_se_queda`, `deuda_despues`. La pareja `(contrato_id, mes_contrato)` es única |
+| **contratos** | `id`, `sitio_id`, `linea_base_id` (única), `recomendacion_id`, `parametros_id` (de ahí salen las condiciones del plan), `deuda_inicial` (banco, instalación, medidor e ingeniero; genera intereses desde la firma), `deuda_actual`, `mes_pago_estimado` (de E-01), `fecha_firma`, `estado` (`activo`, `banco_pagado` o `terminado`) |
+| **liquidaciones** | `id`, `contrato_id`, `factura_id` (única), `mes_contrato` (1 a 36), `ahorro` (E-03), `etapa` (`montaje`, `pago_banco` o `servicio`), `interes`, `pago_aliado`, `pago_nuestro`, `cliente_se_queda`, `deuda_despues`. La pareja `(contrato_id, mes_contrato)` es única |
 
 ### Monitoreo
 

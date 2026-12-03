@@ -8,7 +8,7 @@ Versión 0.5 · 3 de diciembre de 2026 · Equipo 3, producto para empresas.
 
 Un solo producto con un solo plan.
 
-- **Diagnóstico.** El cliente sube sus últimas 12 facturas y recibe gratis una **estimación**: cuánto paga hoy por reactiva y cuánto ahorraría. Si el ahorro alcanza el mínimo, se le ofrece la **visita del ingeniero**, que cuesta $1,5 M y se le descuenta si firma. El ingeniero mide en planta (incluidos los armónicos) y dimensiona el banco. Con eso el sistema arma la **propuesta del plan**: cuánto paga en cada etapa y en qué mes termina de pagar el banco.
+- **Diagnóstico.** El cliente sube sus últimas 12 facturas y recibe gratis una **estimación**: cuánto paga hoy por reactiva y cuánto ahorraría. Si el ahorro alcanza el mínimo, se le ofrece la **visita del ingeniero**, que cuesta $1,5 M si no firma; si firma, se suma a lo que financia el aliado y se paga con el 80 % del ahorro. El ingeniero mide en planta (incluidos los armónicos) y dimensiona el banco. Con eso el sistema arma la **propuesta del plan**: cuánto paga en cada etapa y en qué mes termina de pagar el banco.
 - **Plan único.** El cliente compra el banco a plazos con el aliado y lo paga con su ahorro:
   - Primero paga el 80 % del ahorro (72 puntos van al aliado y 8 a nosotros) hasta que la deuda llega a cero.
   - Después paga el 25 % hasta el mes 36.
@@ -45,13 +45,13 @@ Un solo producto con un solo plan.
 | RF-05 | Para cada mes, el sistema calcula el **factor de potencia**, los **kVArh penalizados** y el **cobro** (kVArh × M × D). Si la factura trae los kVArh penalizados, usa ese valor. |
 | RF-06 | El sistema entrega:<br>- el **veredicto**: `sí` si el ahorro mensual alcanza el mínimo, `leve` si hay cobro pero menor, `no` si no hay cobro;<br>- la **pérdida anual**;<br>- el **ahorro mensual esperado**;<br>- el **riesgo del factor M**: el M más alto que aparece en sus facturas y lo que pagaría en un mes con falla. |
 | RF-07 | El sistema calcula el **banco estimado**: Qc con margen, redondeado al catálogo, fijo o automático. **Solo lo ve el ingeniero.** |
-| RF-08 | El cliente ve la estimación **en lenguaje simple**, marcada como estimación:<br>- cuánto paga hoy;<br>- cuánto ahorraría;<br>- una gráfica de su cobro mes a mes.<br>Si el veredicto es `sí`, lo invita a pedir la visita y le explica que cuesta $1,5 M y se descuenta si firma. |
+| RF-08 | El cliente ve la estimación **en lenguaje simple**, marcada como estimación:<br>- cuánto paga hoy;<br>- cuánto ahorraría;<br>- una gráfica de su cobro mes a mes.<br>Si el veredicto es `sí`, lo invita a pedir la visita y le explica que cuesta $1,5 M si no firma y que, si firma, se paga con el 80 % del ahorro. |
 | RF-09 | El cliente **solicita la visita**: indica sus horarios preferidos y un contacto. Puede ver el estado de la solicitud. |
 | RF-10 | El ingeniero **confirma la visita**: fija la fecha y queda asignado. |
 | RF-11 | El ingeniero **registra la evaluación en planta**: potencia medida, **distorsión armónica de corriente (THD)**, cargas principales, si ya hay un banco y observaciones. |
 | RF-12 | El sistema **recalcula el banco** con los datos de campo y recomienda filtro si el THD supera el umbral. El ingeniero puede ajustar el banco dejando la razón. |
-| RF-13 | El ingeniero registra el **costo de la solución**: banco e instalación. Ese valor es la **deuda inicial con el aliado** y genera intereses desde la firma. La visita ($1,5 M) queda como **crédito del cliente**: si firma, se le descuenta de lo que nos paga en el plan. |
-| RF-14 | El sistema **simula el plan** mes a mes con el 80 % del ahorro esperado, para no prometer de más. Muestra:<br>- cuánto paga el cliente en cada etapa;<br>- en qué mes termina de pagar el banco;<br>- cuánto se queda el cliente en 36 meses.<br>Además **valida** dos reglas: el banco no cuesta más de 6 veces el ahorro mensual y la deuda se paga antes del mes 36. |
+| RF-13 | El ingeniero registra el **costo de la solución**: banco e instalación. El sistema le suma el **medidor** ($2,5 M) y el **ingeniero** (la visita, $1,5 M). Ese total es la **deuda inicial con el aliado**, que la paga al instalar y la cobra con 72 de los 80 puntos; genera intereses desde la firma. Así **el 80 % del ahorro paga toda la instalación**. |
+| RF-14 | El sistema **simula el plan** mes a mes con el 80 % del ahorro esperado, para no prometer de más. Muestra:<br>- cuánto paga el cliente en cada etapa;<br>- en qué mes termina de pagar el banco;<br>- cuánto se queda el cliente en 36 meses.<br>Además **valida** dos reglas: la deuda con el aliado no es más de 6 veces el ahorro mensual y se paga antes del mes 36. |
 | RF-15 | El ingeniero **aprueba** y el sistema:<br>- congela la **línea base** (exceso de reactiva por kWh de las 12 facturas);<br>- crea el **contrato** con la deuda inicial y las condiciones del plan;<br>- registra el **dispositivo** de monitoreo con su token. |
 
 ### Monitoreo
@@ -68,7 +68,7 @@ Un solo producto con un solo plan.
 
 | ID | Requerimiento |
 | --- | --- |
-| RF-21 | El ingeniero **registra la factura del mes** de un cliente con contrato, con la misma lectura y revisión de RF-02 y RF-03. El sistema calcula el **ahorro oficial**:<br>`exceso por kWh de la línea base × kWh del mes × M × D − cobro de reactiva facturado`.<br>Lo **reparte según la etapa** (80 % o 25 %), descuenta el crédito de la visita que quede y **actualiza la deuda** del banco con intereses. Si el ahorro sale negativo, ese mes el cliente no paga y el negativo no se arrastra. |
+| RF-21 | El ingeniero **registra la factura del mes** de un cliente con contrato, con la misma lectura y revisión de RF-02 y RF-03. El sistema calcula el **ahorro oficial**:<br>`exceso por kWh de la línea base × kWh del mes × M × D − cobro de reactiva facturado`.<br>Lo **reparte según la etapa** (80 % o 25 %) y **actualiza la deuda** con el aliado, con intereses. Si el ahorro sale negativo, ese mes el cliente no paga y el negativo no se arrastra. |
 | RF-22 | El cliente ve su **estado de cuenta**:<br>- el ahorro y el pago de cada mes;<br>- cuánto debe del banco y cuántos meses faltan;<br>- las alertas que se atendieron en el mes. |
 
 ## 4. Parámetros
@@ -81,7 +81,7 @@ Los cálculos no tienen valores fijos en el código: los leen de una tabla de pa
 | Factor M | Lo trae la factura; si no aparece, se usa 1 con un aviso. Se aplica cuando el exceso pasa de 10 días en el mes | CREG 015 de 2018 y CREG 199 de 2019 |
 | Cargo D | Lo trae la factura (cargo de distribución del nivel de tensión, $/kWh); si no aparece, se deduce del cobro | CREG 015 de 2018 |
 | Cobro de reactiva capacitiva | Parámetro. **Por confirmar** después de la CREG 101 035 de 2024 | [energia-reactiva-validacion.md](../../../investigacion/energia-reactiva-validacion.md) |
-| Plan | 80 % del ahorro (72 al aliado, 8 a nosotros) hasta pagar el banco; luego 25 % hasta el mes 36. El ahorro empieza en el mes 3. Tasa del aliado: 1,3 % mensual desde la firma. La visita ($1,5 M) se descuenta de nuestra parte si el cliente firma | `idea.md` y el equipo |
+| Plan | 80 % del ahorro (72 al aliado, 8 a nosotros) hasta pagar la deuda (banco, instalación, medidor e ingeniero); luego 25 % hasta el mes 36. El ahorro empieza en el mes 3. Tasa del aliado: 1,3 % mensual desde la firma. La visita ($1,5 M) solo se cobra aparte si el cliente no firma | `idea.md` y el equipo |
 | Reglas de viabilidad | Ahorro mínimo de $5 M al mes; el banco no cuesta más de 6 veces el ahorro mensual; la promesa se calcula con el 80 % del ahorro | `idea.md` |
 | Meta de cumplimiento | Al menos el 98 % de las horas sin exceso; alerta a los 3 días con exceso | `idea.md` |
 | FP objetivo, margen de diseño, umbral de THD y catálogo | Los define el ingeniero; el catálogo es de ejemplo | — |

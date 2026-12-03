@@ -12,7 +12,7 @@ La documentación técnica está en [docs/](docs/README.md).
 
 ### 1. Supabase
 1. Crear un proyecto en [supabase.com](https://supabase.com).
-2. En **SQL Editor**, correr completo `supabase/migrations/0001_esquema.sql` y después `supabase/seed.sql`.
+2. En **SQL Editor**, correr completo `supabase/migrations/0001_esquema.sql`, después `supabase/migrations/0002_el_80_paga_todo.sql` y por último `supabase/seed.sql`. Si la base ya estaba creada, basta con correr `0002_el_80_paga_todo.sql`.
 3. En **Authentication → Sign In / Providers → Email**, desactivar "Confirm email" para la demo.
 4. En **Project Settings → API**, copiar la URL, la clave `anon` y la clave `service_role`.
 

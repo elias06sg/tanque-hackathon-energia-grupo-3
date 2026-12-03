@@ -26,6 +26,7 @@ export const PARAMETROS_V1: Parametros = {
     plazoMeses: 36,
     tasaMensual: 0.013,
     costoVisita: 1_500_000,
+    costoMedidor: 2_500_000,
     factorPrudencia: 0.8,
     maxBancoSobreAhorro: 6,
     ahorroMensualMinimo: 5_000_000,

@@ -27,7 +27,8 @@ export type CondicionesPlan = {
   pctServicio: number; // 0,25
   plazoMeses: number; // 36
   tasaMensual: number; // 0,013, desde la firma
-  costoVisita: number; // 1.500.000
+  costoVisita: number; // 1.500.000: visita e ingeniería. Si firma, va en la deuda con el aliado
+  costoMedidor: number; // 2.500.000: medidor con 4G e instalación. Va en la deuda con el aliado
   factorPrudencia: number; // 0,80
   maxBancoSobreAhorro: number; // 6
   ahorroMensualMinimo: number; // 5.000.000

@@ -16,7 +16,7 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 - **Cómo lo resuelve hoy y qué le molesta:**
   - paga el cobro cada mes;
-  - o compra de contado un banco de ~$25 M, que nadie vigila;
+  - o compra de contado un banco de ~$15 M, que nadie vigila;
   - cuando falla un condensador se entera en la factura, y si el exceso se repite el cobro se multiplica hasta 12 veces (factor M, [CREG 015 de 2018](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0015_2018.htm) y CREG 199 de 2019).
 - **Cómo sabemos que le duele:** por datos públicos. En 2019 la ANDI calculó $6.300 M al mes de impacto en ~57 plantas. **No lo hemos visto en una empresa real todavía.**
 
@@ -33,7 +33,7 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 ## 5. Fuentes de ingreso
 
-> Paga la empresa, por transferencia mensual a una cuenta de recaudo, después de cada factura. Hoy paga unos $5 M al mes de reactiva. Del mes 3 hasta pagar la instalación (banco, medidor e ingeniero, ~mes 11) paga el 80 % del ahorro: 72 puntos al aliado y 8 a nosotros. Hasta el mes 36 paga el 25 % ($1,25 M al mes si ahorra $5 M). Renovación opcional: 10 % del ahorro, mínimo $400.000 al mes. La visita del ingeniero cuesta $1,5 M si no firma; si firma, se paga con el 80 %. El aliado nos paga una comisión del 5–10 % de cada banco.
+> Paga la empresa, por transferencia mensual a una cuenta de recaudo, después de cada factura. Hoy paga unos $5 M al mes de reactiva. Del mes 3 hasta pagar la instalación (banco, medidor e ingeniero, ~mes 8) paga el 80 % del ahorro: 72 puntos al aliado y 8 a nosotros. Hasta el mes 36 paga el 25 % ($1,25 M al mes si ahorra $5 M). Renovación opcional: 10 % del ahorro, mínimo $400.000 al mes. La visita del ingeniero cuesta $1,5 M si no firma; si firma, se paga con el 80 %. El aliado nos paga una comisión del 5–10 % de cada banco.
 
 - **No le hemos preguntado a ninguna empresa si pagaría estos porcentajes.** Salen de un consejo simulado con IA y de contratos de ahorro compartido ([Hawaii State Energy Office](https://energy.hawaii.gov/wp-content/uploads/2012/06/Pros-and-Cons-of-guaranteed-vs.-shared-energy-savings-2013.pdf)).
 
@@ -53,6 +53,6 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 ## 9. Estructura de costos
 
-> Fijos del piloto: $1,5 M al mes (contador $500.000, nube $200.000, transporte $300.000, celulares $150.000, póliza $150.000, cámara de comercio y banco $100.000, imprevistos $100.000). Variables por cliente: unos $350.000 al mes para atenderlo. El ingeniero (~$1,5 M) y el medidor (~$2,5 M) los paga el aliado y se cobran con el 80 %, igual que el banco: no son costo nuestro. Nuestro tiempo: los fundadores venden sin sueldo en el piloto. Cada cliente de $5 M deja ~$25 M en 3 años (margen del 68 %). Con 2 clientes de $5 M pagando el 25 % se cubren los fijos del piloto. Para contratar un ingeniero fijo ($6,2 M al mes) hacen falta 8 clientes de $5 M o 4 grandes.
+> Fijos del piloto: $1,5 M al mes (contador $500.000, nube $200.000, transporte $300.000, celulares $150.000, póliza $150.000, cámara de comercio y banco $100.000, imprevistos $100.000). Variables por cliente: unos $330.000 al mes para atenderlo. El ingeniero (~$1,5 M) y el medidor (~$2,5 M) los paga el aliado y se cobran con el 80 %, igual que el banco: no son costo nuestro. Nuestro tiempo: los fundadores venden sin sueldo en el piloto. Cada cliente de $5 M deja ~$28 M en 3 años (margen del 72 %). Con 2 clientes de $5 M pagando el 25 % se cubren los fijos del piloto. Para contratar un ingeniero fijo ($6,2 M al mes) hacen falta 8 clientes de $5 M o 4 grandes.
 
 - Los sueldos tienen fuente. Los otros gastos son **supuestos por cotizar** ([costeo.md](costeo.md#costos-fijos-mensuales)).

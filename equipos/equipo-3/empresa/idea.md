@@ -38,13 +38,13 @@ Un dato, su fuente y su marca.
    - la solicitud del certificado UPME a nombre del cliente, que tramitamos nosotros antes de la compra.
 
    El aliado pone la plata e instala el banco, certificado RETIE. Nosotros instalamos el medidor y conectamos el panel. **El aliado también paga el medidor y el trabajo del ingeniero**, y los suma a la deuda: así toda la instalación se paga con el 80 % (pendiente de acordar con el aliado).
-5. **Pago de la instalación (mes 3 a ~11).** El cliente paga el **80 % del ahorro** hasta cubrir el banco, el medidor y el ingeniero: 72 puntos van al aliado (deuda e intereses) y 8 puntos a nosotros. El cliente se queda con el 20 % sin haber invertido.
-6. **Servicio (hasta el mes 36 desde la firma, unos 25 meses).** Ya pagada la instalación, el cliente paga el **25 % del ahorro** y se queda con el 75 %. En el mes 36 termina el contrato; el banco ya era suyo.
+5. **Pago de la instalación (mes 3 a ~8).** El cliente paga el **80 % del ahorro** hasta cubrir el banco, el medidor y el ingeniero: 72 puntos van al aliado (deuda e intereses) y 8 puntos a nosotros. El cliente se queda con el 20 % sin haber invertido.
+6. **Servicio (hasta el mes 36 desde la firma, unos 28 meses).** Ya pagada la instalación, el cliente paga el **25 % del ahorro** y se queda con el 75 %. En el mes 36 termina el contrato; el banco ya era suyo.
 7. **Renovación (opcional, cada año).** Paga el **10 % del ahorro, con un mínimo de $400.000 al mes** (lo que sea mayor) por monitoreo, soporte y garantía.
 
 **Por qué el cliente es dueño desde el día 1:**
 - La Ley 1715 da tres beneficios a quien invierte en un compensador de reactiva: deducción de hasta el 50 % en renta, exclusión de IVA y depreciación acelerada. Los recibe el dueño, y si el dueño fuera el aliado se los llevaría él.
-- **Ejemplo:** con un banco de $25 M el cliente puede deducir hasta $12,5 M. Con una tarifa de renta del 35 %, son hasta unos **$4,4 M menos de impuesto**.
+- **Ejemplo:** con un banco de $15 M el cliente puede deducir hasta $7,5 M. Con una tarifa de renta del 35 %, son hasta unos **$2,6 M menos de impuesto**.
 - En el mes 36 no hay que transferir la máquina, así que no hay riesgo de que la DIAN vea un ingreso por un equipo regalado.
 - **Lo que hay que cuidar:**
   - el aliado pierde el beneficio y puede pedir una tasa algo mayor;
@@ -56,8 +56,8 @@ Un dato, su fuente y su marca.
 **Quién paga el montaje y cuánto se demora en pagarse:**
 - El aliado pone la plata del banco, la instalación, el medidor y el ingeniero desde el inicio. El cliente se la devuelve con intereses, con 72 puntos del 80 % del ahorro. **Así el 80 % cubre toda la infraestructura y el personal de la instalación**, y nosotros casi no ponemos plata por cliente.
 - El contrato no fija los meses. Dice: «el 80 % del ahorro va al aliado **hasta que la deuda llegue a cero**». Si un mes se ahorra más, se paga antes.
-- Antes de firmar calculamos cuántos meses tomará, como un crédito: deuda más intereses, menos el pago de cada mes. Con un ahorro de $5 M y una deuda de $29 M (banco $25 M, medidor $2,5 M e ingeniero $1,5 M) al 1,3 % mensual son unos **9 pagos** (mes 3 a 11).
-- Aunque el ahorro real salga a la mitad, se paga en unos 19 meses (mes 21), antes del mes 36. Para eso hay dos reglas:
+- Antes de firmar calculamos cuántos meses tomará, como un crédito: deuda más intereses, menos el pago de cada mes. Con un ahorro de $5 M y una deuda de $19 M (banco $15 M, medidor $2,5 M e ingeniero $1,5 M) al 1,3 % mensual son unos **6 pagos** (mes 3 a 8).
+- Aunque el ahorro real salga a la mitad, se paga en unos 12 meses (mes 14), antes del mes 36. Para eso hay dos reglas:
   1. todo lo financiado no cuesta más de 5–6 veces el ahorro mensual;
   2. calculamos con el 80 % del ahorro del diagnóstico, no con el 100 %.
 - Cada mes la cuenta de recaudo baja la deuda. El informe del cliente muestra cuánto debe y cuántos meses faltan.
@@ -93,8 +93,8 @@ El banco no lo fabricamos: lo que es nuestro es el software, el servicio y la el
   - respondemos de forma remota en 4 horas hábiles y vamos a la planta en Cali en 24 a 48 horas;
   - hacemos termografía y medición de capacitancia una vez al año, y cambiamos el condensador que pierda más del 10 %.
 - **Si falla y vuelve el cobro:** el ahorro medido baja solo (se descuenta el cobro facturado), así que el cliente ya paga menos. Además:
-  - **mientras se paga el banco (mes 3 a ~10):** si la falla es del equipo (un condensador o el regulador), la cubre **la garantía del fabricante, es decir, el aliado**: repara el banco y le devuelve al cliente lo cobrado. Nosotros respondemos por el servicio: vigilar, avisar y llegar a tiempo. Si la falla es nuestra (no avisamos o no llegamos a tiempo), ese mes no cobramos nuestros 8 puntos y devolvemos lo cobrado con la reserva de garantía;
-  - **desde el mes 11 (etapa del 25 %):** la garantía es toda nuestra y tiene dos partes: **(a)** ese mes no nos paga el 25 %, y **(b)** le devolvemos lo que el operador le cobró de reactiva en la factura. Tope: lo que valen **2 cuotas por falla y 4 cuotas al año**. Una falla normal (cobro de ~$0,8 M) se devuelve completa.
+  - **mientras se paga el banco (mes 3 a ~8):** si la falla es del equipo (un condensador o el regulador), la cubre **la garantía del fabricante, es decir, el aliado**: repara el banco y le devuelve al cliente lo cobrado. Nosotros respondemos por el servicio: vigilar, avisar y llegar a tiempo. Si la falla es nuestra (no avisamos o no llegamos a tiempo), ese mes no cobramos nuestros 8 puntos y devolvemos lo cobrado con la reserva de garantía;
+  - **desde el mes 9 (etapa del 25 %):** la garantía es toda nuestra y tiene dos partes: **(a)** ese mes no nos paga el 25 %, y **(b)** le devolvemos lo que el operador le cobró de reactiva en la factura. Tope: lo que valen **2 cuotas por falla y 4 cuotas al año**. Una falla normal (cobro de ~$0,8 M) se devuelve completa.
 - **El tope y el factor M (se dice desde la venta, por escrito):**
   - la garantía **no cubre sin límite** un cobro multiplicado por el factor M. Si el cobro de un mes pasa del tope, **el cliente paga la diferencia**;
   - **ejemplo** con un ahorro de $5 M: el tope por falla es 2 × $1,25 M = $2,5 M. Si una falla deja un cobro de $0,8 M, se devuelve completo. Si además se aplica M = 6, el cobro sube a $4,8 M: le devolvemos $2,5 M y el cliente paga $2,3 M;
@@ -106,10 +106,10 @@ El banco no lo fabricamos: lo que es nuestro es el software, el servicio y la el
 - **Qué no cubre:** aumentos de carga de más de 20 % sin avisarnos, armónicos por encima de lo pactado o manipulación del tablero. En esos casos ajustamos el banco, cobrando el ajuste.
 - **Por qué podemos ofrecerla:** un condensador dura entre 130.000 y 240.000 horas, y en 36 meses usa apenas el 11–20 % de su vida ([TDK](https://www.tdk-electronics.tdk.com/en/530352/products/product-catalog/components-for-power-factor-correction-and-harmonic-filtering/product-overview/phasecap-premium)). El riesgo real son los armónicos, y por eso los medimos antes de instalar.
 
-**Por qué sigue pagando el 25 % cuando el banco ya está pagado:** cerca del 90 % de lo que gana el negocio llega entre los meses 11 y 36, cuando el banco ya es del cliente.
+**Por qué sigue pagando el 25 % cuando el banco ya está pagado:** cerca del 90 % de lo que gana el negocio llega entre los meses 9 y 36, cuando el banco ya es del cliente.
 
 - **Cuándo puede irse:**
-  - en el mes 12 o 13, cuando el gerente financiero revisa gastos y piensa «el banco ya es mío, ¿para qué sigo pagando $1,25 M al mes?»;
+  - en el mes 9 o 10, cuando el gerente financiero revisa gastos y piensa «el banco ya es mío, ¿para qué sigo pagando $1,25 M al mes?»;
   - si otra empresa le ofrece lo mismo más barato;
   - si la planta cierra o se vende.
 - **Cómo lo evitamos, en este orden:**
@@ -125,7 +125,7 @@ El banco no lo fabricamos: lo que es nuestro es el software, el servicio y la el
 | 33 | 4 | ~$3,5 M |
 
 - **Por qué el 70 % y no el 100 %:**
-  - si el cliente se va, dejamos de gastar ~$340 mil al mes en atenderlo. Lo que de verdad perdemos es la ganancia, unos $24 M si se va en el mes 11, y el 70 % equivale a eso;
+  - si el cliente se va, dejamos de gastar ~$330 mil al mes en atenderlo. Lo que de verdad perdemos es la ganancia, unos $24 M si se va en el mes 11, y el 70 % equivale a eso;
   - una multa mayor que lo que perdemos se puede rebajar en un juicio (cláusula penal, Código Civil);
   - con una multa enorme el cliente no firma.
 
@@ -160,15 +160,15 @@ Paga la empresa, con parte del ahorro que le generamos. Un solo plan (porcentaje
 | Consulta y cálculo del ahorro | Nada | $0 |
 | Visita del ingeniero | $1,5 M solo si no firma | $0 aparte: si firma, se paga con el 80 % |
 | Mes 1–2 (firma e instalación) | Nada | $0 |
-| Mes 3 hasta pagar la instalación (~mes 11) | 80 % del ahorro (72 al aliado, 8 a nosotros) | Paga $4 M y se queda con $1 M |
+| Mes 3 hasta pagar la instalación (~mes 8) | 80 % del ahorro (72 al aliado, 8 a nosotros) | Paga $4 M y se queda con $1 M |
 | Hasta el mes 36 | 25 % del ahorro | Paga $1,25 M y se queda con $3,75 M |
-| Impuesto de renta (una vez) | Deducción de hasta el 50 % del banco | Hasta ~$4,4 M menos de impuesto (banco de $25 M, tarifa del 35 %) |
+| Impuesto de renta (una vez) | Deducción de hasta el 50 % del banco | Hasta ~$2,6 M menos de impuesto (banco de $15 M, tarifa del 35 %) |
 | Renovación anual (opcional) | 10 % del ahorro, mínimo $400.000 al mes | Paga $500.000 y se queda con $4,5 M |
 
 - **Cliente mínimo:** ahorro de **$5 M al mes** o más; preferimos los de $8 M o más. Con clientes más pequeños el negocio no cubre sus costos ([evaluacion-plan.md](../investigacion/evaluacion-plan.md)).
 - **Por qué paga:** no invierte, desde el primer mes paga menos que antes, y le garantizamos que el cobro no vuelve ni se multiplica.
-- **Frente a comprar el banco solo:** en 36 meses el cliente de $5 M se queda con unos $104 M en vez de $144 M. La diferencia es el precio de no invertir, no encargarse del tema, tener el medidor y la garantía. Cálculo propio en [costeo_caja.py](../investigacion/costeo_caja.py).
-- **Lo que nos deja a nosotros:** un cliente de $5 M deja ~$25 M en 3 años (margen del 68 %); uno de $8,25 M, ~$52 M (79 %). Detalle en [costeo.md](costeo.md#margen-utilidad-y-caja).
+- **Frente a comprar el banco solo:** en 36 meses el cliente de $5 M se queda con unos $112 M en vez de $154 M. La diferencia es el precio de no invertir, no encargarse del tema, tener el medidor y la garantía. Cálculo propio en [costeo_caja.py](../investigacion/costeo_caja.py).
+- **Lo que nos deja a nosotros:** un cliente de $5 M deja ~$28 M en 3 años (margen del 72 %); uno de $8,25 M, ~$52 M (79 %). Detalle en [costeo.md](costeo.md#margen-utilidad-y-caja).
 - **Tasa del aliado:** 1,3–1,4 % mensual con certificado UPME. El interés bancario corriente es 18,89 % EA, unos 1,45 % mensuales ([Superfinanciera, noviembre de 2026](https://www.superfinanciera.gov.co/publicaciones/10116308/superfinanciera-certifica-el-interes-bancario-corriente/)). Marca: abierta.
 - **Incentivos:** los compensadores de reactiva están en la lista UPME ([Resolución UPME 563 de 2026](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_upme_0563_2026.htm)). Como el cliente compra el banco a plazos, es él quien puede deducir hasta el 50 % de la inversión en renta ([Ley 1715, art. 11](http://www.secretariasenado.gov.co/senado/basedoc/ley_1715_2014.html)). Marca: abierta. Que aplique a una compra financiada está por confirmar con un contador.
 

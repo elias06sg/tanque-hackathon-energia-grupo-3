@@ -11,7 +11,7 @@ insert into parametros (version, activo, datos, notas) values (1, true, '{
   "variacionCargaAutomatico": 0.3,
   "umbralesAlerta": { "ventanaMin": 10, "diasExceso": 3, "capacitanciaMin": 0.9, "metaCumplimiento": 0.98, "huecoMaxMin": 5, "diasProyeccion": 7 },
   "plan": { "mesInicioAhorro": 3, "pctPagoBanco": 0.8, "pctAliado": 0.72, "pctServicio": 0.25, "plazoMeses": 36,
-            "tasaMensual": 0.013, "costoVisita": 1500000, "factorPrudencia": 0.8, "maxBancoSobreAhorro": 6, "ahorroMensualMinimo": 5000000 }
+            "tasaMensual": 0.013, "costoVisita": 1500000, "costoMedidor": 2500000, "factorPrudencia": 0.8, "maxBancoSobreAhorro": 6, "ahorroMensualMinimo": 5000000 }
 }'::jsonb, 'Regla: CREG 015 de 2018. Plan: idea.md. FP objetivo, margen, THD y umbrales: supuestos del ingeniero.');
 
 insert into catalogo_bancos (referencia, kvar_total, num_pasos, tipo)
