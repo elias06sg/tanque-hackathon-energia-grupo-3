@@ -1,4 +1,4 @@
-# Modelo canvas: energía reactiva (B2B)
+# Factor Uno · modelo canvas: energía reactiva (B2B)
 
 Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debajo, las notas y fuentes. Detalle en [idea.md](idea.md) y [costeo.md](costeo.md).
 

@@ -1,5 +1,7 @@
 # Ficha del producto o servicio
 
+**Nombre: Factor Uno.** Llevamos el factor de potencia de la planta hacia 1, donde no hay cobro de reactiva.
+
 > Respondan cada punto. Cada dato lleva fuente, enlace, fecha y marca (fuente abierta o de prensa). Si no lo encuentran, escriban «no lo encontré».
 
 Detalle de las fuentes en [../investigacion/energia-reactiva-mercado.md](../investigacion/energia-reactiva-mercado.md) y [../investigacion/energia-reactiva-validacion.md](../investigacion/energia-reactiva-validacion.md). Canvas en [modelo-canvas.md](modelo-canvas.md).
@@ -143,7 +145,17 @@ Detalle del plan y del consejo que lo definió en [../investigacion/plan-consens
 
 ## 4. ¿Qué funciona de verdad en el prototipo y qué está simulado?
 
-(Por responder)
+Detalle y pasos para abrirlo en [prototipo.md](prototipo.md).
+
+- **Funciona de verdad:**
+  - el motor de cálculo con la regla de cobro de la CREG, el dimensionamiento del banco, el veredicto, el plan (80 % y luego 25 %) y la liquidación de cada mes, con 34 pruebas automáticas que pasan;
+  - la app de punta a punta para el cliente y el ingeniero: facturas, estimación, visita, propuesta, aprobación, tablero en vivo y estado de cuenta;
+  - la base de datos, la API que recibe las lecturas del medidor y las alertas.
+- **Está simulado:**
+  - el medidor y los pasos del banco (un simulador manda las lecturas);
+  - las 12 facturas de la demo;
+  - el catálogo de bancos de la app (los precios reales están en las cotizaciones, sin cargar en la app);
+  - el acuerdo con el aliado, que está por confirmar.
 
 ## 5. ¿Con quién se probó y qué cambió por eso?
 
