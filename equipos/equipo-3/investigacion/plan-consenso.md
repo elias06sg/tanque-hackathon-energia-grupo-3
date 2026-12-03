@@ -8,7 +8,7 @@
 
 ## 1. El plan en una frase
 
-**El cliente no pone un peso. Paga el banco con el 80 % de su ahorro (en unos 10 meses) y después paga el 25 % del ahorro hasta el mes 36, a cambio de monitoreo, soporte y la garantía de que el cobro no vuelve. En el mes 36 el banco pasa a ser suyo.**
+**El cliente no pone un peso. Paga el banco con el 80 % de su ahorro (en unos 10 meses) y después paga el 25 % del ahorro hasta el mes 36, a cambio de monitoreo, soporte y la garantía de que el cobro no vuelve. El banco es suyo desde el día 1: lo compra a plazos y el aliado guarda el título como garantía hasta que se paga (reserva de dominio).**
 
 ## 2. Condiciones acordadas
 
