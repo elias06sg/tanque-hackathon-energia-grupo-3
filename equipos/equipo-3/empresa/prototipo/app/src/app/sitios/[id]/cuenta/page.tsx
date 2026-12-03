@@ -44,7 +44,7 @@ export default async function Cuenta({ params }: PageProps<'/sitios/[id]/cuenta'
       <section>
         <h2>Resumen</h2>
         <dl>
-          <dt>Deuda del banco</dt>
+          <dt>Deuda con el aliado (banco, medidor e ingeniero)</dt>
           <dd>
             {pesos(contrato.deuda_actual)} de {pesos(contrato.deuda_inicial)}
           </dd>
@@ -52,13 +52,11 @@ export default async function Cuenta({ params }: PageProps<'/sitios/[id]/cuenta'
           <dd>
             {ultimo} de {plan.plazoMeses} (firmado el {fecha(contrato.fecha_firma)})
           </dd>
-          <dt>Mes estimado de pago del banco</dt>
+          <dt>Mes estimado de pago de la instalación</dt>
           <dd>
             {contrato.mes_pago_estimado ?? '—'}
             {contrato.mes_pago_estimado && contrato.deuda_actual > 0 ? ` (faltan unos ${Math.max(0, contrato.mes_pago_estimado - ultimo)} meses)` : ''}
           </dd>
-          <dt>Crédito de la visita por aplicar</dt>
-          <dd>{pesos(contrato.credito_visita_pendiente)}</dd>
           <dt>Ahorro acumulado</dt>
           <dd>{pesos(suma('ahorro'))}</dd>
           <dt>Lo que se ha quedado el cliente</dt>
@@ -81,7 +79,6 @@ export default async function Cuenta({ params }: PageProps<'/sitios/[id]/cuenta'
                 <th>Interés</th>
                 <th>Pago al aliado</th>
                 <th>Pago al servicio</th>
-                <th>Crédito aplicado</th>
                 <th>Se queda el cliente</th>
                 <th>Deuda después</th>
               </tr>
@@ -100,7 +97,6 @@ export default async function Cuenta({ params }: PageProps<'/sitios/[id]/cuenta'
                     <td>{pesos(l.interes)}</td>
                     <td>{pesos(l.pago_aliado)}</td>
                     <td>{pesos(l.pago_nuestro)}</td>
-                    <td>{pesos(l.credito_aplicado)}</td>
                     <td>{pesos(l.cliente_se_queda)}</td>
                     <td>{pesos(l.deuda_despues)}</td>
                   </tr>

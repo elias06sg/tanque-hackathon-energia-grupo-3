@@ -234,8 +234,8 @@ function SeccionVisita({ diag, visita, equipo }: { diag: Fila; visita: Fila | nu
       {!visita && diag.estado === 'estimado' && diag.veredicto === 'si' && !equipo && (
         <>
           <p>
-            Un ingeniero mide su planta, incluidos los armónicos, y define el banco. La visita cuesta $1.500.000 y se le descuenta si firma el
-            plan.
+            Un ingeniero mide su planta, incluidos los armónicos, y define el banco. La visita cuesta $1.500.000 si no firma. Si firma, no la
+            paga aparte: se suma a lo que financia el aliado y se paga con el 80 % del ahorro.
           </p>
           <Formulario accion={solicitarVisita.bind(null, diag.id)} boton="Solicitar visita">
             <Campo etiqueta="Horarios preferidos" name="horarios_preferidos" required placeholder="Martes o jueves en la mañana" />
@@ -328,7 +328,11 @@ async function SeccionPropuesta({ diag, visita, rec, equipo }: { diag: Fila; vis
               <dd>{pesos(rec.costo_banco)}</dd>
               <dt>Instalación</dt>
               <dd>{pesos(rec.costo_instalacion)}</dd>
-              <dt>Total (deuda inicial con el aliado)</dt>
+              <dt>Medidor con 4G</dt>
+              <dd>{pesos(params.plan.costoMedidor)}</dd>
+              <dt>Ingeniero (visita y diseño)</dt>
+              <dd>{pesos(params.plan.costoVisita)}</dd>
+              <dt>Total (deuda inicial con el aliado, se paga con el 80 % del ahorro)</dt>
               <dd>{pesos(rec.costo_total)}</dd>
             </>
           )}
@@ -381,14 +385,12 @@ async function SeccionPropuesta({ diag, visita, rec, equipo }: { diag: Fila; vis
             para no prometer de más.
           </p>
           <dl>
-            <dt>Mes en que termina de pagar el banco</dt>
+            <dt>Mes en que termina de pagar la instalación</dt>
             <dd>{viab.valor.mesBancoPagado}</dd>
             <dt>Lo que se queda el cliente en {params.plan.plazoMeses} meses</dt>
             <dd>{pesos(viab.valor.totales.cliente)}</dd>
             <dt>Intereses del aliado</dt>
             <dd>{pesos(viab.valor.totales.intereses)}</dd>
-            <dt>Crédito por la visita</dt>
-            <dd>{pesos(params.plan.costoVisita)}</dd>
           </dl>
           <table>
             <thead>
@@ -399,7 +401,6 @@ async function SeccionPropuesta({ diag, visita, rec, equipo }: { diag: Fila; vis
                 <th>Interés</th>
                 <th>Pago al aliado</th>
                 <th>Pago al servicio</th>
-                <th>Crédito de la visita</th>
                 <th>Se queda el cliente</th>
                 <th>Deuda</th>
               </tr>
@@ -413,7 +414,6 @@ async function SeccionPropuesta({ diag, visita, rec, equipo }: { diag: Fila; vis
                   <td>{pesos(f.interes)}</td>
                   <td>{pesos(f.pagoAliado)}</td>
                   <td>{pesos(f.pagoNuestro)}</td>
-                  <td>{pesos(f.creditoAplicado)}</td>
                   <td>{pesos(f.clienteSeQueda)}</td>
                   <td>{pesos(f.deudaDespues)}</td>
                 </tr>

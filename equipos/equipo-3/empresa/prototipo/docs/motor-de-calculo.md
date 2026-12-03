@@ -136,7 +136,8 @@ type CondicionesPlan = {
   pctServicio: number          // 0,25 cuando la deuda llega a cero
   plazoMeses: number           // 36
   tasaMensual: number          // 0,013 del aliado, desde la firma
-  costoVisita: number          // 1.500.000: si firma, se le descuenta de lo que nos paga
+  costoVisita: number          // 1.500.000: visita e ingeniería. Si firma, va en la deuda con el aliado
+  costoMedidor: number         // 2.500.000: medidor con 4G e instalación. Va en la deuda con el aliado
   factorPrudencia: number      // 0,80: la promesa usa el 80 % del ahorro esperado
   maxBancoSobreAhorro: number  // 6
   ahorroMensualMinimo: number  // 5.000.000
@@ -144,24 +145,24 @@ type CondicionesPlan = {
 ```
 
 - **E-01 · Simulación del plan.**
-  - **Entradas:** la deuda inicial (banco e instalación), el ahorro mensual y las condiciones.
+  - **Entradas:** la deuda inicial con el aliado, el ahorro mensual y las condiciones.
+  - **Deuda inicial** (`deudaConAliado`): `costo del banco + instalación + costoMedidor + costoVisita`. El aliado paga todo al instalar y lo cobra con 72 de los 80 puntos: **el 80 % del ahorro paga toda la instalación**, incluidos el medidor y el ingeniero.
   - **Cada mes desde la firma (mes 1)**, mientras haya deuda, suma el interés: `deuda × (1 + tasa)`. En los meses 1 y 2 no hay pagos, así que la deuda crece.
   - **Desde `mesInicioAhorro`**:
     1. Mientras haya deuda, el cliente paga el 80 % del ahorro: el 72 % baja la deuda y el 8 % es nuestro. El último pago al aliado se ajusta al saldo.
     2. Cuando la deuda llega a cero, el cliente paga el 25 % hasta `plazoMeses`.
-    3. **Crédito de la visita.** Lo que nos toca a nosotros (el 8 % y después el 25 %) se descuenta del crédito de la visita hasta agotarlo. El cliente paga menos esos meses, y el aliado recibe siempre sus 72 puntos completos.
   - **Salida:**
     - la tabla mes a mes;
-    - el mes en que se paga el banco;
+    - el mes en que se paga la deuda (banco, medidor e ingeniero);
     - los totales a 36 meses: lo que se queda el cliente, lo que recibe el aliado y lo que recibimos nosotros.
   - La propuesta llama a E-01 con `ahorro esperado × factorPrudencia`.
 - **E-02 · Viabilidad.** Falla con un mensaje claro si se cumple cualquiera de estas condiciones:
   - el ahorro es menor que el mínimo;
-  - la deuda supera `maxBancoSobreAhorro × ahorro`;
-  - E-01 no termina de pagar el banco antes de `plazoMeses`.
+  - la deuda con el aliado supera `maxBancoSobreAhorro × ahorro`;
+  - E-01 no termina de pagar la deuda antes de `plazoMeses`.
 - **E-03 · Liquidación de un mes.**
   - **Ahorro oficial:** `exceso_por_kWh × kWh_mes × M_mes × D_mes − cobro_reactiva_facturado`, con los datos de la factura del mes.
-  - Reparte el ahorro igual que un mes de E-01, incluido el crédito de la visita que quede, y actualiza la deuda real. El interés del mes se suma aunque no haya factura.
+  - Reparte el ahorro igual que un mes de E-01 y actualiza la deuda real. El interés del mes se suma aunque no haya factura.
   - Si el ahorro sale negativo, el pago del mes es 0 y devuelve un aviso. El negativo no se arrastra al mes siguiente.
 
 ## 8. Casos de prueba (calculados a mano)
@@ -189,9 +190,10 @@ Factura de ejemplo: **100.000 kWh**, **80.000 kVArh** inductiva, sin capacitiva,
 | CP-15 | C-07 | Ahorro esperado 6.000.000; mínimo 5.000.000 | `sí` |
 | CP-16 | C-07 | Ahorro esperado 3.000.000; mínimo 5.000.000 | `leve` |
 | CP-17 | C-07 | Ningún mes con cobro | `no` |
-| CP-18 | E-01 | Deuda 25.000.000; ahorro 5.000.000; tasa 1,3 % desde la firma; inicio en el mes 3; crédito de visita 1.500.000 | La deuda llega a 25,65 M en el mes 2. El aliado recibe 3.600.000 al mes y la deuda queda en 22,39 M en el mes 3 y 1,88 M en el mes 9. **Banco pagado en el mes 10**, con un último pago de 1,90 M al aliado. Nuestra parte es 0 en los meses 3 a 5 y 100.000 en el mes 6, por el crédito de la visita. Desde el mes 7 son 400.000 |
-| CP-19 | E-02 | Deuda 40.000.000; ahorro 5.000.000 | Falla: el banco cuesta 8 veces el ahorro (máximo 6) |
-| CP-20 | E-03 | exceso_por_kWh 0,30; mes con 90.000 kWh, M = 1, D = 165, cobro facturado 200.000; etapa de pago; sin crédito de visita pendiente | Ahorro 4.255.000. Al aliado 3.063.600, a nosotros 340.400 y al cliente 851.000 |
+| CP-18 | E-01 | Deuda 25.000.000; ahorro 5.000.000; tasa 1,3 % desde la firma; inicio en el mes 3 | La deuda llega a 25,65 M en el mes 2. El aliado recibe 3.600.000 al mes y la deuda queda en 22,39 M en el mes 3 y 1,88 M en el mes 9. **Deuda pagada en el mes 10**, con un último pago de 1,90 M al aliado. Nuestra parte es 400.000 al mes desde el mes 3 y 1.250.000 desde el mes 11 |
+| CP-18b | E-01 | Banco 25.000.000, instalación 0, medidor 2.500.000 e ingeniero 1.500.000; ahorro 5.000.000 | Deuda inicial 29.000.000. **Deuda pagada en el mes 11**. Nuestra parte es 400.000 en el mes 3 y 1.250.000 en el mes 12 |
+| CP-19 | E-02 | Deuda 40.000.000; ahorro 5.000.000 | Falla: la deuda es 8 veces el ahorro (máximo 6) |
+| CP-20 | E-03 | exceso_por_kWh 0,30; mes con 90.000 kWh, M = 1, D = 165, cobro facturado 200.000; etapa de pago | Ahorro 4.255.000. Al aliado 3.063.600, a nosotros 340.400 y al cliente 851.000 |
 | CP-21 | D-01 | 250 kW, 200 kVAr inductiva, 125 capacitiva | FP = 0,958 (inductivo) |
 | CP-22 | D-01 | 100 kW, 20 inductiva, 60 capacitiva | FP = 0,928 (**capacitivo**) |
 | CP-23 | D-02 | 720 lecturas cada 5 s de 250 kW | 250 kWh |

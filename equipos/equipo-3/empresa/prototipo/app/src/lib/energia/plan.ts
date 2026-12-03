@@ -10,14 +10,21 @@ export type FilaPlan = {
   interes: number;
   pagoAliado: number;
   pagoNuestro: number;
-  creditoAplicado: number;
   clienteSeQueda: number;
   deudaDespues: number;
 };
 
-export type EstadoContrato = { deuda: number; creditoPendiente: number };
+export type EstadoContrato = { deuda: number };
 
-/** Un mes del plan: interés desde la firma, pago al aliado, nuestra parte y crédito de la visita. */
+/**
+ * Deuda inicial con el aliado: banco, instalación, medidor e ingeniero (la visita).
+ * El aliado los paga al instalar y los cobra con 72 de los 80 puntos: el 80 % paga toda la instalación.
+ */
+export function deudaConAliado(costoBanco: number, costoInstalacion: number, c: CondicionesPlan) {
+  return costoBanco + costoInstalacion + c.costoMedidor + c.costoVisita;
+}
+
+/** Un mes del plan: interés desde la firma, pago al aliado y nuestra parte. */
 export function mesDelPlan(
   mes: number,
   ahorro: number,
@@ -25,29 +32,25 @@ export function mesDelPlan(
   c: CondicionesPlan,
 ): { fila: FilaPlan; estado: EstadoContrato } {
   let deuda = estado.deuda;
-  let credito = estado.creditoPendiente;
   const interes = deuda > 0 ? deuda * c.tasaMensual : 0;
   deuda += interes;
   if (mes < c.mesInicioAhorro) {
     return {
-      fila: { mes, etapa: 'montaje', ahorro: 0, interes, pagoAliado: 0, pagoNuestro: 0, creditoAplicado: 0, clienteSeQueda: 0, deudaDespues: deuda },
-      estado: { deuda, creditoPendiente: credito },
+      fila: { mes, etapa: 'montaje', ahorro: 0, interes, pagoAliado: 0, pagoNuestro: 0, clienteSeQueda: 0, deudaDespues: deuda },
+      estado: { deuda },
     };
   }
   const etapa: Etapa = deuda > 0 ? 'pago_banco' : 'servicio';
   const base = Math.max(0, ahorro); // con ahorro negativo el cliente no paga ese mes
   let pagoAliado = 0;
-  let nuestroBruto: number;
+  let pagoNuestro: number;
   if (etapa === 'pago_banco') {
     pagoAliado = Math.min(c.pctAliado * base, deuda);
     deuda -= pagoAliado;
-    nuestroBruto = (c.pctPagoBanco - c.pctAliado) * base;
+    pagoNuestro = (c.pctPagoBanco - c.pctAliado) * base;
   } else {
-    nuestroBruto = c.pctServicio * base;
+    pagoNuestro = c.pctServicio * base;
   }
-  const creditoAplicado = Math.min(credito, nuestroBruto);
-  credito -= creditoAplicado;
-  const pagoNuestro = nuestroBruto - creditoAplicado;
   return {
     fila: {
       mes,
@@ -56,17 +59,16 @@ export function mesDelPlan(
       interes,
       pagoAliado,
       pagoNuestro,
-      creditoAplicado,
       clienteSeQueda: ahorro - pagoAliado - pagoNuestro,
       deudaDespues: deuda,
     },
-    estado: { deuda, creditoPendiente: credito },
+    estado: { deuda },
   };
 }
 
 /** E-01. Simulación del plan mes a mes con un ahorro constante. */
-export function simularPlan(deudaInicial: number, ahorroMensual: number, c: CondicionesPlan, creditoVisita = c.costoVisita) {
-  let estado: EstadoContrato = { deuda: deudaInicial, creditoPendiente: creditoVisita };
+export function simularPlan(deudaInicial: number, ahorroMensual: number, c: CondicionesPlan) {
+  let estado: EstadoContrato = { deuda: deudaInicial };
   const filas: FilaPlan[] = [];
   let mesBancoPagado: number | null = null;
   for (let mes = 1; mes <= c.plazoMeses; mes++) {
@@ -89,7 +91,7 @@ export function simularPlan(deudaInicial: number, ahorroMensual: number, c: Cond
   };
 }
 
-/** E-02. Viabilidad: ahorro mínimo, tamaño del banco y pago antes del plazo. */
+/** E-02. Viabilidad: ahorro mínimo, tamaño de la deuda y pago antes del plazo. */
 export function evaluarViabilidad(deudaInicial: number, ahorroEsperado: number, c: CondicionesPlan) {
   if (ahorroEsperado < c.ahorroMensualMinimo)
     return falla<ReturnType<typeof simularPlan>>(
@@ -98,7 +100,7 @@ export function evaluarViabilidad(deudaInicial: number, ahorroEsperado: number, 
   const veces = deudaInicial / ahorroEsperado;
   if (veces > c.maxBancoSobreAhorro)
     return falla<ReturnType<typeof simularPlan>>(
-      `El banco cuesta ${veces.toFixed(1)} veces el ahorro mensual (máximo ${c.maxBancoSobreAhorro})`,
+      `La deuda con el aliado (banco, medidor e ingeniero) es ${veces.toFixed(1)} veces el ahorro mensual (máximo ${c.maxBancoSobreAhorro})`,
     );
   const sim = simularPlan(deudaInicial, ahorroEsperado * c.factorPrudencia, c);
   if (sim.mesBancoPagado == null)

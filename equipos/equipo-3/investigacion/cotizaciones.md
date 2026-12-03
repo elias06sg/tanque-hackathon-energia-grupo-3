@@ -11,7 +11,27 @@ Pedir precio para **dos tamaños**, porque son los clientes que buscamos:
 | | Cliente de ~$5 M de ahorro | Cliente de ~$8 M de ahorro |
 | --- | --- | --- |
 | Potencia del banco | ~150 kVAr | ~300 kVAr |
-| Supuesto de hoy | $12–18 M ([Nova Grid](https://novagrid.co/blog/banco-condensadores-factor-potencia-colombia/)) | $25–40 M |
+| Supuesto de antes | $12–18 M ([Nova Grid](https://novagrid.co/blog/banco-condensadores-factor-potencia-colombia/)) | $25–40 M |
+| **Cotizado (3 de diciembre de 2026)** | **$13,9–16,2 M** | **$28,8–34,0 M** |
+| **Lo que usamos en el costeo** | **$15 M** | **$30 M** |
+
+### Precios recibidos (3 de diciembre de 2026)
+
+Banco automático instalado, sin IVA por confirmar:
+
+| Proveedor | 150 kVAr a 220 V | 150 kVAr a 440 V | 300 kVAr a 220 V | 300 kVAr a 440 V | Entrega | Garantía |
+| --- | --- | --- | --- | --- | --- | --- |
+| Tablesa | $15,0 M | $14,2 M | $32,0 M | $29,5 M | 25 días | 12 meses |
+| Nova Grid | $16,2 M | $15,5 M | $34,0 M | $31,8 M | 30 días | 18 meses |
+| CELCO | $14,5 M | $13,9 M | $30,5 M | $28,8 M | 20 días | 12 meses |
+
+**Qué cambia:**
+- El banco del cliente de $5 M baja de $25 M a **$15 M**. La deuda con el aliado (banco, medidor e ingeniero) queda en **$19 M** y se paga en el **mes 8**, no en el 11.
+- Un cliente de $5 M nos deja **~$28,5 M en 3 años (margen del 72 %)**, antes $25,3 M (68 %). El cliente se queda con ~$112 M en 36 meses.
+- El cliente grande ($30 M) no cambia: ya usábamos ese valor.
+- CELCO es el más barato y el que entrega más rápido. Las tres garantías cubren toda la etapa del 80 % (hasta el mes 8). La de Nova Grid (18 meses) sigue hasta el mes ~20, ya en la etapa del 25 %, donde la garantía es nuestra: esos meses de más bajan nuestro riesgo.
+
+**Lo que falta preguntar a los tres** (puntos 2 a 17 de abajo): si el precio incluye IVA, diseño y certificado RETIE; si el regulador tiene Modbus; precio con reactancias de desintonía; si la garantía cubre la devolución del cobro y los defectos de lote; repuestos y consignación en Cali; y lo más importante, **si financian el banco, el medidor y el ingeniero**, a qué tasa, con reserva de dominio y cuenta de recaudo.
 
 Para cada tamaño, pedir:
 1. **Precio del banco automático instalado:** gabinete, condensadores, contactores para condensadores, protecciones y cableado.

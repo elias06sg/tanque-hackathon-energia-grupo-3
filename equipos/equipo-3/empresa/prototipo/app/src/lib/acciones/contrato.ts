@@ -2,7 +2,7 @@
 // Acciones del ingeniero: propuesta final, aprobación (contrato y dispositivo) y liquidación mensual.
 import { randomBytes } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
-import { diagnosticar, evaluarViabilidad, liquidarMes, type Parametros } from '@/lib/energia';
+import { deudaConAliado, diagnosticar, evaluarViabilidad, liquidarMes, type Parametros } from '@/lib/energia';
 import { exigirUsuario } from '@/lib/servidor/acceso';
 import { aFactura, catalogo, diagnosticoPorId, facturasDelSitio, liquidacionesDe, recomendacionVigente, visitaDe } from '@/lib/servidor/datos';
 import { huellaToken } from '@/lib/servidor/ingesta';
@@ -38,6 +38,8 @@ export async function guardarRecomendacionFinal(diagnosticoId: string, _: Estado
   if (!justificacion) return error('Explique por qué se elige este banco');
   const previa = await recomendacionVigente(diagnosticoId);
   const db = supabaseAdmin();
+  const { data: param } = await db.from('parametros').select('datos').eq('id', diag.parametros_id).maybeSingle();
+  const params = (param?.datos ?? (await parametrosActivos()).datos) as Parametros;
   await db.from('recomendaciones').update({ vigente: false }).eq('diagnostico_id', diagnosticoId).eq('vigente', true);
   const { error: e } = await db.from('recomendaciones').insert({
     diagnostico_id: diagnosticoId,
@@ -52,7 +54,8 @@ export async function guardarRecomendacionFinal(diagnosticoId: string, _: Estado
     justificacion,
     costo_banco: costoBanco,
     costo_instalacion: costoInst,
-    costo_total: costoBanco + costoInst,
+    // Deuda con el aliado: el 80 % del ahorro paga banco, instalación, medidor e ingeniero.
+    costo_total: deudaConAliado(costoBanco, costoInst, params.plan),
   });
   if (e) return error(e.message);
   revalidatePath(`/sitios/${diag.sitio_id}`);
@@ -104,8 +107,6 @@ export async function aprobar(diagnosticoId: string, _: Estado): Promise<Estado>
     parametros_id: param?.id ?? diag.parametros_id,
     deuda_inicial: deuda,
     deuda_actual: deuda,
-    credito_visita: params.plan.costoVisita,
-    credito_visita_pendiente: params.plan.costoVisita,
     mes_pago_estimado: viab.valor.mesBancoPagado,
   });
   if (e2) return error(e2.message);
@@ -157,7 +158,7 @@ export async function liquidar(contratoId: string, _: Estado, d: FormData): Prom
     mesContrato: mes,
     excesoPorKwh: exceso,
     factura: { kwh: f.kwh_activa, m: f.factor_m ?? 1, d: f.cargo_d, cobroFacturado: f.valor_reactiva },
-    estado: { deuda: Number(c.deuda_actual), creditoPendiente: Number(c.credito_visita_pendiente) },
+    estado: { deuda: Number(c.deuda_actual) },
     condiciones: params.plan,
     mesesDeInteres: mes - ultimo,
   });
@@ -179,7 +180,6 @@ export async function liquidar(contratoId: string, _: Estado, d: FormData): Prom
     interes: x.interes,
     pago_aliado: x.pagoAliado,
     pago_nuestro: x.pagoNuestro,
-    credito_aplicado: x.creditoAplicado,
     cliente_se_queda: x.clienteSeQueda,
     deuda_despues: x.deudaDespues,
   });
@@ -192,7 +192,6 @@ export async function liquidar(contratoId: string, _: Estado, d: FormData): Prom
     .from('contratos')
     .update({
       deuda_actual: deuda,
-      credito_visita_pendiente: r.valor.estado.creditoPendiente,
       estado: mes >= params.plan.plazoMeses ? 'terminado' : deuda <= 1e-6 ? 'banco_pagado' : 'activo',
     })
     .eq('id', contratoId);

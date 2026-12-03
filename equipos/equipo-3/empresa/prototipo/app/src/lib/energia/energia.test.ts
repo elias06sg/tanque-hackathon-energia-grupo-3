@@ -7,6 +7,7 @@ import {
   bancoRequerido,
   cobroReactiva,
   cumplimientoMes,
+  deudaConAliado,
   diagnosticar,
   diasConExceso,
   evaluarAlertas,
@@ -108,13 +109,19 @@ describe('Grupo E', () => {
     expect(s.filas[8].deudaDespues / 1e6).toBeCloseTo(1.877, 3);
     expect(s.mesBancoPagado).toBe(10);
     expect(s.filas[9].pagoAliado / 1e6).toBeCloseTo(1.902, 3);
-    expect(s.filas.slice(2, 5).map((f) => f.pagoNuestro)).toEqual([0, 0, 0]);
-    expect(s.filas[5].pagoNuestro).toBeCloseTo(100_000, 2);
-    expect(s.filas[6].pagoNuestro).toBeCloseTo(400_000, 2);
+    for (const f of s.filas.slice(2, 9)) expect(f.pagoNuestro).toBeCloseTo(400_000, 2);
     expect(s.filas[10].etapa).toBe('servicio');
     expect(s.filas[10].pagoNuestro).toBeCloseTo(1_250_000, 2);
   });
-  it('CP-19 viabilidad: banco demasiado caro', () => {
+  it('CP-18b el 80 % paga banco, medidor e ingeniero', () => {
+    const deuda = deudaConAliado(25_000_000, 0, P.plan);
+    expect(deuda).toBe(29_000_000);
+    const s = simularPlan(deuda, 5_000_000, P.plan);
+    expect(s.mesBancoPagado).toBe(11);
+    expect(s.filas[2].pagoNuestro).toBeCloseTo(400_000, 2);
+    expect(s.filas[11].pagoNuestro).toBeCloseTo(1_250_000, 2);
+  });
+  it('CP-19 viabilidad: deuda demasiado grande', () => {
     const r = evaluarViabilidad(40_000_000, 5_000_000, P.plan);
     expect(r.ok).toBe(false);
     expect(!r.ok && r.error).toMatch(/8\.0 veces/);
@@ -125,7 +132,7 @@ describe('Grupo E', () => {
         mesContrato: 5,
         excesoPorKwh: 0.3,
         factura: { kwh: 90_000, m: 1, d: 165, cobroFacturado: 200_000 },
-        estado: { deuda: 10_000_000, creditoPendiente: 0 },
+        estado: { deuda: 10_000_000 },
         condiciones: P.plan,
       }),
     );
