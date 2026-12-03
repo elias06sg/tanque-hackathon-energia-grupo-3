@@ -30,7 +30,7 @@ Un dato, su fuente y su marca.
 
 **Cómo funciona, paso a paso:**
 
-1. **Consulta (gratis).** El cliente nos cuenta su caso y nos envía sus últimas 12 facturas.
+1. **Consulta (gratis).** El cliente nos cuenta su caso y nos envía sus últimas 5 facturas.
 2. **Ahorro posible (gratis).** Con las facturas calculamos cuánto paga hoy por reactiva y cuánto ahorraría.
 3. **Visita del ingeniero ($1,5 M; si firma, se paga con el 80 %).** Mide en planta, incluidos los armónicos, y dimensiona el banco. Si el cliente no firma, paga la visita.
 4. **Firma y montaje (mes 1–2, el cliente no paga nada).** Se firman cuatro cosas:
@@ -237,7 +237,7 @@ Incluyan también lo que recibieron en un intercambio del mercado de repositorio
   - el problema de la energía reactiva y el cliente (empresas grandes y usuarios no regulados);
   - dejar un solo plan sin inversión, con un porcentaje alto hasta pagar el banco y luego un porcentaje menor;
   - el aliado que provee los bancos;
-  - el diagnóstico con 12 facturas;
+  - el diagnóstico con 5 facturas;
   - el monitoreo inteligente con soporte activo;
   - mantener la idea y buscar cómo hacerla viable, en vez de cambiarla.
 - **La IA (Claude, de Anthropic) hizo:**

@@ -41,12 +41,17 @@ export default function Planes({ ahorroMensual }) {
           </div>
           <h3>{e.nombre}</h3>
           <p className="plan__cifra">
-            {Math.round((1 - e.paga) * 100)}
+            {Math.round(e.paga * 100)}
             <span>%</span>
           </p>
-          <p className="plan__leyenda">del ahorro se queda en su empresa</p>
+          <p className="plan__leyenda">
+            del ahorro {e.minimo ? `paga (mínimo ${pesos(e.minimo)} al mes)` : 'paga'}; su empresa se queda con el{' '}
+            {Math.round((1 - e.paga) * 100)} %
+          </p>
           {ahorroMensual > 0 && (
-            <p className="plan__cliente">≈ {pesos(ahorroMensual - Math.max(e.paga * ahorroMensual, e.minimo ?? 0))} al mes</p>
+            <p className="plan__cliente">
+              Le quedan ≈ {pesos(ahorroMensual - Math.max(e.paga * ahorroMensual, e.minimo ?? 0))} al mes
+            </p>
           )}
           <p className="plan__detalle">{e.detalle}</p>
         </Revelar>

@@ -71,7 +71,7 @@ sequenceDiagram
 
     rect rgba(120, 160, 220, 0.15)
     Note over C,DB: Etapa 1, estimación gratis
-    C->>UI: Crea su cuenta y sube las 12 facturas
+    C->>UI: Crea su cuenta y sube las 5 facturas
     UI->>API: Leer facturas
     API->>IA: Envía cada archivo
     IA-->>API: Campos extraídos, con M y D

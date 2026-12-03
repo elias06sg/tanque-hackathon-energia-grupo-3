@@ -77,7 +77,7 @@ Regla y factor M: ver [energia-reactiva-validacion.md](energia-reactiva-validaci
 ## 6. Valores propuestos (supuestos por validar)
 
 **Diagnóstico**
-- Revisión de las 12 facturas: gratis.
+- Revisión de las 5 facturas: gratis.
 - Visita del ingeniero: incluida en el plan si el cliente firma; si no firma, se cobra (valor por cotizar).
 
 **Niveles según el tamaño del banco**

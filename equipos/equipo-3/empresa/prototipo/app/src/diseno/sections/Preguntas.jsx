@@ -19,7 +19,7 @@ const PREGUNTAS = [
   },
   {
     p: '¿Qué necesito para el diagnóstico?',
-    r: 'Solo una foto o PDF de sus últimas 5 facturas de energía. Nosotros leemos el periodo, los kWh, los kVArh y lo que le cobraron por reactiva; usted no tiene que digitar nada.',
+    r: 'Sus últimas 5 facturas de energía. De cada una escribe el periodo, los kWh, los kVArh de reactiva inductiva y lo que le cobraron por reactiva. Si la factura trae el factor M o el cargo D, también; si no, los calculamos.',
   },
   {
     p: '¿De quién es el banco de condensadores?',

@@ -4,7 +4,7 @@ Equipo 3 · producto para empresas · 3 de diciembre de 2026. El modelo de negoc
 
 Es un solo producto con un solo plan:
 - **Diagnóstico.**
-  - Con 12 facturas, el cliente sabe gratis cuánto paga por reactiva y cuánto ahorraría.
+  - Con 5 facturas, el cliente sabe gratis cuánto paga por reactiva y cuánto ahorraría.
   - El ingeniero visita la planta y dimensiona el banco.
   - El sistema arma la propuesta: el cliente compra el banco a plazos y lo paga con el 80 % del ahorro, y después paga el 25 % hasta el mes 36.
 - **Monitoreo.** Cálculo hora a hora con la regla de la CREG, contador de días hacia el factor M y alertas, entre ellas la de un condensador que empieza a fallar.

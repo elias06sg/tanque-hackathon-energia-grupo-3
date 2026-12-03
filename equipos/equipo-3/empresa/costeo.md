@@ -14,7 +14,7 @@ Cálculos en:
 ## Cuánto cuesta conseguir un cliente
 
 - **Unos $3,3 M por cliente:** el tiempo del comercial, que cierra ~1,5 clientes al mes, más la visita técnica de ~$0,5 M. Supuesto de finanzas.
-- Revisión de las 12 facturas: trabajo interno, gratis para el cliente.
+- Revisión de las 5 facturas: trabajo interno, gratis para el cliente.
 - Diagnóstico en planta: si el cliente no firma, lo paga ($1,5 M); si firma, se suma a lo que financia el aliado y se paga con el 80 %.
 - Canales: venta directa a gerentes financieros y jefes de mantenimiento, gremios industriales, y referidos de comercializadores y consultores.
 

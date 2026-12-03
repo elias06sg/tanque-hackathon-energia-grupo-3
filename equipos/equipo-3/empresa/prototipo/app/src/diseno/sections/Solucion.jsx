@@ -1,7 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-const banner = '/img/banner.jpg';
+import { FOTOS } from '../lib/fotos.js';
 import Icono from '../components/Icono.jsx';
 import Revelar from '../components/Revelar.jsx';
 
@@ -50,7 +50,7 @@ const FILAS = [
     cierre: 'Nuestro aliado financia el banco, el medidor y el ingeniero. Usted es dueño desde el día 1 y puede deducir hasta el 50 % en renta (Ley 1715).',
     visual: (
       <div className="visual">
-        <img src={banner} alt="Ingeniero explicando un banco de condensadores en una planta" className="visual__foto" />
+        <img src={FOTOS.electricistaCasco} alt="Electricista con casco trabajando en un tablero eléctrico" className="visual__foto" />
       </div>
     ),
   },
@@ -78,7 +78,7 @@ const FILAS = [
     cierre: 'Después del mes 36 sigue con la renovación del 10 % del ahorro (mínimo $400.000 al mes), con el mismo monitoreo y la misma garantía.',
     visual: (
       <div className="visual visual--oscuro">
-        <img src={banner} alt="" className="visual__foto visual__foto--tenue" style={{ objectPosition: '6% center' }} />
+        <img src={FOTOS.multimetro} alt="" className="visual__foto visual__foto--tenue" />
         <p className="visual__frase">
           El banco es suyo. <span className="resalte">El riesgo de que vuelva el cobro, no.</span>
         </p>

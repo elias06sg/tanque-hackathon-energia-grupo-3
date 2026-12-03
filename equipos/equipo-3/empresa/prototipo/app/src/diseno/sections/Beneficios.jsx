@@ -1,5 +1,5 @@
 'use client';
-const banner = '/img/banner.jpg';
+import { FOTOS } from '../lib/fotos.js';
 import Icono from '../components/Icono.jsx';
 import Revelar from '../components/Revelar.jsx';
 
@@ -19,7 +19,7 @@ export default function Beneficios() {
         </Revelar>
         <div className="bento">
           <Revelar as="article" className="bento__destacada">
-            <img src={banner} alt="" />
+            <img src={FOTOS.tableroControl} alt="" />
             <p>
               El banco es suyo. <em className="resalte">El riesgo de que vuelva el cobro, no.</em>
             </p>
