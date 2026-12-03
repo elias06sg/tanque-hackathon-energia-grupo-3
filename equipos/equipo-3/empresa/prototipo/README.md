@@ -12,9 +12,9 @@ La documentación técnica está en [docs/](docs/README.md).
 
 ### 1. Supabase
 1. Crear un proyecto en [supabase.com](https://supabase.com).
-2. En **SQL Editor**, correr completo `supabase/migrations/0001_esquema.sql` y después `supabase/seed.sql`.
+2. En **SQL Editor**, correr en orden `supabase/migrations/0001_esquema.sql`, `supabase/migrations/0002_permisos.sql` y `supabase/seed.sql`.
 3. En **Authentication → Sign In / Providers → Email**, desactivar "Confirm email" para la demo.
-4. En **Project Settings → API**, copiar la URL, la clave `anon` y la clave `service_role`.
+4. En **Project Settings → API Keys**, copiar la URL del proyecto (solo `https://xxxx.supabase.co`, sin `/rest/v1/`), la clave publishable y la secret.
 
 ### 2. App
 ```powershell

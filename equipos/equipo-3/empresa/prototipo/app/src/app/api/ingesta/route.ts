@@ -5,12 +5,14 @@ import { respuestaError, supabaseAdmin } from '@/lib/servidor/supabase';
 export async function POST(request: Request) {
   const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim();
   if (!token) return respuestaError(401, 'Falta el token del dispositivo');
-  const { data: dispositivo } = await supabaseAdmin()
+  const { data: dispositivo, error } = await supabaseAdmin()
     .from('dispositivos')
     .select('id, sitio_id')
     .eq('token_hash', huellaToken(token))
     .eq('activo', true)
     .maybeSingle();
+  // Un fallo de la base de datos no es un token malo: el simulador debe reintentar.
+  if (error) return respuestaError(500, 'No se pudo validar el token');
   if (!dispositivo) return respuestaError(401, 'Token no válido');
 
   let cuerpo: unknown;
