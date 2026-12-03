@@ -43,7 +43,7 @@ Paga la empresa, con parte del ahorro. Un solo plan:
 | Visita del ingeniero | $1,5 M solo si no firma; si firma, se suma a lo que financia el aliado | nosotros |
 | Mes 3 hasta pagar todo (~mes 8–9) | 80 % del ahorro | 72 puntos al aliado, 8 a nosotros |
 | Hasta el mes 36 | 25 % del ahorro | nosotros |
-| Renovación anual (opcional) | 10 % del ahorro, mínimo $400.000 | nosotros |
+| Renovación anual | 10 % del ahorro, mínimo $400.000 | nosotros |
 
 **El 80 % paga toda la instalación.** El aliado financia, y el cliente paga con 72 de los 80 puntos:
 - el banco instalado;

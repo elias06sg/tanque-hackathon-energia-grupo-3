@@ -33,7 +33,7 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 ## 5. Fuentes de ingreso
 
-> Paga la empresa, por transferencia mensual a una cuenta de recaudo, después de cada factura. Hoy paga unos $5 M al mes de reactiva. Del mes 3 hasta pagar la instalación (banco, medidor e ingeniero, ~mes 8) paga el 80 % del ahorro: 72 puntos al aliado y 8 a nosotros. Hasta el mes 36 paga el 25 % ($1,25 M al mes si ahorra $5 M). Renovación opcional: 10 % del ahorro, mínimo $400.000 al mes. La visita del ingeniero cuesta $1,5 M si no firma; si firma, se paga con el 80 %. El aliado nos paga una comisión del 5–10 % de cada banco.
+> Paga la empresa, por transferencia mensual a una cuenta de recaudo, después de cada factura. Hoy paga unos $5 M al mes de reactiva. Del mes 3 hasta pagar la instalación (banco, medidor e ingeniero, ~mes 8) paga el 80 % del ahorro: 72 puntos al aliado y 8 a nosotros. Hasta el mes 36 paga el 25 % ($1,25 M al mes si ahorra $5 M). Renovación del 10 % del ahorro, mínimo $400.000 al mes. La visita del ingeniero cuesta $1,5 M si no firma; si firma, se paga con el 80 %. El aliado nos paga una comisión del 5–10 % de cada banco.
 
 - **No le hemos preguntado a ninguna empresa si pagaría estos porcentajes.** Salen de un consejo simulado con IA y de contratos de ahorro compartido ([Hawaii State Energy Office](https://energy.hawaii.gov/wp-content/uploads/2012/06/Pros-and-Cons-of-guaranteed-vs.-shared-energy-savings-2013.pdf)).
 

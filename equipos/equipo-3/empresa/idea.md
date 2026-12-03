@@ -40,7 +40,7 @@ Un dato, su fuente y su marca.
    El aliado pone la plata e instala el banco, certificado RETIE. Nosotros instalamos el medidor y conectamos el panel. **El aliado también paga el medidor y el trabajo del ingeniero**, y los suma a la deuda: así toda la instalación se paga con el 80 % (pendiente de acordar con el aliado).
 5. **Pago de la instalación (mes 3 a ~8).** El cliente paga el **80 % del ahorro** hasta cubrir el banco, el medidor y el ingeniero: 72 puntos van al aliado (deuda e intereses) y 8 puntos a nosotros. El cliente se queda con el 20 % sin haber invertido.
 6. **Servicio (hasta el mes 36 desde la firma, unos 28 meses).** Ya pagada la instalación, el cliente paga el **25 % del ahorro** y se queda con el 75 %. En el mes 36 termina el contrato; el banco ya era suyo.
-7. **Renovación (opcional, cada año).** Paga el **10 % del ahorro, con un mínimo de $400.000 al mes** (lo que sea mayor) por monitoreo, soporte y garantía.
+7. **Renovación del 10 % (cada año).** Paga el **10 % del ahorro, con un mínimo de $400.000 al mes** (lo que sea mayor) por monitoreo, soporte y garantía. La vendemos como la continuación normal del servicio, no como un extra: si no renueva, pierde la vigilancia, la garantía y la devolución del cobro, y vuelve a correr el riesgo del factor M.
 
 **Por qué el cliente es dueño desde el día 1:**
 - La Ley 1715 da tres beneficios a quien invierte en un compensador de reactiva: deducción de hasta el 50 % en renta, exclusión de IVA y depreciación acelerada. Los recibe el dueño, y si el dueño fuera el aliado se los llevaría él.
@@ -163,7 +163,7 @@ Paga la empresa, con parte del ahorro que le generamos. Un solo plan (porcentaje
 | Mes 3 hasta pagar la instalación (~mes 8) | 80 % del ahorro (72 al aliado, 8 a nosotros) | Paga $4 M y se queda con $1 M |
 | Hasta el mes 36 | 25 % del ahorro | Paga $1,25 M y se queda con $3,75 M |
 | Impuesto de renta (una vez) | Deducción de hasta el 50 % del banco | Hasta ~$2,6 M menos de impuesto (banco de $15 M, tarifa del 35 %) |
-| Renovación anual (opcional) | 10 % del ahorro, mínimo $400.000 al mes | Paga $500.000 y se queda con $4,5 M |
+| Renovación anual | 10 % del ahorro, mínimo $400.000 al mes | Paga $500.000 y se queda con $4,5 M |
 
 - **Cliente mínimo:** ahorro de **$5 M al mes** o más; preferimos los de $8 M o más. Con clientes más pequeños el negocio no cubre sus costos ([evaluacion-plan.md](../investigacion/evaluacion-plan.md)).
 - **Por qué paga:** no invierte, desde el primer mes paga menos que antes, y le garantizamos que el cobro no vuelve ni se multiplica.

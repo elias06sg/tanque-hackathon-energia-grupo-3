@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch · energía reactiva para empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mismo lenguaje que modelo-canvas.html: hoja de auditoría, tinta #101418, una franja amarilla.
+   Rojo = lo que la empresa paga de más. Verde = lo que ahorra o nos queda. Amarillo = el dato que hay que recordar.
+   Teclas: ← → (o el control del proyector) para pasar, N para notas y cronómetro, F para pantalla completa. */
+:root{
+  --papel:#f6f5f1;--tinta:#101418;--suave:#5b6672;--linea:#d5d3cb;--blanco:#ffffff;
+  --amarillo:#ffd84a;--rojo:#c8412b;--verde:#1d7f55;--gris:#e9e7e0;
+  --ancho:1600px;--alto:900px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1b1f24;overflow:hidden}
+body{font:500 28px/1.4 Manrope,system-ui,"Segoe UI",sans-serif;color:var(--tinta)}
+.escenario{position:fixed;inset:0;display:grid;place-items:center}
+.lamina{position:absolute;width:var(--ancho);height:var(--alto);background:var(--papel);padding:72px 96px 64px;
+  display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s ease;transform-origin:center}
+.lamina.activa{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.lamina{transition:none}}
+
+/* Tipografía */
+.eti{font-size:20px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 18px}
+h1,h2{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:76px;max-width:22ch}
+h2{font-size:60px;max-width:24ch}
+p{margin:0}
+.lead{font-size:32px;color:var(--suave);max-width:40ch;margin-top:20px}
+.marca-alta{background:linear-gradient(transparent 14%,var(--amarillo) 14%,var(--amarillo) 94%,transparent 94%);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rojo{color:var(--rojo)}.verde{color:var(--verde)}
+.cifra{font-weight:800;letter-spacing:-.03em;line-height:.95}
+.fuente{margin-top:auto;padding-top:24px;font-size:17px;color:var(--suave);border-top:1px solid var(--linea)}
+.fuente b{color:var(--tinta)}
+.pie{position:absolute;right:96px;top:72px;font-size:18px;font-weight:700;color:var(--suave)}
+.pend{display:inline-block;font-size:.7em;font-weight:700;background:var(--gris);color:var(--suave);padding:2px 10px;border-radius:4px;vertical-align:middle}
+
+/* 1. Gancho */
+.portada{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;flex:1}
+.portada .grande{font-size:184px;color:var(--rojo);white-space:nowrap}
+.portada .grande small{white-space:normal}
+.portada .grande small{display:block;font-size:40px;color:var(--tinta);letter-spacing:0;margin-top:10px}
+.factura{background:var(--blanco);border:1px solid var(--linea);box-shadow:0 30px 60px -30px rgba(16,20,24,.35);
+  padding:36px 40px;font-size:22px;transform:rotate(1.2deg)}
+.factura h3{font-size:22px;margin:0 0 4px;font-weight:800}
+.factura .sub{color:var(--suave);font-size:17px;margin-bottom:22px}
+.factura table{width:100%;border-collapse:collapse}
+.factura td{padding:12px 0;border-bottom:1px dashed var(--linea)}
+.factura td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.factura tr.mal td{background:color-mix(in srgb,var(--rojo) 10%,transparent);color:var(--rojo);font-weight:800;padding-left:10px;padding-right:10px}
+.factura .nota{margin-top:18px;font-size:16px;color:var(--suave)}
+
+/* 2. Problema */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border-top:3px solid var(--tinta)}
+.tres>div{padding:30px 36px 0 0}
+.tres>div+div{padding-left:36px;border-left:1px solid var(--linea)}
+.tres .cifra{font-size:84px;margin-bottom:14px}
+.tres p{font-size:25px}
+.escala{display:flex;align-items:flex-end;gap:10px;height:120px;margin-bottom:14px}
+.escala span{flex:1;background:var(--rojo);opacity:.25}
+.escala span:last-child{opacity:1}
+
+/* 3. Por qué no lo resuelven */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:52px}
+.caja{border:1px solid var(--linea);background:var(--blanco);padding:36px 40px}
+.caja h3{font-size:34px;margin:0 0 16px;font-weight:800}
+.caja ul{margin:0;padding-left:28px}.caja li{margin-bottom:10px}
+.personas{margin-top:40px;display:flex;gap:16px;align-items:center;font-size:26px}
+.personas b{background:var(--tinta);color:var(--papel);padding:6px 16px}
+
+/* 4. Línea de 36 meses */
+.linea36{margin-top:60px;--cols36:minmax(220px,2fr) minmax(340px,6fr) 28fr}
+.barra{display:grid;grid-template-columns:var(--cols36);height:150px;border:2px solid var(--tinta)}
+.barra>div{padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;font-size:22px;font-weight:700}
+.barra .t1{background:var(--gris)}
+.barra .t2{background:var(--tinta);color:var(--papel)}
+.barra .t3{background:var(--amarillo)}
+.barra .pct{font-size:52px;font-weight:800;line-height:1}
+.meses{display:grid;grid-template-columns:var(--cols36);font-size:19px;color:var(--suave);margin-top:10px;font-weight:700}
+.reparto{display:grid;grid-template-columns:var(--cols36);margin-top:28px;font-size:24px}
+.reparto>div{padding-right:16px}
+.extra{display:flex;gap:48px;margin-top:44px;font-size:26px}
+.extra div{border-left:6px solid var(--amarillo);padding-left:18px}
+
+/* 5. Financiación */
+.flujo{display:grid;grid-template-columns:1.1fr auto 1.2fr;gap:36px;align-items:center;margin-top:48px}
+.nodo{border:2px solid var(--tinta);background:var(--blanco);padding:28px 32px}
+.nodo h3{margin:0 0 10px;font-size:30px;font-weight:800}
+.flecha{font-size:64px;font-weight:800;color:var(--suave)}
+.puntos{display:grid;grid-template-columns:72fr 8fr;height:64px;margin:16px 0 8px;border:2px solid var(--tinta)}
+.puntos div{display:grid;place-items:center;font-weight:800;font-size:22px}
+.puntos .al{background:var(--tinta);color:var(--papel)}.puntos .no{background:var(--amarillo)}
+.deuda td{padding:6px 0;font-size:24px}.deuda td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.deuda tr.tot td{border-top:2px solid var(--tinta);font-weight:800;padding-top:10px}
+.cotiz{margin-top:36px;display:flex;gap:24px;align-items:baseline;font-size:24px}
+.cotiz span{border:1px solid var(--linea);background:var(--blanco);padding:8px 16px}
+
+/* 6. Cuánto deja */
+.negocio{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:40px;flex:1}
+.negocio .cifra.grande{font-size:150px;color:var(--verde)}
+.negocio .datos{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;margin-top:34px}
+.negocio .datos div{border-top:2px solid var(--tinta);padding-top:12px;font-size:22px}
+.negocio .datos b{display:block;font-size:44px;font-weight:800;letter-spacing:-.02em}
+.grafica svg{width:100%;height:auto;overflow:visible}
+.grafica .tit{font-size:22px;font-weight:800;margin-bottom:8px}
+
+/* 7. Demostración */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;counter-reset:p}
+.paso{border-top:6px solid var(--tinta);padding:22px 28px 0 0;counter-increment:p}
+.paso::before{content:counter(p);display:block;font-size:64px;font-weight:800;line-height:1;margin-bottom:10px}
+.paso h3{font-size:30px;margin:0 0 8px;font-weight:800}
+.paso p{font-size:22px;color:var(--suave)}
+.paso:last-child{border-top-color:var(--amarillo)}
+.verdad{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px}
+.verdad h3{font-size:26px;margin:0 0 10px;font-weight:800}
+.verdad ul{margin:0;padding-left:26px;font-size:23px}.verdad li{margin-bottom:6px}
+.verdad .real h3{color:var(--verde)}.verdad .sim h3{color:var(--suave)}
+
+/* 8. Cierre */
+.cierre{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:44px}
+.cierre h3{font-size:30px;margin:0 0 12px;font-weight:800}
+.cierre ul{margin:0;padding-left:28px;font-size:25px}.cierre li{margin-bottom:8px}
+.frase{margin-top:44px;background:var(--tinta);color:var(--papel);padding:34px 44px;font-size:34px;font-weight:700;line-height:1.3}
+.frase em{font-style:normal;color:var(--amarillo)}
+
+/* Notas del orador */
+.notas{position:fixed;left:0;right:0;bottom:0;background:#101418f2;color:#eef0f2;font:500 18px/1.5 Manrope,system-ui,sans-serif;
+  padding:16px 28px 20px;display:none;z-index:5;max-height:42vh;overflow:auto}
+body.con-notas .notas{display:block}
+.notas header{display:flex;gap:24px;align-items:baseline;margin-bottom:6px;font-weight:800}
+.notas .reloj{margin-left:auto;font-variant-numeric:tabular-nums;font-size:24px}
+.notas .reloj.tarde{color:#ff8a73}
+.ayuda{position:fixed;right:14px;bottom:10px;color:#ffffff66;font:500 13px system-ui;z-index:4}
+body.con-notas .ayuda{display:none}
+
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{overflow:visible;height:auto;background:none}
+  .escenario{position:static;display:block}
+  .lamina{position:relative;opacity:1;visibility:visible;transform:none!important;break-after:page;page-break-after:always}
+  .notas,.ayuda{display:none!important}
+}
+</style>
+</head>
+<body>
+<main class="escenario" id="escenario">
+
+<!-- 1 -->
+<section class="lamina" data-habla="Persona 1" data-tiempo="0:00 – 0:40" data-fin="40"
+  data-notas="Abrir con la cifra, sin saludar largo. «Esta planta en Cali paga ocho millones doscientos cincuenta mil pesos al mes por una energía que no usa. No es un error de la factura: es la ley.» Señalar la línea en rojo. Aclarar que es un ejemplo calculado con la tarifa real de EMCALI.">
+  <span class="pie">Equipo 3 · Empresas</span>
+  <div class="portada">
+    <div>
+      <p class="eti">Energía reactiva · plantas de Cali y Yumbo</p>
+      <p class="cifra grande">$8,25 M<small>al mes, por una energía que la planta no usa.</small></p>
+    </div>
+    <div class="factura" aria-label="Ejemplo de factura">
+      <h3>Factura de energía · nivel de tensión 2</h3>
+      <p class="sub">Planta de ejemplo: 200.000 kWh al mes, factor de potencia 0,80</p>
+      <table>
+        <tr><td>Energía activa</td><td>200.000 kWh</td></tr>
+        <tr><td>Energía reactiva</td><td>150.000 kVArh</td></tr>
+        <tr><td>Lo que no se cobra (50 % de la activa)</td><td>100.000 kVArh</td></tr>
+        <tr class="mal"><td>Reactiva cobrada: 50.000 × $165</td><td>$8.250.000</td></tr>
+      </table>
+      <p class="nota">Ejemplo calculado, no es la factura de un cliente.</p>
+    </div>
+  </div>
+  <p class="fuente">Cálculo propio con el cargo de distribución de EMCALI 2026 (~$165 por kWh, nivel 2): <b>tarifas EMCALI enero–junio 2026</b>. Consumo y factor de potencia: supuestos.</p>
+</section>
+
+<!-- 2 -->
+<section class="lamina" data-habla="Persona 1" data-tiempo="0:40 – 1:30" data-fin="90"
+  data-notas="Explicar sin tecnicismos: los motores y compresores piden una energía que no hace trabajo. La CREG cobra la que pase del 50 % de la activa, hora por hora. Si el exceso se repite, el cobro se multiplica hasta 12 veces. Cerrar con el tamaño: 1.010 empresas en el Valle y el dato de la ANDI.">
+  <span class="pie">El problema</span>
+  <p class="eti">Qué es y cuánto duele</p>
+  <h2>Los motores de la planta piden una energía que no hace trabajo, <span class="marca-alta">y la ley la cobra</span>.</h2>
+  <div class="tres">
+    <div>
+      <p class="cifra">50 %</p>
+      <p>La reactiva que pase del 50 % de la energía activa se cobra, <b>hora por hora</b>.</p>
+    </div>
+    <div>
+      <div class="escala" aria-hidden="true">
+        <span style="height:8%"></span><span style="height:17%"></span><span style="height:25%"></span><span style="height:33%"></span>
+        <span style="height:42%"></span><span style="height:50%"></span><span style="height:58%"></span><span style="height:67%"></span>
+        <span style="height:75%"></span><span style="height:83%"></span><span style="height:92%"></span><span style="height:100%"></span>
+      </div>
+      <p>Si el exceso se repite, el cobro se <b class="rojo">multiplica hasta 12 veces</b> (factor M).</p>
+    </div>
+    <div>
+      <p class="cifra">1.010</p>
+      <p>empresas que compran la energía como no reguladas en el Valle. En 2019, 57 plantas reportaron <b>$6.300 M al mes</b> de impacto.</p>
+    </div>
+  </div>
+  <p class="fuente"><b>CREG 015 de 2018</b> y CREG 199 de 2019 · <b>XM, Sinergox</b>, usuarios no regulados 3.er trimestre 2022 (conteo propio) · <b>Cámara de Grandes Consumidores de la ANDI</b>, octubre de 2019.</p>
+</section>
+
+<!-- 3 -->
+<section class="lamina" data-habla="Persona 1" data-tiempo="1:30 – 2:00" data-fin="120"
+  data-notas="Treinta segundos. Hoy hay dos salidas y las dos son malas. Remarcar que quien usa la solución (mantenimiento) no es quien paga (finanzas): por eso vendemos a los dos. Pasar la palabra a la persona 2: «¿Y cómo se resuelve sin que la empresa ponga plata? Te cuenta…»">
+  <span class="pie">El problema</span>
+  <p class="eti">Por qué no lo resuelven hoy</p>
+  <h2>Hoy la planta tiene dos salidas, y las dos le cuestan.</h2>
+  <div class="dos">
+    <div class="caja">
+      <h3 class="rojo">Pagar el cobro cada mes</h3>
+      <ul>
+        <li>Nadie tiene tiempo de entenderlo.</li>
+        <li>El exceso se acumula y el factor M sube.</li>
+      </ul>
+    </div>
+    <div class="caja">
+      <h3>Comprar un banco de condensadores</h3>
+      <ul>
+        <li><b>~$15 M de contado</b> para una planta que ahorra $5 M al mes.</li>
+        <li>Nadie lo vigila: cuando un condensador falla, <b>se enteran en la factura</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="personas"><b>Jefe de mantenimiento</b> lo usa · <b>Gerente financiero</b> lo paga · hay que convencer a los dos.</p>
+  <p class="fuente">Precio del banco de 150 kVAr instalado: cotizaciones de <b>Tablesa, Nova Grid y CELCO</b>, 3 de diciembre de 2026, entre $13,9 y $16,2 M (cotizaciones.md).</p>
+</section>
+
+<!-- 4 -->
+<section class="lamina" data-habla="Persona 2" data-tiempo="2:00 – 2:50" data-fin="170"
+  data-notas="La idea central en una frase: no pone un peso y es dueño desde el día 1. Recorrer la barra de izquierda a derecha con el ejemplo de $5 M: meses 1 y 2 no paga; meses 3 a 8 paga $4 M y se queda $1 M; desde el 9 paga $1,25 M y se queda $3,75 M. Después del mes 36 sigue con la renovación del 10 %: sin ella pierde la vigilancia y la garantía. Desde el primer mes paga menos que antes.">
+  <span class="pie">El modelo de negocio</span>
+  <p class="eti">Cómo paga el cliente</p>
+  <h2>No pone un peso, es <span class="marca-alta">dueño del banco desde el día 1</span> y lo paga con su propio ahorro.</h2>
+  <div class="linea36">
+    <div class="barra">
+      <div class="t1"><span>Firma e instalación</span><span class="pct">$0</span></div>
+      <div class="t2"><span>Paga la instalación</span><span class="pct">80 %</span></div>
+      <div class="t3"><span>Servicio: vigilancia, mantenimiento y garantía</span><span class="pct">25 %</span></div>
+    </div>
+    <div class="meses"><span>mes 1–2</span><span>mes 3–8</span><span>mes 9–36</span></div>
+    <div class="reparto">
+      <div></div>
+      <div>Paga <b>$4 M</b>, se queda <b class="verde">$1 M</b></div>
+      <div>Paga <b>$1,25 M</b>, se queda <b class="verde">$3,75 M</b> cada mes</div>
+    </div>
+  </div>
+  <div class="extra">
+    <div>Renovación del <b>10 %</b>, mínimo $400.000 al mes</div>
+    <div>Descuenta hasta <b>~$2,6 M</b> de renta (Ley 1715) <span class="pend">por confirmar</span></div>
+  </div>
+  <p class="fuente">Ejemplo: empresa que ahorra <b>$5 M al mes</b>, banco de $15 M. Si un mes ahorra más, termina de pagar antes. Cálculo en costeo_caja.py · <b>Ley 1715 de 2014, art. 11</b> · Resolución UPME 563 de 2026.</p>
+</section>
+
+<!-- 5 -->
+<section class="lamina" data-habla="Persona 2" data-tiempo="2:50 – 3:40" data-fin="220"
+  data-notas="¿Quién pone la plata? El aliado que fabrica los bancos. Paga banco, medidor e ingeniero y lo cobra con 72 de los 80 puntos, desde una cuenta de recaudo que le paga primero. Nosotros recibimos 8 puntos. Con $5 M de ahorro, la deuda de $19 M se paga en el mes 8. Decir con honestidad: los precios son cotizaciones reales; que el aliado financie todavía está por confirmar.">
+  <span class="pie">El modelo de negocio</span>
+  <p class="eti">Cómo se financia</p>
+  <h2>El 80 % del ahorro paga <span class="marca-alta">toda la instalación</span>. Nosotros casi no ponemos plata.</h2>
+  <div class="flujo">
+    <div class="nodo">
+      <h3>El aliado paga al instalar</h3>
+      <table class="deuda">
+        <tr><td>Banco de 150 kVAr instalado</td><td>$15,0 M</td></tr>
+        <tr><td>Medidor conectado</td><td>$2,5 M</td></tr>
+        <tr><td>Ingeniero (medir, diseñar, revisar)</td><td>$1,5 M</td></tr>
+        <tr class="tot"><td>Deuda del cliente</td><td>$19 M</td></tr>
+      </table>
+    </div>
+    <div class="flecha" aria-hidden="true">→</div>
+    <div class="nodo">
+      <h3>Cada mes, la cuenta de recaudo reparte el 80 %</h3>
+      <div class="puntos"><div class="al">72 puntos al aliado</div><div class="no">8</div></div>
+      <p style="font-size:22px;color:var(--suave)">El aliado cobra primero, con interés de ~1,3 % mensual. Con $5 M de ahorro, <b style="color:var(--tinta)">la deuda se paga en el mes 8</b>. Los 8 puntos son nuestros.</p>
+    </div>
+  </div>
+  <div class="cotiz"><b>Precios reales (150 kVAr):</b><span>CELCO $14,5 M</span><span>Tablesa $15,0 M</span><span>Nova Grid $16,2 M</span></div>
+  <p class="fuente">Cotizaciones del 3 de diciembre de 2026 a 220 V · Interés bancario corriente: 18,89 % EA, <b>Superfinanciera</b>, noviembre de 2026. <b>Pendiente:</b> que el aliado acepte financiar medidor e ingeniero.</p>
+</section>
+
+<!-- 6 -->
+<section class="lamina" data-habla="Persona 2" data-tiempo="3:40 – 4:40" data-fin="280"
+  data-notas="La pregunta del jurado es si pondría su plata. Respuesta: cada cliente de $5 M nos deja $28,5 M en 3 años, margen del 72 %. Mostrar la curva: solo ponemos $1,8 M el primer mes, recuperamos en el mes 6 y el 90 % llega cuando el banco ya está pagado. Peor caso, todo malo junto: $12,6 M, no perdemos plata. Pasar la palabra a la persona 1 para el diseño.">
+  <span class="pie">El modelo de negocio</span>
+  <p class="eti">Cuánto nos deja</p>
+  <div class="negocio">
+    <div>
+      <p class="cifra grande">$28,5 M</p>
+      <p style="font-size:30px">por cliente de $5 M en 3 años · <b>margen del 72 %</b></p>
+      <div class="datos">
+        <div><b>$12,6 M</b>peor caso: banco más caro, 30 % menos ahorro y 3 fallas</div>
+        <div><b>mes 6</b>recuperamos lo que pusimos</div>
+        <div><b>~$14 M</b>de caja para el piloto de 5 plantas</div>
+        <div><b>~$94 M</b>en el año 3, con 1 cliente nuevo al mes, después de renta</div>
+      </div>
+    </div>
+    <div class="grafica">
+      <p class="tit">Lo que llevamos ganado con un cliente, mes a mes (millones)</p>
+      <svg id="curva" viewBox="0 0 760 470" role="img" aria-label="Caja acumulada de un cliente: baja a menos 1,8 millones en el mes 1 y sube hasta 28,5 millones en el mes 36"></svg>
+    </div>
+  </div>
+  <p class="fuente">Ya restamos atención al cliente, reserva de garantía, ICA (1 %, supuesto) y 1 mes de falla. Valores sin IVA, que se cobra aparte. Cálculo propio en <b>costeo_caja.py</b>; detalle en costeo.md.</p>
+</section>
+
+<!-- 7 -->
+<section class="lamina" data-habla="Persona 1" data-tiempo="4:40 – 6:30" data-fin="390"
+  data-notas="Aquí se cambia al prototipo en vivo (o al video de respaldo de 90 segundos si no conecta). Recorrido: cargar 12 facturas de ejemplo → calcular la estimación y leer el veredicto → mostrar la propuesta con el mes en que paga → abrir el tablero en vivo y, desde el simulador, escribir «falla» para que salte la alerta. Al volver, decir qué es real y qué es simulado con esta lámina.">
+  <span class="pie">El diseño</span>
+  <p class="eti">El prototipo, en vivo</p>
+  <h2>De 12 facturas a un banco vigilado en tiempo real.</h2>
+  <div class="pasos">
+    <div class="paso"><h3>Facturas</h3><p>La empresa sube sus últimas 12 facturas.</p></div>
+    <div class="paso"><h3>Diagnóstico</h3><p>Veredicto en una frase: cuánto paga, cuánto ahorraría y su riesgo de factor M.</p></div>
+    <div class="paso"><h3>Plan de pago</h3><p>El banco, la deuda y el mes en que termina de pagarla.</p></div>
+    <div class="paso"><h3>Tablero en vivo</h3><p>Factor de potencia, pasos del banco y alertas antes del día 3 de exceso.</p></div>
+  </div>
+  <div class="verdad">
+    <div class="real">
+      <h3>Funciona de verdad</h3>
+      <ul>
+        <li>El motor de cálculo con la regla de la CREG, el plan y la liquidación mensual (34 pruebas)</li>
+        <li>Cuentas, base de datos y pantallas del cliente y del ingeniero</li>
+      </ul>
+    </div>
+    <div class="sim">
+      <h3>Simulado</h3>
+      <ul>
+        <li>El medidor: un simulador manda las lecturas</li>
+        <li>Las 12 facturas de ejemplo</li>
+        <li>El acuerdo con el aliado: precios reales, financiación por confirmar</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fuente">Next.js, TypeScript y Supabase · Código en <b>empresa/prototipo/</b> · Video de respaldo de 90 segundos.</p>
+</section>
+
+<!-- 8 -->
+<section class="lamina" data-habla="Persona 1" data-tiempo="6:30 – 7:00" data-fin="420"
+  data-notas="Treinta segundos. Primer cliente concreto, lo que falta confirmar dicho como pendiente (no como certeza) y la frase final, despacio. Terminar mirando al jurado, no a la pantalla.">
+  <span class="pie">Cierre</span>
+  <p class="eti">Primer cliente y lo que sigue</p>
+  <h2>Empezamos con 5 plantas en Yumbo y Acopi.</h2>
+  <div class="cierre">
+    <div>
+      <h3>El piloto</h3>
+      <ul>
+        <li>5 plantas que ahorren <b>$8 M al mes o más</b>, una por mes</li>
+        <li>Primero validamos con ~$1–2 M propios: facturas reales, respuesta del aliado y cartas de intención</li>
+        <li>Después pedimos los <b>~$14 M</b> del piloto</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Lo que falta confirmar</h3>
+      <ul>
+        <li>Que el aliado financie banco, medidor e ingeniero</li>
+        <li>El ahorro real de cada planta, con sus facturas</li>
+        <li>IVA, renta y la multa por retiro, con contador y abogado</li>
+      </ul>
+    </div>
+  </div>
+  <p class="frase">El 80 % del ahorro paga toda la instalación: <em>ni el cliente ni nosotros ponemos plata</em>. Cada cliente nos deja unos $28 M en 3 años, y ni en el peor caso perdemos.</p>
+  <p class="fuente">Qué hizo la IA y qué decidió el equipo: idea.md, punto 9.</p>
+</section>
+
+</main>
+
+<aside class="notas" id="notas" aria-live="polite">
+  <header><span id="n-habla"></span><span id="n-tiempo"></span><span id="n-num"></span><span class="reloj" id="reloj">0:00</span></header>
+  <p id="n-texto"></p>
+  <p style="opacity:.6;font-size:14px;margin-top:8px">N: ocultar notas · T: iniciar o pausar cronómetro · R: reiniciar · F: pantalla completa</p>
+</aside>
+<p class="ayuda">← → para pasar · N notas</p>
+
+<script>
+(() => {
+  const laminas = [...document.querySelectorAll('.lamina')];
+  const escenario = document.getElementById('escenario');
+  let actual = 0;
+
+  const escalar = () => {
+    const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    laminas.forEach(l => { l.style.transform = `scale(${s})`; });
+  };
+
+  const formato = seg => `${Math.floor(seg / 60)}:${String(Math.floor(seg % 60)).padStart(2, '0')}`;
+
+  const mostrar = i => {
+    actual = Math.max(0, Math.min(laminas.length - 1, i));
+    laminas.forEach((l, k) => {
+      l.classList.toggle('activa', k === actual);
+      l.setAttribute('aria-hidden', k === actual ? 'false' : 'true');
+    });
+    const l = laminas[actual];
+    document.getElementById('n-habla').textContent = l.dataset.habla;
+    document.getElementById('n-tiempo').textContent = l.dataset.tiempo;
+    document.getElementById('n-num').textContent = `${actual + 1} / ${laminas.length}`;
+    document.getElementById('n-texto').textContent = l.dataset.notas;
+    history.replaceState(null, '', `#${actual + 1}`);
+    pintarReloj();
+  };
+
+  // Cronómetro del ensayo: se pone rojo si la lámina actual ya debió terminar.
+  let inicio = null, acumulado = 0;
+  const transcurrido = () => acumulado + (inicio ? (Date.now() - inicio) / 1000 : 0);
+  const pintarReloj = () => {
+    const r = document.getElementById('reloj');
+    const t = transcurrido();
+    r.textContent = formato(t);
+    r.classList.toggle('tarde', t > Number(laminas[actual].dataset.fin));
+  };
+  setInterval(pintarReloj, 500);
+
+  addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (['arrowright', 'pagedown', ' ', 'enter'].includes(k)) { e.preventDefault(); mostrar(actual + 1); }
+    else if (['arrowleft', 'pageup', 'backspace'].includes(k)) { e.preventDefault(); mostrar(actual - 1); }
+    else if (k === 'home') mostrar(0);
+    else if (k === 'end') mostrar(laminas.length - 1);
+    else if (k === 'n') document.body.classList.toggle('con-notas');
+    else if (k === 't') { if (inicio) { acumulado = transcurrido(); inicio = null; } else { inicio = Date.now(); } }
+    else if (k === 'r') { inicio = null; acumulado = 0; pintarReloj(); }
+    else if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  escenario.addEventListener('click', e => mostrar(actual + (e.clientX > innerWidth / 3 ? 1 : -1)));
+  addEventListener('resize', escalar);
+
+  // Gráfica de la lámina 6: caja acumulada de un cliente de $5 M (costeo_caja.py, plan).
+  const caja = [-1.8,-0.5,-0.4,-0.3,-0.1,0.0,0.2,2.3,3.3,4.2,5.2,6.2,7.2,8.2,9.1,10.1,11.1,12.1,13.1,14.0,
+                15.0,16.0,17.0,16.7,17.7,18.7,19.7,20.7,21.6,22.6,23.6,24.6,25.6,26.5,27.5,28.5];
+  const svg = document.getElementById('curva');
+  const W = 760, H = 470, izq = 56, der = 20, arr = 24, aba = 48;
+  const x = m => izq + (m - 1) / 35 * (W - izq - der);
+  const y = v => arr + (30 - v) / 34 * (H - arr - aba);
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, texto) => {
+    const n = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v));
+    if (texto) n.textContent = texto;
+    svg.appendChild(n);
+    return n;
+  };
+  [0, 10, 20, 30].forEach(v => {
+    el('line', { x1: izq, x2: W - der, y1: y(v), y2: y(v), stroke: v === 0 ? '#101418' : '#d5d3cb', 'stroke-width': v === 0 ? 2 : 1 });
+    el('text', { x: izq - 12, y: y(v) + 7, 'text-anchor': 'end', 'font-size': 20, fill: '#5b6672' }, `$${v}`);
+  });
+  [1, 8, 24, 36].forEach(m => el('text', { x: x(m), y: H - 14, 'text-anchor': 'middle', 'font-size': 20, fill: '#5b6672' }, `mes ${m}`));
+  el('rect', { x: x(3), y: arr, width: x(8) - x(3), height: H - arr - aba, fill: '#101418', opacity: .06 });
+  el('text', { x: (x(3) + x(8)) / 2, y: arr + 22, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#5b6672' }, '80 %');
+  const puntos = caja.map((v, i) => `${x(i + 1)},${y(v)}`).join(' ');
+  el('polygon', { points: `${x(1)},${y(0)} ${puntos} ${x(36)},${y(0)}`, fill: '#1d7f55', opacity: .14 });
+  el('polyline', { points: puntos, fill: 'none', stroke: '#1d7f55', 'stroke-width': 4, 'stroke-linejoin': 'round' });
+  el('circle', { cx: x(1), cy: y(-1.8), r: 7, fill: '#c8412b' });
+  el('text', { x: x(1) + 14, y: y(-1.8) + 30, 'font-size': 19, 'font-weight': 700, fill: '#c8412b' }, 'ponemos $1,8 M');
+  el('circle', { cx: x(8), cy: y(2.3), r: 7, fill: '#101418' });
+  el('text', { x: x(8) + 14, y: y(2.3) - 14, 'font-size': 19, 'font-weight': 700, fill: '#101418' }, 'mes 8: la deuda se termina');
+  el('line', { x1: x(24), x2: x(24), y1: y(16.7) + 8, y2: y(16.7) + 40, stroke: '#5b6672', 'stroke-width': 1.5 });
+  el('text', { x: x(24) + 6, y: y(16.7) + 58, 'text-anchor': 'start', 'font-size': 17, fill: '#5b6672' }, 'un mes con falla');
+  el('circle', { cx: x(36), cy: y(28.5), r: 8, fill: '#1d7f55' });
+  el('text', { x: x(36) - 14, y: y(28.5) - 16, 'text-anchor': 'end', 'font-size': 24, 'font-weight': 800, fill: '#1d7f55' }, '$28,5 M');
+
+  escalar();
+  mostrar(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+})();
+</script>
+</body>
+</html>
