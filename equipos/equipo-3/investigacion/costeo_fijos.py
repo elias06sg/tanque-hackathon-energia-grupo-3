@@ -28,7 +28,7 @@ TRANSPORTE_VENTAS = 0.30         # solo en el piloto: los fundadores venden
 COWORKING = 0.50                 # desde el equipo completo
 
 # Lo que nos queda al mes por cliente, ya descontado el costo de atenderlo (plan_consenso.py)
-MARGEN_PROMEDIO = {"$5 M": 0.715, "$8,25 M": 1.44}            # promedio de los 36 meses
+MARGEN_PROMEDIO = {"$5 M": 0.70, "$8,25 M": 1.45}             # utilidad de 36 meses ÷ 36 (costeo_caja.py)
 # Garantía: la devolución al cliente sale de la reserva (ya está en costo_servir). El mes que no se cobra
 # NO sale de la reserva: es ingreso que deja de entrar. Supuesto: 1 falla en los 26 meses del 25 %.
 FALLAS_EN_25 = 1

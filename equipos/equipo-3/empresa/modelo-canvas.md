@@ -12,7 +12,7 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 ## 2. Propuesta de valor
 
-> Deja de pagar el cobro de energía reactiva desde el tercer mes sin poner un peso: el banco se paga con lo que ahorras, es tuyo desde el día 1 y puedes descontar hasta la mitad de su costo en renta. Si el cobro vuelve, ese mes no nos pagas y te devolvemos lo cobrado, hasta un tope de 2 cuotas por falla.
+> Deja de pagar el cobro de energía reactiva desde el tercer mes sin poner un peso: el banco, el medidor y el ingeniero se pagan con lo que ahorras, el banco es tuyo desde el día 1 y puedes descontar hasta la mitad de su costo en renta. Si el cobro vuelve, ese mes no nos pagas y te devolvemos lo cobrado, hasta un tope de 2 cuotas por falla.
 
 - **Cómo lo resuelve hoy y qué le molesta:**
   - paga el cobro cada mes;
@@ -33,13 +33,13 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 ## 5. Fuentes de ingreso
 
-> Paga la empresa, por transferencia mensual a una cuenta de recaudo, después de cada factura. Hoy paga unos $5 M al mes de reactiva. Del mes 3 hasta pagar el banco (~mes 10) paga el 80 % del ahorro: 72 puntos al aliado y 8 a nosotros. Hasta el mes 36 paga el 25 % ($1,25 M al mes si ahorra $5 M). Renovación opcional: 10 % del ahorro, mínimo $400.000 al mes. La visita del ingeniero cuesta $1,5 M si no firma. El aliado nos paga una comisión del 5–10 % de cada banco.
+> Paga la empresa, por transferencia mensual a una cuenta de recaudo, después de cada factura. Hoy paga unos $5 M al mes de reactiva. Del mes 3 hasta pagar la instalación (banco, medidor e ingeniero, ~mes 11) paga el 80 % del ahorro: 72 puntos al aliado y 8 a nosotros. Hasta el mes 36 paga el 25 % ($1,25 M al mes si ahorra $5 M). Renovación opcional: 10 % del ahorro, mínimo $400.000 al mes. La visita del ingeniero cuesta $1,5 M si no firma; si firma, se paga con el 80 %. El aliado nos paga una comisión del 5–10 % de cada banco.
 
 - **No le hemos preguntado a ninguna empresa si pagaría estos porcentajes.** Salen de un consejo simulado con IA y de contratos de ahorro compartido ([Hawaii State Energy Office](https://energy.hawaii.gov/wp-content/uploads/2012/06/Pros-and-Cons-of-guaranteed-vs.-shared-energy-savings-2013.pdf)).
 
 ## 6. Recursos clave
 
-> Nuestro software: calcula la reactiva hora a hora con la regla de la CREG, cuenta los días hacia el factor M y lo compara con la factura. Es difícil de copiar porque junta la regulación con los datos de cada planta. Medidor conectado en cada cliente (~$2,5 M). Nos falta: un ingeniero electricista con matrícula del COPNIA y analizador de red (~$1,5 M por cliente), el acuerdo con un aliado que financie los bancos y ~$20–22 M de caja para el piloto.
+> Nuestro software: calcula la reactiva hora a hora con la regla de la CREG, cuenta los días hacia el factor M y lo compara con la factura. Es difícil de copiar porque junta la regulación con los datos de cada planta. Medidor conectado en cada cliente (~$2,5 M, lo financia el aliado). Nos falta: un ingeniero electricista con matrícula del COPNIA y analizador de red (~$1,5 M por cliente, también financiado), el acuerdo con un aliado que financie el banco, el medidor y el ingeniero, y ~$14 M de caja para el piloto.
 
 ## 7. Actividades clave
 
@@ -53,6 +53,6 @@ Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debaj
 
 ## 9. Estructura de costos
 
-> Fijos del piloto: $1,5 M al mes (contador $500.000, nube $200.000, transporte $300.000, celulares $150.000, póliza $150.000, cámara de comercio y banco $100.000, imprevistos $100.000). Variables por cliente: ingeniero ~$1,5 M y medidor ~$2,5 M al firmar, y unos $350.000 al mes para atenderlo. Nuestro tiempo: los fundadores venden sin sueldo en el piloto. El banco no es costo nuestro: lo financia el aliado. Con 2 clientes de $5 M pagando el 25 % se cubren los fijos del piloto. Para contratar un ingeniero fijo ($6,2 M al mes) hacen falta 8 clientes de $5 M o 4 grandes.
+> Fijos del piloto: $1,5 M al mes (contador $500.000, nube $200.000, transporte $300.000, celulares $150.000, póliza $150.000, cámara de comercio y banco $100.000, imprevistos $100.000). Variables por cliente: unos $350.000 al mes para atenderlo. El ingeniero (~$1,5 M) y el medidor (~$2,5 M) los paga el aliado y se cobran con el 80 %, igual que el banco: no son costo nuestro. Nuestro tiempo: los fundadores venden sin sueldo en el piloto. Cada cliente de $5 M deja ~$25 M en 3 años (margen del 68 %). Con 2 clientes de $5 M pagando el 25 % se cubren los fijos del piloto. Para contratar un ingeniero fijo ($6,2 M al mes) hacen falta 8 clientes de $5 M o 4 grandes.
 
 - Los sueldos tienen fuente. Los otros gastos son **supuestos por cotizar** ([costeo.md](costeo.md#costos-fijos-mensuales)).

@@ -30,16 +30,16 @@ Un dato, su fuente y su marca.
 
 1. **Consulta (gratis).** El cliente nos cuenta su caso y nos envía sus últimas 12 facturas.
 2. **Ahorro posible (gratis).** Con las facturas calculamos cuánto paga hoy por reactiva y cuánto ahorraría.
-3. **Visita del ingeniero ($1,5 M, se descuenta si firma).** Mide en planta, incluidos los armónicos, y dimensiona el banco. Si el cliente no firma, paga la visita.
+3. **Visita del ingeniero ($1,5 M; si firma, se paga con el 80 %).** Mide en planta, incluidos los armónicos, y dimensiona el banco. Si el cliente no firma, paga la visita.
 4. **Firma y montaje (mes 1–2, el cliente no paga nada).** Se firman cuatro cosas:
    - el contrato con nosotros: servicio por 36 meses, garantía, fórmula del ahorro y **multa por retiro anticipado** (ver abajo);
    - la **compra del banco a plazos** con el aliado: el cliente es dueño desde el día 1 y el aliado guarda el título como garantía hasta que le paguen («reserva de dominio»), o un leasing financiero si el aliado trabaja con una entidad de leasing;
    - la cuenta de recaudo, que reparte cada pago: primero al aliado y después a nosotros;
    - la solicitud del certificado UPME a nombre del cliente, que tramitamos nosotros antes de la compra.
 
-   El aliado pone la plata e instala el banco, certificado RETIE. Nosotros instalamos el medidor y conectamos el panel.
-5. **Pago del banco (mes 3 a ~10).** El cliente paga el **80 % del ahorro** hasta cubrir el banco: 72 puntos van al aliado (banco e intereses) y 8 puntos a nosotros. El cliente se queda con el 20 % sin haber invertido.
-6. **Servicio (hasta el mes 36 desde la firma, unos 26 meses).** Ya pagado el banco, el cliente paga el **25 % del ahorro** y se queda con el 75 %. En el mes 36 termina el contrato; el banco ya era suyo.
+   El aliado pone la plata e instala el banco, certificado RETIE. Nosotros instalamos el medidor y conectamos el panel. **El aliado también paga el medidor y el trabajo del ingeniero**, y los suma a la deuda: así toda la instalación se paga con el 80 % (pendiente de acordar con el aliado).
+5. **Pago de la instalación (mes 3 a ~11).** El cliente paga el **80 % del ahorro** hasta cubrir el banco, el medidor y el ingeniero: 72 puntos van al aliado (deuda e intereses) y 8 puntos a nosotros. El cliente se queda con el 20 % sin haber invertido.
+6. **Servicio (hasta el mes 36 desde la firma, unos 25 meses).** Ya pagada la instalación, el cliente paga el **25 % del ahorro** y se queda con el 75 %. En el mes 36 termina el contrato; el banco ya era suyo.
 7. **Renovación (opcional, cada año).** Paga el **10 % del ahorro, con un mínimo de $400.000 al mes** (lo que sea mayor) por monitoreo, soporte y garantía.
 
 **Por qué el cliente es dueño desde el día 1:**
@@ -54,11 +54,11 @@ Un dato, su fuente y su marca.
 - **Por confirmar** con contador o abogado tributario.
 
 **Quién paga el montaje y cuánto se demora en pagarse:**
-- El aliado pone la plata del banco y de la instalación desde el inicio. El cliente se la devuelve con intereses, con 72 puntos del 80 % del ahorro.
+- El aliado pone la plata del banco, la instalación, el medidor y el ingeniero desde el inicio. El cliente se la devuelve con intereses, con 72 puntos del 80 % del ahorro. **Así el 80 % cubre toda la infraestructura y el personal de la instalación**, y nosotros casi no ponemos plata por cliente.
 - El contrato no fija los meses. Dice: «el 80 % del ahorro va al aliado **hasta que la deuda llegue a cero**». Si un mes se ahorra más, se paga antes.
-- Antes de firmar calculamos cuántos meses tomará, como un crédito: deuda más intereses, menos el pago de cada mes. Con un ahorro de $5 M y un banco de $25 M al 1,3 % mensual son unos **8 pagos** (mes 3 a 10).
-- Aunque el ahorro real salga a la mitad, se paga en unos 16 meses (mes 18), antes del mes 36. Para eso hay dos reglas:
-  1. el banco no cuesta más de 5–6 veces el ahorro mensual;
+- Antes de firmar calculamos cuántos meses tomará, como un crédito: deuda más intereses, menos el pago de cada mes. Con un ahorro de $5 M y una deuda de $29 M (banco $25 M, medidor $2,5 M e ingeniero $1,5 M) al 1,3 % mensual son unos **9 pagos** (mes 3 a 11).
+- Aunque el ahorro real salga a la mitad, se paga en unos 19 meses (mes 21), antes del mes 36. Para eso hay dos reglas:
+  1. todo lo financiado no cuesta más de 5–6 veces el ahorro mensual;
   2. calculamos con el 80 % del ahorro del diagnóstico, no con el 100 %.
 - Cada mes la cuenta de recaudo baja la deuda. El informe del cliente muestra cuánto debe y cuántos meses faltan.
 - Detalle en [costeo.md](costeo.md#cuánto-se-demora-en-pagar-el-banco).
@@ -80,11 +80,11 @@ Un dato, su fuente y su marca.
 | Parte | Qué hace | Quién la pone | Costo |
 | --- | --- | --- | --- |
 | Banco automático con regulador (Circutor, Lovato, Schneider o ABB) | Conecta y desconecta condensadores según la carga y da alarmas básicas | **El aliado**, como parte del banco. Le pedimos que el regulador tenga comunicación Modbus o RS-485 | Dentro del precio del banco |
-| Medidor con comunicación | Mide la energía activa y la reactiva hora a hora y las envía a internet | **Nosotros**: Shelly Pro 3EM en el piloto; analizador industrial (Circutor o Schneider) en clientes grandes | ~$2,5 M instalado, con 4G |
+| Medidor con comunicación | Mide la energía activa y la reactiva hora a hora y las envía a internet | **Nosotros** lo elegimos e instalamos: Shelly Pro 3EM en el piloto; analizador industrial (Circutor o Schneider) en clientes grandes. Lo paga el aliado y se cobra con el 80 % | ~$2,5 M instalado, con 4G |
 | Software en la nube | Cálculo con la regla de la CREG, contador del factor M, alertas, pronóstico de fallas, informe y conciliación con la factura | **Nosotros** (lo desarrollamos) | ~$35.000 al mes por cliente |
 | Soporte | Atiende las alertas, hace visitas y mantenimiento | **Nosotros** | Incluido en el costo por cliente ([costeo.md](costeo.md)) |
 
-El banco no lo fabricamos: lo que es nuestro es el medidor, el software y el servicio.
+El banco no lo fabricamos: lo que es nuestro es el software, el servicio y la elección e instalación del medidor.
 
 **La garantía (lo que vendemos de verdad):**
 - **Qué garantizamos:** la reactiva inductiva queda por debajo del 50 % de la activa en al menos el 98 % de las horas del mes, y no hay cobro por reactiva capacitiva.
@@ -98,7 +98,7 @@ El banco no lo fabricamos: lo que es nuestro es el medidor, el software y el ser
 - **El tope y el factor M (se dice desde la venta, por escrito):**
   - la garantía **no cubre sin límite** un cobro multiplicado por el factor M. Si el cobro de un mes pasa del tope, **el cliente paga la diferencia**;
   - **ejemplo** con un ahorro de $5 M: el tope por falla es 2 × $1,25 M = $2,5 M. Si una falla deja un cobro de $0,8 M, se devuelve completo. Si además se aplica M = 6, el cobro sube a $4,8 M: le devolvemos $2,5 M y el cliente paga $2,3 M;
-  - **por qué el tope es 2 cuotas:** es lo que junta la reserva de un cliente en 3 años (~$2,5 M). Así la garantía se paga con la reserva y no con la caja. La reserva es **de todos los clientes juntos**, y hasta el mes 10 las fallas del equipo las cubre el fabricante, así que se usa poco: solo cuando la falla es de nuestro servicio. Con 5 clientes grandes, al mes 11 hay hasta ~$5 M. Para esas primeras fallas guardamos un **fondo inicial de garantía de $2 M** de la caja del piloto;
+  - **por qué el tope es 2 cuotas:** es lo que junta la reserva de un cliente en 3 años (~$2,5 M). Así la garantía se paga con la reserva y no con la caja. La reserva es **de todos los clientes juntos**, y mientras se paga la instalación las fallas del equipo las cubre el fabricante, así que se usa poco: solo cuando la falla es de nuestro servicio. Con 5 clientes grandes, al mes 11 hay hasta ~$5 M. Para esas primeras fallas guardamos un **fondo inicial de garantía de $2 M** de la caja del piloto;
   - **si falla un lote completo de condensadores** y golpea a varios clientes a la vez, es un defecto de fábrica: lo cubre la garantía del fabricante, no nuestra reserva. Además, no instalamos el mismo lote en todos los clientes;
   - **para que el factor M se aplique en un mes, el exceso tiene que pasar de 10 días** ([CREG 015 de 2018](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0015_2018.htm), CREG 199 de 2019). Nuestra alerta salta antes del día 3 y vamos a la planta en 24 a 48 horas, así que tendríamos que fallar más de una semana seguida;
   - **riesgo que trae el cliente:** los meses con exceso se cuentan acumulados desde enero de 2021, así que una planta que lleva años sin corregir puede llegar con M alto. En el diagnóstico revisamos sus facturas y le decimos cuántos meses lleva acumulados y qué M tendría en un mes con falla.
@@ -158,16 +158,17 @@ Paga la empresa, con parte del ahorro que le generamos. Un solo plan (porcentaje
 | Etapa | Cuánto paga | Ejemplo: empresa que ahorra $5 M al mes |
 | --- | --- | --- |
 | Consulta y cálculo del ahorro | Nada | $0 |
-| Visita del ingeniero | $1,5 M solo si no firma | $0 (se descuenta) |
+| Visita del ingeniero | $1,5 M solo si no firma | $0 aparte: si firma, se paga con el 80 % |
 | Mes 1–2 (firma e instalación) | Nada | $0 |
-| Mes 3 hasta pagar el banco (~mes 10) | 80 % del ahorro (72 al aliado, 8 a nosotros) | Paga $4 M y se queda con $1 M |
+| Mes 3 hasta pagar la instalación (~mes 11) | 80 % del ahorro (72 al aliado, 8 a nosotros) | Paga $4 M y se queda con $1 M |
 | Hasta el mes 36 | 25 % del ahorro | Paga $1,25 M y se queda con $3,75 M |
 | Impuesto de renta (una vez) | Deducción de hasta el 50 % del banco | Hasta ~$4,4 M menos de impuesto (banco de $25 M, tarifa del 35 %) |
 | Renovación anual (opcional) | 10 % del ahorro, mínimo $400.000 al mes | Paga $500.000 y se queda con $4,5 M |
 
 - **Cliente mínimo:** ahorro de **$5 M al mes** o más; preferimos los de $8 M o más. Con clientes más pequeños el negocio no cubre sus costos ([evaluacion-plan.md](../investigacion/evaluacion-plan.md)).
 - **Por qué paga:** no invierte, desde el primer mes paga menos que antes, y le garantizamos que el cobro no vuelve ni se multiplica.
-- **Frente a comprar el banco solo:** en 36 meses el cliente de $5 M se queda con unos $106 M en vez de $145 M. La diferencia es el precio de no invertir, no encargarse del tema y tener la garantía. Cálculo propio en [plan_consenso.py](../investigacion/plan_consenso.py).
+- **Frente a comprar el banco solo:** en 36 meses el cliente de $5 M se queda con unos $104 M en vez de $144 M. La diferencia es el precio de no invertir, no encargarse del tema, tener el medidor y la garantía. Cálculo propio en [costeo_caja.py](../investigacion/costeo_caja.py).
+- **Lo que nos deja a nosotros:** un cliente de $5 M deja ~$25 M en 3 años (margen del 68 %); uno de $8,25 M, ~$52 M (79 %). Detalle en [costeo.md](costeo.md#margen-utilidad-y-caja).
 - **Tasa del aliado:** 1,3–1,4 % mensual con certificado UPME. El interés bancario corriente es 18,89 % EA, unos 1,45 % mensuales ([Superfinanciera, noviembre de 2026](https://www.superfinanciera.gov.co/publicaciones/10116308/superfinanciera-certifica-el-interes-bancario-corriente/)). Marca: abierta.
 - **Incentivos:** los compensadores de reactiva están en la lista UPME ([Resolución UPME 563 de 2026](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_upme_0563_2026.htm)). Como el cliente compra el banco a plazos, es él quien puede deducir hasta el 50 % de la inversión en renta ([Ley 1715, art. 11](http://www.secretariasenado.gov.co/senado/basedoc/ley_1715_2014.html)). Marca: abierta. Que aplique a una compra financiada está por confirmar con un contador.
 
@@ -183,7 +184,7 @@ Lo que todavía no sabemos:
 - **Pendiente con el aliado:** confirmar con un proveedor real (Tablesa, Nova Grid u otro) nueve cosas:
   1. si financia el banco a ~1,3 % mensual;
   2. si acepta la cuenta de recaudo donde él cobra primero;
-  3. si paga una comisión del 10 % al instalar el banco o el 5 % al final, que fue lo que ofreció en la simulación. La comisión al instalar es lo que permite arrancar el piloto sin pedir inversión.
+  3. si paga una comisión del 10 % al instalar el banco o el 5 % al final, que fue lo que ofreció en la simulación. La comisión al instalar baja la caja del piloto de ~$14 M a ~$7 M. **Y si financia también el medidor y el ingeniero** dentro de la deuda: sin eso, la caja del piloto sube a ~$33 M.
   4. de dónde saca la plata para cada banco: capital propio o un crédito de eficiencia energética. También si acepta vender a plazos con reserva de dominio (el cliente es dueño y el aliado pierde el beneficio de la Ley 1715), y a qué tasa;
   5. qué pasa si en el mes 36 el banco no se ha pagado: se alarga el plazo, el cliente paga el saldo o el aliado asume la pérdida;
   6. que el banco venga con un regulador con comunicación Modbus o RS-485, para que nuestro sistema lo lea, y cuánto cuesta;
@@ -211,7 +212,7 @@ Lo que todavía no sabemos:
   - que la multa por retiro (70 % de las cuotas del 25 % que faltan) sea válida en un contrato entre empresas y no se pueda rebajar como cláusula penal excesiva.
 - Ya no vendemos la reactiva capacitiva como argumento principal: la [CREG 101 035 de 2024](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-35_2024.htm) dejó exentos a la mayoría de los usuarios que la pagaban.
 
-**Financiación:** el piloto (~$20–22 M) se pedirá a terceros, pero solo después de validar con plata de los fundadores (~$1–2 M): facturas de 5 plantas, respuesta del aliado y cartas de intención de los gerentes financieros. Detalle en [costeo.md](costeo.md#cómo-se-financia-primero-validar-después-pedir).
+**Financiación:** el piloto (~$14 M, con el 80 % pagando banco, medidor e ingeniero) se pedirá a terceros, pero solo después de validar con plata de los fundadores (~$1–2 M): facturas de 5 plantas, respuesta del aliado y cartas de intención de los gerentes financieros. Detalle en [costeo.md](costeo.md#cómo-se-financia-primero-validar-después-pedir).
 
 ## 9. ¿Qué hizo la IA y qué traían de antes?
 

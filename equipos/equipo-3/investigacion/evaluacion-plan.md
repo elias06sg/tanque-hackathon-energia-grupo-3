@@ -1,5 +1,7 @@
 # Evaluación del plan 80 % → 25 % → 10 % como empresa
 
+> **Nota (3 de diciembre de 2026):** este documento es un registro de la investigación y usa cifras de una versión anterior del plan. **El plan vigente es uno solo:** el 80 % del ahorro paga el banco, el medidor y el ingeniero (72 puntos al aliado y 8 a nosotros, hasta ~el mes 11); después, 25 % del ahorro hasta el mes 36, y renovación opcional al 10 % (mínimo $400.000). El cliente es dueño del banco desde el día 1. Los números vigentes están en [costeo.md](../empresa/costeo.md) y el plan en [idea.md](../empresa/idea.md).
+
 3 de diciembre de 2026. Evalúa el [plan de consenso](plan-consenso.md) mirando la empresa completa a 5 años, no solo cada cliente: cuánta caja hace falta, cuándo deja de perder plata y qué tan frágil es. Los cálculos salen de [evaluacion_plan.py](evaluacion_plan.py). **Los números son supuestos y cálculo propio**; las fuentes de cada costo están en [plan-consenso.md](plan-consenso.md).
 
 ## Supuestos

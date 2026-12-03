@@ -1,5 +1,7 @@
 # Plan de consenso: energía reactiva (B2B)
 
+> **Nota (3 de diciembre de 2026):** este documento es un registro de la investigación y usa cifras de una versión anterior del plan. **El plan vigente es uno solo:** el 80 % del ahorro paga el banco, el medidor y el ingeniero (72 puntos al aliado y 8 a nosotros, hasta ~el mes 11); después, 25 % del ahorro hasta el mes 36, y renovación opcional al 10 % (mínimo $400.000). El cliente es dueño del banco desde el día 1. Los números vigentes están en [costeo.md](../empresa/costeo.md) y el plan en [idea.md](../empresa/idea.md).
+
 3 de diciembre de 2026. Resultado de un consejo de 4 roles simulados con IA (Claude): gerente financiero del cliente, socio de finanzas del negocio, aliado que provee y financia los bancos, e ingeniero electricista que hace de jurado. Cada rol investigó fuentes en una primera ronda y negoció en una segunda. Los números salen de [plan_consenso.py](plan_consenso.py) (`python plan_consenso.py`).
 
 **Los roles son simulaciones, no entrevistas.** Sirven para preparar las entrevistas reales, no las reemplazan.
