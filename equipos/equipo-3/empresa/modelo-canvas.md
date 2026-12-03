@@ -1,76 +1,58 @@
 # Modelo canvas: energía reactiva (B2B)
 
+Cada bloque trae un texto corto para pegar en la herramienta del canvas y, debajo, las notas y fuentes. Detalle en [idea.md](idea.md) y [costeo.md](costeo.md).
+
 ## 1. Clientes
 
-Empresas grandes, preferiblemente usuarios no regulados: más de 0,1 MW de potencia o más de 55 MWh al mes (CREG 131 de 1998), que negocian su energía en contrato con el comercializador.
+> Jefe de mantenimiento y gerente financiero de plantas industriales de Cali y Yumbo (alimentos, plásticos, papel, metalmecánica) que compran la energía como usuarios no regulados y ven en la factura de EMCALI o Celsia un cobro por energía reactiva de $5 M al mes o más. Hoy lo pagan sin tiempo para resolverlo, o tienen un banco viejo que nadie revisa. Quien usa la solución (mantenimiento) no es quien paga (finanzas): hay que convencer a los dos.
 
-- Industria con alto consumo de motores, compresores, hornos, refrigeración y bombeo.
-- Buscan reducir cada costo para mantener sus márgenes, así que entienden el ahorro en pesos.
-- Aunque negocian el precio de la energía, el cobro por reactiva no se negocia: lo traslada el operador de red según la CREG 015 de 2018.
-- Cuántos usuarios no regulados pagan reactiva y cuánto: no lo encontré. Primer cliente: por conseguir.
+- En el Valle hay 1.010 usuarios no regulados, que consumen en promedio ~225 MWh al mes ([XM, 2022](../investigacion/energia-reactiva-viabilidad-mercado.md)).
+- Qué hicieron la última vez que tuvieron el cobro: **supuesto**, por confirmar en entrevistas.
+- Primer cliente: por conseguir.
 
 ## 2. Propuesta de valor
 
-Deje de pagar energía reactiva: el ahorro paga la solución.
+> Deja de pagar el cobro de energía reactiva desde el tercer mes sin poner un peso: el banco se paga con lo que ahorras, es tuyo desde el día 1 y puedes descontar hasta la mitad de su costo en renta. Si el cobro vuelve, ese mes no nos pagas y te devolvemos lo cobrado, hasta un tope de 2 cuotas por falla.
 
-- Diagnóstico con sus 12 últimas facturas: cuánto paga hoy y cuánto ahorraría.
-- Banco de capacitores automático que se ajusta al consumo real de la planta.
-- Garantía de que el cobro no vuelve, con monitoreo del factor de potencia.
-- En el Plan B no tiene que invertir.
-- En el Plan A puede deducir en renta hasta el 50 % de la inversión si la UPME certifica el proyecto (Ley 1715).
+- **Cómo lo resuelve hoy y qué le molesta:**
+  - paga el cobro cada mes;
+  - o compra de contado un banco de ~$25 M, que nadie vigila;
+  - cuando falla un condensador se entera en la factura, y si el exceso se repite el cobro se multiplica hasta 12 veces (factor M, [CREG 015 de 2018](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0015_2018.htm) y CREG 199 de 2019).
+- **Cómo sabemos que le duele:** por datos públicos. En 2019 la ANDI calculó $6.300 M al mes de impacto en ~57 plantas. **No lo hemos visto en una empresa real todavía.**
 
 ## 3. Canales
 
-- Venta directa a gerentes de energía, jefes de mantenimiento y gerentes financieros.
-- Diagnóstico en línea: el cliente sube sus facturas de los últimos 12 meses.
-- Visita técnica en planta con analizador de red.
-- Gremios industriales y cámaras de comercio.
-- Referidos de comercializadores de energía y consultores de eficiencia energética.
+> Visitamos plantas de las zonas industriales de Yumbo y Acopi y pedimos sus últimas 12 facturas. En 48 horas le enviamos por correo o WhatsApp cuánto paga y cuánto ahorraría. Luego va el ingeniero, firmamos y el aliado instala. Segundo canal: el aliado nos refiere clientes. El cliente paga cada mes por transferencia a una cuenta de recaudo cuando llega la factura.
+
+- **Ningún canal está probado todavía.**
+- Después vendrían los referidos de comercializadores de energía y contadores.
 
 ## 4. Relación con clientes
 
-- Asesor técnico asignado a cada cuenta.
-- Informe mensual de ahorro para el área financiera.
-- Alertas en tiempo real si el factor de potencia se sale de rango.
-- Mantenimiento preventivo anual y atención prioritaria si falla un equipo.
+> Contrato de 36 meses con pago mensual. Cada mes el gerente financiero recibe un informe: cuánto ahorró, cuánto falta del banco y cuánto pagó. Si la reactiva sube, avisamos antes de 3 días, respondemos en 4 horas y vamos a la planta en 24–48 horas. Si el cobro vuelve, la garantía le devuelve la plata hasta el tope (2 cuotas por falla y 4 al año); si un factor M lo supera, el cliente paga la diferencia, y se lo decimos desde la venta. Al terminar, puede renovar por el 10 % del ahorro. Lo recomienda porque ve el ahorro en su factura; le pedimos referidos en su parque industrial.
 
 ## 5. Fuentes de ingreso
 
-- **Plan A:** el cliente compra el banco (instalación e ingeniero en 4 a 6 cuotas) y paga el 20 %, 15 % o 12 % del ahorro, según su nivel, durante 24 meses.
-- **Plan B:** $0 de entrada; 65 % del ahorro hasta cubrir la inversión y luego 25 % hasta el mes 36.
-- El porcentaje cubre software, monitoreo y soporte.
-- Al terminar el contrato: tarifa fija mensual de soporte, alrededor del 5 % del ahorro promedio.
-- Porcentajes por validar con clientes reales.
+> Paga la empresa, por transferencia mensual a una cuenta de recaudo, después de cada factura. Hoy paga unos $5 M al mes de reactiva. Del mes 3 hasta pagar el banco (~mes 10) paga el 80 % del ahorro: 72 puntos al aliado y 8 a nosotros. Hasta el mes 36 paga el 25 % ($1,25 M al mes si ahorra $5 M). Renovación opcional: 10 % del ahorro, mínimo $400.000 al mes. La visita del ingeniero cuesta $1,5 M si no firma. El aliado nos paga una comisión del 5–10 % de cada banco.
+
+- **No le hemos preguntado a ninguna empresa si pagaría estos porcentajes.** Salen de un consejo simulado con IA y de contratos de ahorro compartido ([Hawaii State Energy Office](https://energy.hawaii.gov/wp-content/uploads/2012/06/Pros-and-Cons-of-guaranteed-vs.-shared-energy-savings-2013.pdf)).
 
 ## 6. Recursos clave
 
-- Ingenieros y técnicos electricistas certificados.
-- Analizador de red para el diagnóstico.
-- Plataforma que lee facturas y muestra el monitoreo.
-- Acuerdo con el aliado que provee los bancos.
+> Nuestro software: calcula la reactiva hora a hora con la regla de la CREG, cuenta los días hacia el factor M y lo compara con la factura. Es difícil de copiar porque junta la regulación con los datos de cada planta. Medidor conectado en cada cliente (~$2,5 M). Nos falta: un ingeniero electricista con matrícula del COPNIA y analizador de red (~$1,5 M por cliente), el acuerdo con un aliado que financie los bancos y ~$20–22 M de caja para el piloto.
 
 ## 7. Actividades clave
 
-- Leer las 12 facturas y calcular cuánto paga en reactiva.
-- Medir en sitio y dimensionar el banco (y filtros si hay armónicos).
-- Instalar cumpliendo el RETIE.
-- Monitorear y hacer mantenimiento.
-- Medir y reportar el ahorro cada mes.
+> Cada semana: visitar 5 plantas y pedir sus facturas (al inicio, vender es lo más importante); calcular el ahorro de cada una en 48 horas; revisar a diario las alertas del panel. Cada mes: comparar la factura de cada cliente con nuestras mediciones y enviar el informe. Por cliente nuevo: medir, diseñar el banco para el aliado y revisar la instalación. Automatizamos la lectura de facturas y las alertas.
 
 ## 8. Socios clave
 
-- Aliado que provee los bancos de capacitores y es dueño de los equipos en el Plan B.
-- Financiador para los equipos del Plan B, si el aliado lo necesita.
-- Electricistas aliados certificados para instalar y mantener en otras ciudades.
-- Comercializadores, contadores y consultores que ven la factura y refieren clientes.
+> Un aliado que fabrica e instala bancos de condensadores con RETIE (Tablesa, Nova Grid u otro), los vende a plazos y los financia. Si falla o sube el precio, tenemos cotizado un segundo proveedor: el diseño es nuestro, no suyo. Un ingeniero electricista externo, pagado por proyecto. Un contador y un abogado para el contrato y la deducción de la Ley 1715. Referidos: comercializadores de energía y contadores, que ya ven la factura del cliente.
+
+- **Pendiente:** con el aliado no hay ningún acuerdo todavía ([idea.md](idea.md), sección 8).
 
 ## 9. Estructura de costos
 
-- Equipos: condensadores, controlador y gabinete (por cotizar con el aliado).
-- Instalación: mano de obra técnica (por cotizar).
-- Visita del ingeniero (por cotizar).
-- Monitoreo: medidor conectado y plataforma.
-- Mantenimiento anual por cliente (por cotizar).
-- Conseguir cada cliente: horas de visita y diagnóstico.
-- Costo financiero de los equipos del Plan B.
-- Riesgo de impago: retirar y reubicar equipos.
+> Fijos del piloto: $1,5 M al mes (contador $500.000, nube $200.000, transporte $300.000, celulares $150.000, póliza $150.000, cámara de comercio y banco $100.000, imprevistos $100.000). Variables por cliente: ingeniero ~$1,5 M y medidor ~$2,5 M al firmar, y unos $350.000 al mes para atenderlo. Nuestro tiempo: los fundadores venden sin sueldo en el piloto. El banco no es costo nuestro: lo financia el aliado. Con 2 clientes de $5 M pagando el 25 % se cubren los fijos del piloto. Para contratar un ingeniero fijo ($6,2 M al mes) hacen falta 8 clientes de $5 M o 4 grandes.
+
+- Los sueldos tienen fuente. Los otros gastos son **supuestos por cotizar** ([costeo.md](costeo.md#costos-fijos-mensuales)).
