@@ -4,10 +4,10 @@ import Icono from '../components/Icono.jsx';
 import Revelar from '../components/Revelar.jsx';
 
 const BENEFICIOS = [
-  { icono: 'moneda', titulo: 'Sin inversión inicial', texto: 'El equipo se paga con el 80 % del ahorro. Usted se queda con el resto desde el primer mes.' },
-  { icono: 'llave', titulo: 'Dueño desde el día 1', texto: 'El banco es suyo. Puede deducir hasta el 50 % de su costo en el impuesto de renta.' },
-  { icono: 'pulso', titulo: 'Monitoreo en vivo', texto: 'Vemos su factor de potencia hora a hora y contamos los días que faltan para el factor M.' },
-  { icono: 'escudo', titulo: 'Garantía con dinero', texto: 'Si el cobro vuelve por una falla nuestra, lo pagamos nosotros.' },
+  { icono: 'moneda', titulo: 'Sin inversión inicial', texto: 'El 80 % del ahorro paga el banco, el medidor y el ingeniero. Usted se queda con el 20 % desde el primer mes de ahorro.' },
+  { icono: 'llave', titulo: 'Dueño desde el día 1', texto: 'El banco es suyo. Puede deducir hasta el 50 % de su costo en renta (Ley 1715).' },
+  { icono: 'pulso', titulo: 'Monitoreo en vivo', texto: 'Medimos hora a hora con la regla de la CREG y le avisamos antes del día 3 con exceso, lejos del factor M.' },
+  { icono: 'escudo', titulo: 'Garantía con dinero', texto: 'Si vuelve el cobro, ese mes no nos paga y le devolvemos lo que le cobró el operador, hasta el tope pactado.' },
 ];
 
 export default function Beneficios() {

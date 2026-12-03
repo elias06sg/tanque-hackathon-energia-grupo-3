@@ -11,7 +11,11 @@ const PREGUNTAS = [
   },
   {
     p: '¿Tengo que invertir para instalar el banco?',
-    r: 'No hay inversión inicial. El banco se paga con el mismo ahorro: el 80 % del ahorro va al pago del equipo hasta saldarlo y su empresa se queda con el resto desde el primer mes de ahorro.',
+    r: 'No. Nuestro aliado pone la plata del banco, el medidor y el ingeniero. Usted lo paga con el 80 % del ahorro hasta que la deuda llegue a cero (unos 6 pagos, del mes 3 al 8) y se queda con el 20 % desde el primer mes de ahorro. Después paga el 25 % hasta el mes 36.',
+  },
+  {
+    p: '¿Cuánto cuesta la visita del ingeniero?',
+    r: 'El diagnóstico es gratis. La visita, donde el ingeniero mide en su planta (incluidos los armónicos) y dimensiona el banco, cuesta $1,5 M. Si firma, va dentro de lo que paga con el ahorro; solo la paga si decide no seguir.',
   },
   {
     p: '¿Qué necesito para el diagnóstico?',
@@ -19,11 +23,15 @@ const PREGUNTAS = [
   },
   {
     p: '¿De quién es el banco de condensadores?',
-    r: 'Suyo desde el día 1. Por eso puede deducir hasta el 50 % de su costo en el impuesto de renta gracias a la Ley 1715.',
+    r: 'Suyo desde el día 1. Por eso recibe los beneficios de la Ley 1715: deducción de hasta el 50 % de su costo en renta, exclusión de IVA y depreciación acelerada. Con un banco de $15 M son hasta unos $2,6 M menos de impuesto.',
   },
   {
     p: '¿Qué pasa si el cobro vuelve?',
-    r: 'Monitoreamos su factor de potencia hora a hora y le avisamos antes de que vuelva. Si el cobro reaparece por una falla nuestra, lo pagamos nosotros.',
+    r: 'Le avisamos antes del día 3 con exceso, respondemos en 4 horas hábiles y vamos a su planta en 24 a 48 horas. Si aun así vuelve el cobro, ese mes no nos paga y le devolvemos lo que le cobró el operador, hasta 2 cuotas por falla. Mientras se paga el banco, las fallas del equipo las cubre la garantía del fabricante.',
+  },
+  {
+    p: '¿Qué pasa después del mes 36?',
+    r: 'Sigue con la renovación del 10 %: paga el 10 % del ahorro, con un mínimo de $400.000 al mes, y conserva el monitoreo, el soporte y la garantía. Si no renueva, se queda con su banco, el medidor y sus datos, pero pierde la vigilancia y la devolución del cobro.',
   },
 ];
 

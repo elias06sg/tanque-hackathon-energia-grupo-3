@@ -35,7 +35,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="hero__bajada">La eliminamos y se paga con el mismo ahorro, sin inversión inicial.</p>
+          <p className="hero__bajada">La eliminamos sin que ponga un peso: el banco es suyo desde el día 1 y se paga con el mismo ahorro.</p>
           <div className="hero__acciones">
             <Boton to="/diagnostico">Diagnóstico gratis</Boton>
           </div>

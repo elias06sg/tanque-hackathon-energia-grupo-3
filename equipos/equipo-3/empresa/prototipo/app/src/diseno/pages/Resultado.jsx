@@ -17,7 +17,8 @@ export default function Resultado() {
   const { empresa, resultado } = useDiagnostico();
   if (!resultado) return <Navigate to="/diagnostico" replace />;
 
-  const { veredicto, frase, perdidaAnual, ahorroMensual, meses } = resultado;
+  const { veredicto, frase, perdidaAnual, ahorroMensual, meses, deuda, viabilidad } = resultado;
+  const mesPagado = viabilidad?.ok ? viabilidad.valor.mesBancoPagado : null;
 
   return (
     <>
@@ -37,7 +38,8 @@ export default function Resultado() {
               <div className="resultado__accion">
                 <Boton to="/registro">Quiero la visita del ingeniero</Boton>
                 <p className="texto-suave">
-                  El ingeniero mide en su planta y le presenta la propuesta: banco, costo y plan de 36 meses.
+                  El ingeniero mide en su planta y le presenta la propuesta: banco, costo y plan de 36 meses. La
+                  visita cuesta $1,5 M y, si firma, entra en el plan.
                 </p>
               </div>
             )}
@@ -98,6 +100,13 @@ export default function Resultado() {
               </div>
               <p className="texto-suave">
                 Cifras aproximadas con el ahorro de su diagnóstico. El ingeniero las confirma en la visita.
+                {deuda > 0 && mesPagado && (
+                  <>
+                    {' '}
+                    La instalación (banco, medidor e ingeniero, unos {pesos(deuda)}) quedaría pagada hacia el mes{' '}
+                    {mesPagado}, aun calculando con menos ahorro del estimado.
+                  </>
+                )}
               </p>
             </div>
             <Planes ahorroMensual={ahorroMensual} />

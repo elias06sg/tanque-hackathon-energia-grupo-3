@@ -15,8 +15,9 @@ export default function SeccionPlan() {
             </h2>
           </div>
           <p className="texto-suave">
-            Sin inversión inicial. Una parte del ahorro paga el equipo y, desde el primer mes de
-            ahorro, su empresa ya se queda con dinero que antes perdía.
+            Sin inversión inicial. El 80 % del ahorro paga la instalación hasta saldarla; luego paga el
+            25 % hasta el mes 36 y después renueva con el 10 %. Desde el primer mes de ahorro su empresa
+            se queda con dinero que antes perdía.
           </p>
         </Revelar>
         <Planes />

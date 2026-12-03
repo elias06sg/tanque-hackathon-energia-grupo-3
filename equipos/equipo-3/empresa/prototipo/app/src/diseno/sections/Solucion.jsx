@@ -47,7 +47,7 @@ const FILAS = [
       { icono: 'escudo', texto: 'Banco certificado RETIE' },
       { icono: 'medidor', texto: 'Medidor inteligente con 4G' },
     ],
-    cierre: 'Nuestro aliado financia el equipo y usted es dueño desde el día 1: puede deducir hasta el 50 % en renta (Ley 1715).',
+    cierre: 'Nuestro aliado financia el banco, el medidor y el ingeniero. Usted es dueño desde el día 1 y puede deducir hasta el 50 % en renta (Ley 1715).',
     visual: (
       <div className="visual">
         <img src={banner} alt="Ingeniero explicando un banco de condensadores en una planta" className="visual__foto" />
@@ -60,10 +60,10 @@ const FILAS = [
     bajada: 'Vigilamos su factor de potencia en vivo y le avisamos antes de que vuelva el cobro.',
     capacidades: [
       { icono: 'pulso', texto: 'Factor de potencia en vivo' },
-      { icono: 'alerta', texto: 'Alertas antes del cobro' },
-      { icono: 'informe', texto: 'Informe mensual de ahorro' },
+      { icono: 'alerta', texto: 'Alerta antes del día 3 con exceso' },
+      { icono: 'informe', texto: 'Conciliación con su factura cada mes' },
     ],
-    cierre: 'Detectamos un condensador que se daña antes de que aparezca en su factura. Si el cobro vuelve por nuestra culpa, lo pagamos.',
+    cierre: 'Detectamos un condensador que se daña antes de que llegue a su factura. Respondemos en 4 horas hábiles y vamos a su planta en 24 a 48 horas.',
     visual: <VisualMonitoreo />,
   },
   {
@@ -71,11 +71,11 @@ const FILAS = [
     titulo: 'Garantía',
     bajada: 'Mantenimiento, soporte y un compromiso con dinero: el cobro no vuelve.',
     capacidades: [
-      { icono: 'escudo', texto: 'Si el cobro vuelve por nuestra falla, lo pagamos' },
-      { icono: 'llave', texto: 'Mantenimiento preventivo incluido' },
+      { icono: 'escudo', texto: 'Si vuelve el cobro, no nos paga ese mes y le devolvemos lo cobrado' },
+      { icono: 'llave', texto: 'Termografía y medición de capacitancia cada año' },
       { icono: 'moneda', texto: 'Se paga con una parte del ahorro' },
     ],
-    cierre: 'Después del mes 36 puede renovar el servicio cada año, con un mínimo de $400.000 al mes.',
+    cierre: 'Después del mes 36 sigue con la renovación del 10 % del ahorro (mínimo $400.000 al mes), con el mismo monitoreo y la misma garantía.',
     visual: (
       <div className="visual visual--oscuro">
         <img src={banner} alt="" className="visual__foto visual__foto--tenue" style={{ objectPosition: '6% center' }} />

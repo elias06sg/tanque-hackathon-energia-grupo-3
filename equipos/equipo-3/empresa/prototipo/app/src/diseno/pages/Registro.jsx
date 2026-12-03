@@ -78,7 +78,8 @@ export default function Registro() {
             Cree su <span className="resalte">cuenta</span>
           </h1>
           <p className="texto-suave">
-            Con su cuenta agenda la visita y, cuando el banco esté instalado, ve su planta en vivo.
+            Con su cuenta agenda la visita y, cuando el banco esté instalado, ve su planta en vivo. La visita
+            cuesta $1,5 M; si firma, se paga con el ahorro.
           </p>
           <div className="campos">
             <label>
