@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas energía reactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sober work document, like an audit sheet a board reads in one pass.
+   IDEA: the printed nine-block business model canvas, filled in by hand for one client.
+   PICTURE: the canvas grid itself, large, at the top; the value proposition carries the one yellow slab.
+   COLOUR and TYPE: white, ink #101418, slate, one warm yellow #ffd84a; Manrope 800 titles, Manrope body.
+   LAYOUT: modest title, full canvas, then the open questions and sources in calm text. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef0f2);--soft:light-dark(#5b6672,#a3adb8);
+--line:light-dark(#d5dade,#2c343c);--cell:light-dark(#ffffff,#151b21);--slab:#ffd84a;--slabInk:#101418;--tag:light-dark(#eef1f3,#1e262e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:800;margin:0;text-wrap:balance;max-width:20ch}
+.lede{margin:0;color:var(--soft);max-width:52ch}
+.canvas{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:auto auto auto;border-top:3px solid var(--ink);border-left:1px solid var(--line)}
+.blk{background:var(--cell);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 18px 20px}
+.blk h2{font-size:17px;font-weight:800;margin:0 0 2px;line-height:1.25}
+.blk .q{font-size:13px;color:var(--soft);margin:0 0 12px}
+.blk ul{margin:0;padding-left:18px}.blk li{margin:0 0 8px}
+.blk li b{font-weight:700}
+.pend{display:inline-block;font-size:13px;background:var(--tag);color:var(--soft);padding:1px 8px;border-radius:4px;white-space:nowrap}
+.socios{grid-column:1/3;grid-row:1/3}.act{grid-column:3/5;grid-row:1}.rec{grid-column:3/5;grid-row:2}
+.prop{grid-column:5/7;grid-row:1/3}.rel{grid-column:7/9;grid-row:1}.can{grid-column:7/9;grid-row:2}
+.seg{grid-column:9/11;grid-row:1/3}.cost{grid-column:1/6;grid-row:3}.ing{grid-column:6/11;grid-row:3}
+.prop .slab{background:var(--slab);color:var(--slabInk);padding:14px 14px 16px;margin:0 0 14px;font-size:20px;line-height:1.2;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.opt{border:1px solid var(--line);padding:12px 14px}
+.opt h3{font-size:15px;margin:0 0 6px;font-weight:800}
+.opt ul{padding-left:16px}.opt li{font-size:15px;margin-bottom:5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none;font-size:15px}
+.flow li{border:1px solid var(--line);padding:8px 12px;background:var(--cell)}
+.flow li+li::before{content:"→";margin-right:8px;color:var(--soft)}
+h2.sec{font-size:24px;font-weight:800;margin:0 0 14px;line-height:1.15}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.cols ul{padding-left:18px;margin:0}.cols li{margin-bottom:10px;max-width:70ch}
+.src{font-size:14px;color:var(--soft)}.src a{color:inherit}
+a{color:var(--ink)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:980px){
+.canvas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.canvas .blk{grid-column:auto;grid-row:auto}
+.prop,.cost,.ing{grid-column:1/-1!important}
+.prop{order:-2}.seg{order:-1}
+}
+@media(max-width:600px){
+.canvas{grid-template-columns:minmax(0,1fr)}
+.canvas .blk{grid-column:1/-1!important}
+.opts,.cols{grid-template-columns:minmax(0,1fr)}
+.prop .slab{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:20px">
+<div class="wrap">
+<h1>Modelo canvas: corrección de energía reactiva</h1>
+<p class="lede">Producto B2B del equipo 3. Las empresas grandes dejan de pagar el cobro por energía reactiva, y el ahorro paga la solución.</p>
+</div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="wrap">
+<section class="canvas" aria-label="Modelo canvas">
+
+<div class="blk socios">
+<h2>Socios clave</h2><p class="q">¿Quién nos ayuda?</p>
+<ul>
+<li><b>Aliado que provee los bancos</b> de capacitores y es dueño de los equipos en el Plan B</li>
+<li><b>Financiador</b> para los equipos del Plan B, si el aliado lo necesita</li>
+<li><b>Electricistas aliados</b> certificados para instalar y mantener en otras ciudades</li>
+<li><b>Comercializadores, contadores y consultores</b> que ven la factura y refieren clientes</li>
+</ul>
+</div>
+
+<div class="blk act">
+<h2>Actividades clave</h2><p class="q">¿Qué hacemos?</p>
+<ul>
+<li>Leer las 12 últimas facturas y calcular cuánto paga en reactiva</li>
+<li>Medir en sitio con analizador de red y dimensionar el banco (y filtros si hay armónicos)</li>
+<li>Instalar cumpliendo el RETIE</li>
+<li>Monitorear y hacer mantenimiento</li>
+<li>Medir y reportar el ahorro cada mes</li>
+</ul>
+</div>
+
+<div class="blk rec">
+<h2>Recursos clave</h2><p class="q">¿Qué necesitamos?</p>
+<ul>
+<li>Ingenieros y técnicos electricistas certificados</li>
+<li>Analizador de red para el diagnóstico</li>
+<li>Plataforma que lee facturas y muestra el monitoreo</li>
+<li>Acuerdo con el aliado que provee los bancos</li>
+</ul>
+</div>
+
+<div class="blk prop">
+<h2>Propuesta de valor</h2><p class="q">¿Qué problema resolvemos?</p>
+<p class="slab">Deje de pagar energía reactiva: el ahorro paga la solución.</p>
+<ul>
+<li><b>Diagnóstico</b> con sus 12 últimas facturas: cuánto paga hoy y cuánto ahorraría</li>
+<li><b>Banco automático</b> que se ajusta al consumo real de la planta</li>
+<li><b>Garantía de que el cobro no vuelve,</b> con monitoreo del factor de potencia</li>
+<li>En el Plan B no tiene que invertir</li>
+<li>En el Plan A puede deducir en renta hasta el 50 % de la inversión si la UPME certifica el proyecto (Ley 1715)</li>
+</ul>
+</div>
+
+<div class="blk rel">
+<h2>Relación con clientes</h2><p class="q">¿Cómo la mantenemos?</p>
+<ul>
+<li>Asesor técnico asignado a cada cuenta</li>
+<li>Informe mensual de ahorro para el área financiera</li>
+<li>Alertas en tiempo real si el factor de potencia se sale de rango</li>
+<li>Mantenimiento preventivo anual y atención prioritaria</li>
+</ul>
+</div>
+
+<div class="blk can">
+<h2>Canales</h2><p class="q">¿Cómo llegamos?</p>
+<ul>
+<li>Venta directa a gerentes de energía, mantenimiento y finanzas</li>
+<li>Diagnóstico en línea: el cliente sube sus 12 últimas facturas</li>
+<li>Visita técnica en planta con analizador de red</li>
+<li>Gremios industriales y cámaras de comercio</li>
+<li>Referidos de comercializadores y consultores de eficiencia</li>
+</ul>
+</div>
+
+<div class="blk seg">
+<h2>Segmentos de clientes</h2><p class="q">¿Para quién?</p>
+<ul>
+<li><b>Empresas grandes, preferiblemente usuarios no regulados</b> (más de 0,1 MW o 55 MWh al mes, CREG 131 de 1998)</li>
+<li>Industria con motores, compresores, hornos, refrigeración o bombeo</li>
+<li>Buscan reducir cada costo para mantener sus márgenes</li>
+<li>Negocian el precio de la energía, pero el cobro por reactiva no se negocia (CREG 015 de 2018)</li>
+<li>Cuántas pagan reactiva y cuánto <span class="pend">no lo encontré</span></li>
+<li>Primer cliente <span class="pend">por conseguir</span></li>
+</ul>
+</div>
+
+<div class="blk cost">
+<h2>Estructura de costos</h2><p class="q">¿Qué nos cuesta?</p>
+<ul>
+<li>Equipos: condensadores, controlador, gabinete <span class="pend">por cotizar con el aliado</span></li>
+<li>Instalación: mano de obra técnica <span class="pend">por cotizar</span></li>
+<li>Visita del ingeniero <span class="pend">por cotizar</span></li>
+<li>Monitoreo: medidor conectado y plataforma</li>
+<li>Mantenimiento anual por cliente <span class="pend">por cotizar</span></li>
+<li>Conseguir cada cliente: horas de visita y diagnóstico</li>
+<li>Costo financiero de los equipos del Plan B</li>
+<li>Riesgo de impago: retirar y reubicar equipos</li>
+</ul>
+</div>
+
+<div class="blk ing">
+<h2>Fuentes de ingreso</h2><p class="q">¿Quién paga, cuánto y por qué?</p>
+<div class="opts">
+<div class="opt">
+<h3>Plan A: el cliente compra</h3>
+<ul>
+<li>Banco, instalación e ingeniero en 4 a 6 cuotas</li>
+<li>Luego 20 %, 15 % o 12 % del ahorro según su nivel, durante 24 meses</li>
+</ul>
+</div>
+<div class="opt">
+<h3>Plan B: el banco es del aliado</h3>
+<ul>
+<li>$0 de entrada</li>
+<li>65 % del ahorro hasta cubrir la inversión</li>
+<li>Luego 25 % hasta el mes 36</li>
+</ul>
+</div>
+</div>
+<p class="q" style="margin:12px 0 0">El porcentaje cubre software, monitoreo y soporte. Al terminar el contrato: tarifa fija de soporte de alrededor del 5 % del ahorro. Porcentajes por validar con clientes reales.</p>
+</div>
+
+</section>
+
+<ol class="flow" aria-label="Recorrido del cliente">
+<li>Entrega sus 12 facturas</li><li>Ve cuánto paga en reactiva</li><li>Visita del ingeniero</li><li>Propuesta en pesos</li><li>Elige Plan A o Plan B</li><li>Instalación</li><li>Monitoreo y ahorro mensual</li>
+</ol>
+</div>
+</main>
+
+<section class="band" style="padding-top:0">
+<div class="wrap cols">
+<div>
+<h2 class="sec">Lo que falta para que el costeo cierre</h2>
+<ul>
+<li>Cotizar el banco, la instalación y la visita del ingeniero con el aliado</li>
+<li>Conseguir facturas reales con cobro de reactiva y calcular un caso completo</li>
+<li>Confirmar si la CREG 101 035 de 2024 dejó de cobrar la capacitiva dentro del límite</li>
+<li>Confirmar si el banco obtiene la certificación de la UPME para los incentivos</li>
+<li>Preguntar a 3–5 empresas si prefieren el Plan A o el B, y a qué porcentaje</li>
+</ul>
+</div>
+<div>
+<h2 class="sec">Preguntas que hará el jurado</h2>
+<ul>
+<li>¿En qué se diferencian de un instalador de condensadores? <i>Garantizamos el resultado y monitoreamos.</i></li>
+<li>¿Qué pasa si el cliente deja de pagar? <i>Cláusula de retiro del equipo.</i></li>
+<li>¿La energía reactiva es una pérdida en los cables? <i>No: la generan las cargas inductivas de la planta, y se cobra en la factura.</i></li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap src">
+<p style="margin:0 0 6px">Fuentes: Resolución CREG 015 de 2018, según conceptos de la Superservicios
+(<a href="https://gestornormativo.creg.gov.co/gestor/entorno/docs/concepto_superservicios_0000251_2020.htm">concepto 251 de 2020</a>,
+<a href="https://gestornormativo.creg.gov.co/gestor/entorno/docs/concepto_superservicios_0000552_2021.htm">concepto 552 de 2021</a>);
+ajustes al factor M en las resoluciones CREG
+<a href="https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0199_2019.htm">199 de 2019</a> y
+<a href="https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0195_2020.htm">195 de 2020</a>.</p>
+<p style="margin:0">Los valores marcados como pendientes no tienen fuente todavía.</p>
+</div>
+</footer>
+</body>
+</html>
