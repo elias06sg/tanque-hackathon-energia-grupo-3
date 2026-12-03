@@ -53,16 +53,32 @@ Son funcionales y sin estilos: HTML semántico listo para diseñar. La lógica e
 | --- | --- | --- |
 | `/` | Todos | Landing de FactorUno (diseño de Laura, repo `landing_page_energy`, rama `landing-diagnostico`) |
 | `/diagnostico`, `/resultado` | Todos | Diagnóstico con 5 facturas y su resultado, calculado en el navegador con el mismo motor |
-| `/ingresar` | Todos | Ingreso con Supabase: el cliente va a `/tablero`, el equipo a `/equipo` |
+| `/ingresar` | Todos | Ingreso con Supabase: el admin va a `/admin`, el ingeniero a `/equipo`, el cliente a `/tablero` |
 | `/registro` | Todos | Crea la cuenta, la empresa y la planta, guarda las facturas del diagnóstico, calcula la estimación y pide la visita (`acciones/portal.ts`) |
 | `/tablero` | Cliente | Tablero del diseño de Laura con los datos reales del cliente; las lecturas son de ejemplo hasta tener contrato |
 | `/cliente` | Cliente | Registro de la empresa y su primer sitio; lista de sitios |
+| `/admin` | Admin | Panel de clientes: totales (ahorro, ingreso de Factor Uno, deuda con el aliado, alertas), tabla de clientes y botón «Crear cliente de prueba» |
+| `/admin/clientes/[id]` | Admin | Métricas de un cliente: ahorro acumulado y su reparto, pago de la instalación, FP y horas sin exceso de las últimas 24 h, gráfica y tabla mes a mes, alertas y usuarios |
 | `/equipo` | Ingeniero | Bandeja de sitios, primero los que esperan una acción |
 | `/sitios/[id]` | Ambos | Facturas → estimación → visita → propuesta del plan → aprobación. Cada rol ve sus acciones. El banco estimado solo lo ve el ingeniero |
 | `/sitios/[id]/tablero` | Ambos | FP en vivo, pasos del banco, alertas, última hora y cumplimiento del mes. Falta la gráfica: los datos están en `lecturas` dentro de `EnVivo.tsx` |
 | `/sitios/[id]/cuenta` | Ambos | Estado de cuenta mes a mes; el ingeniero registra la factura del mes |
 
 Los formularios usan `Formulario` y `Campo` (`src/componentes/Formulario.tsx`), que muestran el error o la confirmación de cada acción. Para la demo, un sitio sin facturas tiene el botón **Cargar 12 facturas de ejemplo**.
+
+## Usuarios y cliente de prueba
+
+1. Si la base es nueva, en Supabase → SQL Editor corra en orden `supabase/migrations/0001_esquema.sql`, `0002_el_80_paga_todo.sql`, `0003_permisos.sql` y luego `supabase/seed.sql`.
+2. Cree los dos usuarios de la demo, `admin@factoruno.test` (rol admin) y `cliente@factoruno.test`, ambos con la contraseña de la demo que el equipo comparte por chat:
+
+   ```
+   cd app
+   node --env-file=.env.local scripts/crear-usuarios-demo.mjs "<contraseña>"
+   ```
+
+   Supabase pide por defecto mínimo 6 caracteres. Si la contraseña es más corta, baje el mínimo en Authentication → Providers → Email → *Minimum password length*.
+
+3. Entre como admin y, en `/admin`, use «Crear cliente de prueba». Se crea *Textiles del Valle S.A.S. (prueba …)* en Yumbo con 5 facturas, visita realizada, contrato firmado hace 7 meses con sus liquidaciones y lecturas del medidor de las últimas 6 horas, todo calculado con el motor (`src/lib/servidor/demo.ts`). Si existe `cliente@factoruno.test`, queda ligado a esa empresa y ve su tablero.
 
 ## Qué es real y qué es simulado
 Ver [docs/arquitectura.md, sección 8](docs/arquitectura.md#8-qué-es-real-y-qué-es-simulado-en-la-demo).

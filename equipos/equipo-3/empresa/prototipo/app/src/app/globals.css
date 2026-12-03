@@ -485,3 +485,20 @@ body > main:not(.diseno) dd { margin: 0; font-weight: 500; }
 .tabla--entrada input { width: 100%; min-width: 130px; padding: 10px; font-variant-numeric: tabular-nums; }
 .enlace-boton { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--gris-texto); }
 .enlace-boton:hover { color: var(--carbon); }
+.formulario__prueba { margin-top: 4px; }
+
+/* Panel del administrador */
+.admin__acciones { display: grid; gap: 12px; justify-items: start; }
+.admin__nota { margin-top: 24px; }
+.admin__enlaces a, .admin__nota a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.admin__usuarios { list-style: none; margin: 0 0 64px; padding: 0; }
+.admin__usuarios li { padding: 12px 0; border-bottom: 1px solid var(--gris-2); }
+.tabla__enlace { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tabla__enlace:hover, .tabla__enlace:focus-visible { color: var(--negro); text-decoration-thickness: 2px; }
+.tabla__sub { display: block; font-size: 0.85rem; }
+.boton-accion { display: grid; gap: 8px; justify-items: start; }
+.reparto--cliente { fill: var(--lima); }
+.reparto--aliado { fill: rgba(250, 251, 247, 0.55); }
+.reparto--nuestro { fill: rgba(250, 251, 247, 0.25); }
+.muestra--aliado { background: rgba(250, 251, 247, 0.55); }
+.muestra--nuestro { background: rgba(250, 251, 247, 0.25); }

@@ -14,6 +14,12 @@ export async function exigirEquipo(): Promise<Usuario> {
   return u;
 }
 
+export async function exigirAdmin(): Promise<Usuario> {
+  const u = await exigirUsuario();
+  if (u.rol !== 'admin') redirect(esEquipo(u) ? '/equipo' : '/tablero');
+  return u;
+}
+
 export type Sitio = {
   id: string;
   cliente_id: string;

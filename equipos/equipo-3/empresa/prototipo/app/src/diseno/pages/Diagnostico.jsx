@@ -185,9 +185,6 @@ export default function Diagnostico() {
           )}
           <div className="formulario__acciones">
             <Boton type="submit">Calcular diagnóstico</Boton>
-            <Boton onClick={cargarPrueba} variante="gris">
-              Cargar datos de prueba
-            </Boton>
             <button type="button" className="enlace-boton" onClick={limpiar}>
               Borrar la tabla
             </button>
@@ -195,6 +192,11 @@ export default function Diagnostico() {
           <p className="nota-demo">
             Los datos de prueba son de una planta de ejemplo: llenan la tabla y usted puede cambiarlos antes de
             calcular. El cálculo es el mismo para sus datos reales.
+          </p>
+          <p className="formulario__prueba">
+            <button type="button" className="enlace-boton" onClick={cargarPrueba}>
+              Cargar datos de prueba
+            </button>
           </p>
         </form>
       </div>

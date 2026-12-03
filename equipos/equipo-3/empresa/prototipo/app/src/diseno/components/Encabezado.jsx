@@ -13,6 +13,14 @@ export default function Encabezado() {
   const { pathname } = useLocation();
   const enLanding = pathname === '/';
   const { usuario, cerrarSesion } = useSesion();
+  // Con sesión abierta lleva directo a su panel: admin → clientes, equipo → visitas, cliente → tablero.
+  const [destinoSesion, textoSesion] = !usuario
+    ? ['/ingresar', 'Iniciar sesión']
+    : usuario.esAdmin
+      ? ['/admin', 'Panel de clientes']
+      : usuario.esEquipo
+        ? ['/equipo', 'Panel del equipo']
+        : ['/tablero', 'Mi tablero'];
   const [bajo, setBajo] = useState(false);
 
   useEffect(() => {
@@ -39,9 +47,9 @@ export default function Encabezado() {
         </nav>
         <div className="encabezado__acciones">
           {/* Con sesión abierta lleva directo al tablero. */}
-          <Link to={usuario ? (usuario.esEquipo ? '/equipo' : '/tablero') : '/ingresar'} className="sesion">
+          <Link to={destinoSesion} className="sesion">
             <Icono nombre="usuario" tamano={18} />
-            <span>{usuario ? (usuario.esEquipo ? 'Panel del equipo' : 'Mi tablero') : 'Iniciar sesión'}</span>
+            <span>{textoSesion}</span>
           </Link>
           {/* El equipo no tiene tablero de cliente: sale desde aquí. */}
           {usuario?.esEquipo ? (

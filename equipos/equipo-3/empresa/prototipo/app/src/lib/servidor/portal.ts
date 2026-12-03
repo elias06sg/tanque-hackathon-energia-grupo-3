@@ -6,6 +6,7 @@ export type PerfilPortal = {
   nombre: string;
   correo: string;
   esEquipo: boolean;
+  esAdmin: boolean;
   empresa: string | null;
   ciudad: string | null;
   sitioId: string | null;
@@ -27,6 +28,7 @@ export async function perfilPortal(): Promise<PerfilPortal | null> {
       nombre: perfil.nombre ?? '',
       correo: data.user.email ?? '',
       esEquipo: esEquipo({ id: data.user.id, rol: perfil.rol, clienteId: perfil.cliente_id, nombre: perfil.nombre }),
+      esAdmin: perfil.rol === 'admin',
       empresa: null,
       ciudad: null,
       sitioId: null,

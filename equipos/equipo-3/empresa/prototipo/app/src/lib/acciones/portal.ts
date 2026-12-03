@@ -19,7 +19,8 @@ export async function entrarPortal(datos: { correo?: unknown; clave?: unknown })
   if (error || !data.user) return { ok: false, error: 'Correo o contraseña incorrectos' };
   const { data: perfil } = await supabaseAdmin().from('perfiles').select('rol').eq('id', data.user.id).single();
   const equipo = esEquipo(perfil ? { id: data.user.id, rol: perfil.rol, clienteId: null, nombre: '' } : null);
-  return { ok: true, destino: equipo ? '/equipo' : '/tablero' };
+  const destino = perfil?.rol === 'admin' ? '/admin' : equipo ? '/equipo' : '/tablero';
+  return { ok: true, destino };
 }
 
 export async function salirPortal(): Promise<void> {
