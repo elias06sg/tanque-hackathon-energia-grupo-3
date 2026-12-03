@@ -32,5 +32,5 @@ Norma 11. El total de tokens que gastaron en herramientas de IA durante el event
 - `ciudadano/`: el producto o servicio para el ciudadano.
 - `empresa/`: el producto o servicio para empresas.
 
-Cada una trae `idea.md`, `evidencia.md`, `costeo.md`, `prototipo.md` y el código en `prototipo/`. El pitch de empresa está en `empresa/pitch.html`.
+Cada una trae `idea.md`, `evidencia.md`, `costeo.md`, `prototipo.md` y el código en `prototipo/`. La presentación completa (Factor Uno + Lumbre) está en `ciudadano/pitch.html`; la de empresa sola, en `empresa/pitch.html`.
 - `investigacion/`: los cálculos y la investigación de respaldo (mercado, norma, cotizaciones, costeo y estadística de las entrevistas).
